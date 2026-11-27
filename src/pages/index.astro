@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { PRODUCTS, formatPrice } from '../data/products.js';
 import { SITE } from '../data/site.js';
-import { REVIEWS } from '../data/reviews.js';
+import { REVIEWS, REVIEWS_RATING } from '../data/reviews.js';
 const zestaw = PRODUCTS[0];
 const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
 ---
@@ -29,26 +29,15 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
   <section class="reviews-top" id="opinie">
     <div class="wrap">
       <h2>Co mówią klienci</h2>
-      <div class="reviews-widget" id="ti-box"></div>
-      <script is:inline>
-        // Trustindex ładowany po załadowaniu strony.
-        (function () {
-          function go() {
-            var s = document.createElement('script');
-            s.src = 'https://cdn.trustindex.io/loader.js?8554b1b863fc718f8936515ac22';
-            s.async = true;
-            // Na telefonach widżet czeka na pierwsze dotknięcie ekranu – wywołujemy je od razu.
-            s.onload = function () {
-              setTimeout(function () {
-                window.dispatchEvent(new Event('touchstart'));
-                document.dispatchEvent(new Event('touchstart'));
-              }, 300);
-            };
-            document.getElementById('ti-box').appendChild(s);
-          }
-          if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
-        })();
-      </script>
+      <p class="rsum"><span class="stars">★★★★★</span> <b>{REVIEWS_RATING.average}</b> · {REVIEWS_RATING.count} opinii w Google</p>
+      <div class="rslider">
+        {REVIEWS.map((r) => (
+          <figure class="rcard">
+            <div class="rhead"><span class="av">{r.name.charAt(0)}</span><div><b>{r.name}</b><div class="stars sm">{'★'.repeat(r.stars)}</div></div><svg class="g" viewBox="0 0 48 48" width="20" height="20" aria-label="Google"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div>
+            <blockquote>{r.text}</blockquote>
+          </figure>
+        ))}
+      </div>
       <p style="margin-top:12px"><a href={SITE.googleReviewsUrl} target="_blank" rel="noopener">Wszystkie opinie w Google →</a></p>
     </div>
   </section>
@@ -76,13 +65,6 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
       <h2>Darthub u naszych klientów</h2>
       <p class="muted">Zestawy, które już grają w domach, klubach i pubach.</p>
       <div class="gallery">{gallery.map((src) => <img src={src} alt="Zestaw Darthub u klienta" loading="lazy" />)}</div>
-      {REVIEWS.length > 0 && (
-        <div class="grid3" style="margin-top:32px">
-          {REVIEWS.map((r) => (
-            <figure class="card review"><div class="stars">{'★'.repeat(r.stars)}</div><blockquote>„{r.text}”</blockquote><figcaption class="muted">– {r.name}</figcaption></figure>
-          ))}
-        </div>
-      )}
     </div>
   </section>
 
@@ -114,5 +96,12 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
 .review blockquote{margin:10px 0}
 .final{text-align:center}
 .reviews-top{padding:24px 0 8px}
-.reviews-widget{margin-top:16px;min-height:120px}
+.rsum{color:var(--muted);margin:0 0 16px}
+.stars{color:#ffc542;letter-spacing:2px}.stars.sm{font-size:.85rem}
+.rslider{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;-webkit-overflow-scrolling:touch}
+.rcard{flex:0 0 300px;scroll-snap-align:start;margin:0;background:#fff;color:#222;border-radius:16px;padding:18px}
+.rhead{display:flex;gap:10px;align-items:center}.rhead .g{margin-left:auto;flex:none}
+.av{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.rcard blockquote{margin:12px 0 0;font-size:.95rem;line-height:1.5}
+@media(max-width:600px){.rcard{flex-basis:82%}}
 </style>
