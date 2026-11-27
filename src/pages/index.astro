@@ -26,6 +26,16 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
     </div>
   </section>
 
+  <section class="reviews-top" id="opinie">
+    <div class="wrap">
+      <h2>Co mówią klienci</h2>
+      <div class="reviews-widget">
+        <script is:inline defer async src="https://cdn.trustindex.io/loader.js?8554b1b863fc718f8936515ac22"></script>
+      </div>
+      <p style="margin-top:12px"><a href={SITE.googleReviewsUrl} target="_blank" rel="noopener">Wszystkie opinie w Google →</a></p>
+    </div>
+  </section>
+
   <section class="section" id="jak-to-dziala">
     <div class="wrap">
       <h2>Jak to działa</h2>
@@ -44,7 +54,7 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
     </div>
   </section>
 
-  <section class="section" id="opinie">
+  <section class="section" id="klienci">
     <div class="wrap">
       <h2>Darthub u naszych klientów</h2>
       <p class="muted">Zestawy, które już grają w domach, klubach i pubach.</p>
@@ -56,10 +66,6 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
           ))}
         </div>
       )}
-      <div class="reviews-widget">
-        <script is:inline defer async src="https://cdn.trustindex.io/loader.js?8554b1b863fc718f8936515ac22"></script>
-      </div>
-      <p style="margin-top:16px"><a href={SITE.googleReviewsUrl} target="_blank" rel="noopener">Wszystkie opinie w Google →</a></p>
     </div>
   </section>
 
@@ -90,5 +96,6 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
 .review{padding:22px;margin:0}.stars{color:#ffc542;letter-spacing:2px}
 .review blockquote{margin:10px 0}
 .final{text-align:center}
-.reviews-widget{margin-top:40px;min-height:120px}
+.reviews-top{padding:24px 0 8px}
+.reviews-widget{margin-top:16px;min-height:120px}
 </style>
