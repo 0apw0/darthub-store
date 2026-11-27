@@ -56,7 +56,10 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
           ))}
         </div>
       )}
-      <p style="margin-top:24px"><a class="btn ghost" href={SITE.googleReviewsUrl} target="_blank" rel="noopener">Zobacz opinie w Google ★</a></p>
+      <div class="reviews-widget">
+        <script is:inline defer async src="https://cdn.trustindex.io/loader.js?8554b1b863fc718f8936515ac22"></script>
+      </div>
+      <p style="margin-top:16px"><a href={SITE.googleReviewsUrl} target="_blank" rel="noopener">Wszystkie opinie w Google →</a></p>
     </div>
   </section>
 
@@ -87,4 +90,5 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
 .review{padding:22px;margin:0}.stars{color:#ffc542;letter-spacing:2px}
 .review blockquote{margin:10px 0}
 .final{text-align:center}
+.reviews-widget{margin-top:40px;min-height:120px}
 </style>
