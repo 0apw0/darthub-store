@@ -8,8 +8,27 @@ export function getStaticPaths() {
 const { p } = Astro.props;
 const v0 = p.variants[0];
 const others = PRODUCTS.filter((x) => x.id !== p.id);
+const url = new URL(`/produkt/${p.id}`, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: p.name,
+  description: p.description,
+  image: p.images.map((i) => new URL(i, Astro.site).href),
+  brand: { '@type': 'Brand', name: 'Darthub' },
+  offers: {
+    '@type': 'AggregateOffer',
+    priceCurrency: 'PLN',
+    lowPrice: (Math.min(...p.variants.map((v) => v.price)) / 100).toFixed(2),
+    highPrice: (Math.max(...p.variants.map((v) => v.price)) / 100).toFixed(2),
+    offerCount: p.variants.length,
+    availability: 'https://schema.org/InStock',
+    url,
+    seller: { '@type': 'Organization', name: 'Darthub' },
+  },
+};
 ---
-<Base title={p.name} description={p.short}>
+<Base title={p.name} description={p.short} image={p.images[0]} jsonLd={jsonLd}>
   <section class="section" style="padding-top:40px">
     <div class="wrap">
       <p class="crumbs muted"><a href="/sklep">Sklep</a> / {p.name}</p>

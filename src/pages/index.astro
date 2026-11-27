@@ -5,9 +5,21 @@ import { PRODUCTS, formatPrice } from '../data/products.js';
 import { SITE } from '../data/site.js';
 import { REVIEWS, REVIEWS_RATING } from '../data/reviews.js';
 const zestaw = PRODUCTS[0];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Store',
+  name: 'Darthub',
+  url: 'https://darthubpl.com/',
+  logo: 'https://darthubpl.com/img/logo.jpg',
+  image: 'https://darthubpl.com/img/zestaw.jpg',
+  description: 'Automatyczne liczenie punktów w darta: ring detekcyjny z 3 kamerami (Autodarts) i konsola Darthub.',
+  email: SITE.email,
+  address: { '@type': 'PostalAddress', streetAddress: 'ul. Zadole 44a/80', postalCode: '40-719', addressLocality: 'Katowice', addressCountry: 'PL' },
+  sameAs: [SITE.googleReviewsUrl],
+};
 const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
 ---
-<Base>
+<Base jsonLd={jsonLd}>
   <section class="hero">
     <div class="wrap hero-in">
       <div>

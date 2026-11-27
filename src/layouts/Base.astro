@@ -1,8 +1,9 @@
 ---
 import '../styles/global.css';
 import { SITE } from '../data/site.js';
-const { title, description = 'Darthub – automatyczne liczenie punktów w darta. Ring detekcyjny z 3 kamerami i konsola z ekranem. Wysyłka w całej Polsce.' } = Astro.props;
-const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie punktów w darta';
+const { title, jsonLd, noindex = false, image = '/img/zestaw.jpg', description = 'Darthub – automatyczne liczenie punktów w darta. Ring detekcyjny z 3 kamerami i konsola z ekranem. Wysyłka w całej Polsce.' } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site).href;
+const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie punktów w darta | Ring Autodarts i konsola';
 ---
 <!doctype html>
 <html lang="pl">
@@ -13,7 +14,14 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
   <meta name="description" content={description} />
   <meta property="og:title" content={full} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content="/img/zestaw.jpg" />
+  <meta property="og:image" content={new URL(image, Astro.site).href} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta property="og:url" content={canonical} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="sitemap" href="/sitemap.xml" />
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   <link rel="icon" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,6 +33,7 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
       <a class="logo" href="/" aria-label="Darthub – strona główna"><img src="/img/logo.jpg" alt="Darthub" width="117" height="34" /></a>
       <nav>
         <a href="/sklep">Sklep</a>
+        <a href="/instrukcja-montazu">Instrukcja</a>
         <a class="hide-m" href="/#opinie">Opinie</a>
         <a class="hide-m" href="/faq">FAQ</a>
         <a class="hide-m" href="/kontakt">Kontakt</a>

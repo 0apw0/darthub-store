@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /koszyk
+Disallow: /zamowienie/
+
+Sitemap: https://darthubpl.com/sitemap.xml
