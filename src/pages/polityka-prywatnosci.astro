@@ -1,0 +1,26 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../data/site.js';
+---
+<Page title="Polityka prywatności">
+  <h2>Administrator danych</h2>
+  <p>Administratorem Twoich danych jest {SITE.companyName}, {SITE.address}, NIP: {SITE.nip}. Kontakt: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <h2>Jakie dane i po co</h2>
+  <ul>
+    <li><b>Realizacja zamówienia</b> (imię i nazwisko, adres, e-mail, telefon, kod paczkomatu) – art. 6 ust. 1 lit. b RODO.</li>
+    <li><b>Obowiązki księgowe i podatkowe</b> – art. 6 ust. 1 lit. c RODO, przez okres wymagany przepisami.</li>
+    <li><b>Obsługa reklamacji i ewentualnych roszczeń</b> – art. 6 ust. 1 lit. f RODO, do czasu przedawnienia roszczeń.</li>
+  </ul>
+  <h2>Komu przekazujemy dane</h2>
+  <ul>
+    <li>Stripe (obsługa płatności),</li>
+    <li>InPost (dostawa),</li>
+    <li>Cloudflare (hosting strony) oraz dostawca poczty e-mail używany do wysyłki potwierdzeń,</li>
+    <li>biuro rachunkowe, jeśli z niego korzystamy.</li>
+  </ul>
+  <p>Część tych firm może przetwarzać dane poza EOG na podstawie standardowych klauzul umownych zatwierdzonych przez Komisję Europejską.</p>
+  <h2>Twoje prawa</h2>
+  <p>Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia oraz sprzeciwu. Możesz też złożyć skargę do Prezesa UODO.</p>
+  <h2>Pliki cookies</h2>
+  <p>Strona nie używa cookies reklamowych ani analitycznych. Zawartość koszyka zapisujemy w pamięci Twojej przeglądarki (localStorage). Podczas płatności Stripe może używać własnych plików niezbędnych do bezpieczeństwa transakcji.</p>
+</Page>

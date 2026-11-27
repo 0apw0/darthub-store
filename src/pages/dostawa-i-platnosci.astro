@@ -1,0 +1,13 @@
+---
+import Page from '../layouts/Page.astro';
+import { SHIPPING } from '../data/site.js';
+import { formatPrice } from '../data/products.js';
+---
+<Page title="Dostawa i płatności">
+  <h2>Dostawa</h2>
+  <p>Wysyłamy na terenie Polski. Zamówienie nadajemy w ciągu 1–3 dni roboczych od zaksięgowania płatności.</p>
+  <ul>{Object.values(SHIPPING).map((s) => <li><b>{s.label}</b> – {formatPrice(s.price)}</li>)}</ul>
+  <p>Po nadaniu paczki InPost wyśle Ci SMS i e-mail z numerem do śledzenia.</p>
+  <h2>Płatności</h2>
+  <p>Płatności obsługuje Stripe. Możesz zapłacić BLIK-iem, szybkim przelewem Przelewy24, kartą płatniczą (Visa, Mastercard), Apple Pay lub Google Pay. Dane karty nie trafiają do nas – przetwarza je wyłącznie Stripe.</p>
+</Page>

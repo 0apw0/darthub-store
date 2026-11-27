@@ -1,0 +1,22 @@
+---
+import Page from '../layouts/Page.astro';
+const qa = [
+  ['Czy ring współpracuje z Autodarts?', 'Tak. Ring detekcyjny podłączasz do swojego komputera i używasz z Autodarts. Konsola Darthub nie jest wtedy potrzebna.'],
+  ['Czym różni się konsola standardowa od dotykowej?', 'Obie mają ten sam ekran i głośnik. Wersję dotykową obsługujesz palcem bezpośrednio na ekranie, a standardową – klawiaturą/pilotem.'],
+  ['Czy potrzebuję komputera?', 'Do pełnego zestawu – nie, wszystko działa na konsoli. Sam ring podłączasz do własnego komputera.'],
+  ['Na jakiej tarczy działa?', 'Ring montujesz wokół standardowej tarczy sizalowej (np. Winmau Blade). Napisz do nas, jeśli masz nietypową tarczę.'],
+  ['Ile trwa wysyłka?', 'Nadajemy w ciągu 1–3 dni roboczych InPostem – do paczkomatu albo kurierem. Koszt to 20 zł.'],
+  ['Jak mogę zapłacić?', 'BLIK, Przelewy24 (szybki przelew), karta płatnicza, Apple Pay i Google Pay. Płatności obsługuje Stripe.'],
+  ['Czy mogę zwrócić produkt?', 'Tak, masz 14 dni na odstąpienie od umowy bez podania przyczyny. Szczegóły w zakładce Zwroty i reklamacje.'],
+  ['Czy wystawiacie faktury?', 'Tak. Napisz do nas po zakupie z danymi do faktury (NIP, nazwa firmy).'],
+];
+---
+<Page title="Najczęstsze pytania">
+  {qa.map(([q, a]) => <details class="card qa"><summary>{q}</summary><p class="muted">{a}</p></details>)}
+  <p style="margin-top:28px">Nie ma tu odpowiedzi? <a href="/kontakt">Napisz do nas</a>.</p>
+</Page>
+<style>
+.qa{padding:16px 20px;margin:10px 0}
+.qa summary{cursor:pointer;font-weight:600}
+.qa p{margin:10px 0 0}
+</style>

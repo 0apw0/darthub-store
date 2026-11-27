@@ -1,0 +1,34 @@
+# Sklep Darthub
+
+Astro (static pages) + Cloudflare Pages Functions + Stripe Checkout + Resend (emails).
+
+## Where to change things
+- Products and prices: `src/data/products.js` (prices in grosze: 49900 = 499 zł)
+- Business details, email, shipping: `src/data/site.js`
+- Google reviews on the home page: `src/data/reviews.js`
+- Photos: `public/img/`
+
+## Run locally
+```
+npm install
+cp .dev.vars.example .dev.vars    # fill in the test keys
+npm run preview                   # http://localhost:8788
+```
+
+## Going live (one time)
+1. **Stripe** (dashboard.stripe.com, test mode first):
+   - Settings → Payment methods: turn on BLIK, Przelewy24, Apple Pay, Google Pay.
+   - Developers → API keys: copy the `sk_test_...` key.
+   - Developers → Webhooks → Add endpoint: `https://YOUR-DOMAIN/api/stripe-webhook`,
+     events `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Copy `whsec_...`.
+2. **Resend** (resend.com, free 3000 emails/month): add and verify your domain, create an API key.
+3. **Cloudflare**: `npx wrangler login`, then `npm run deploy`.
+   In Pages → darthub → Settings → Variables and secrets, add:
+   `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`, `MAIL_FROM` (e.g. `Darthub <sklep@yourdomain.pl>`), optionally `ORDER_EMAIL`.
+   Pages → Custom domains → attach your domain.
+4. Make a test purchase with card `4242 4242 4242 4242`. You should get the order email.
+5. Once your NIP arrives and the Stripe account is activated: swap the keys for `sk_live_...` and the live webhook.
+
+## Before launch
+- Fill in the address and NIP in `src/data/site.js`.
+- Check the terms (`regulamin`) and privacy policy. They are a template.

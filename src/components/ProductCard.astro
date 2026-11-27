@@ -1,0 +1,18 @@
+---
+import { formatPrice } from '../data/products.js';
+const { p } = Astro.props;
+const min = Math.min(...p.variants.map((v) => v.price));
+const multi = p.variants.length > 1;
+---
+<article class="card pcard">
+  <a href={`/produkt/${p.id}`}>
+    <div class="img"><img src={p.images[0]} alt={p.name} loading="lazy" /></div>
+    <div class="body">
+      {p.badge && <span class="badge" style="align-self:flex-start">{p.badge}</span>}
+      <h3>{p.name}</h3>
+      <p class="muted" style="margin:0">{p.short}</p>
+      <div class="price">{multi ? 'od ' : ''}{formatPrice(min)}</div>
+      <span class="btn" style="margin-top:6px">Zobacz produkt</span>
+    </div>
+  </a>
+</article>

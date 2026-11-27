@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import { PRODUCTS, formatPrice } from '../../data/products.js';
+export function getStaticPaths() {
+  return PRODUCTS.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const v0 = p.variants[0];
+const others = PRODUCTS.filter((x) => x.id !== p.id);
+---
+<Base title={p.name} description={p.short}>
+  <section class="section" style="padding-top:40px">
+    <div class="wrap">
+      <p class="crumbs muted"><a href="/sklep">Sklep</a> / {p.name}</p>
+      <div class="pp">
+        <div class="gal">
+          <div class="main"><img id="mainImg" src={p.images[0]} alt={p.name} /></div>
+          {p.images.length > 1 && (
+            <div class="thumbs">{p.images.map((src, i) => (
+              <button type="button" class:list={['th', { on: i === 0 }]} data-src={src} aria-label={`Zdjęcie ${i + 1}`}><img src={src} alt="" loading="lazy" /></button>
+            ))}</div>
+          )}
+        </div>
+        <div class="info" data-product={p.id}>
+          {p.badge && <span class="badge">{p.badge}</span>}
+          <h1>{p.name}</h1>
+          <p class="lead">{p.short}</p>
+          <div class="price" id="price">{formatPrice(v0.price)}</div>
+          {p.variants.length > 1 && (
+            <fieldset class="variants">
+              <legend>Wersja konsoli</legend>
+              {p.variants.map((v, i) => (
+                <label class="var">
+                  <input type="radio" name="variant" value={v.id} data-price={formatPrice(v.price)} checked={i === 0} />
+                  <span><b>{v.name.charAt(0).toUpperCase() + v.name.slice(1)}</b><em>{formatPrice(v.price)}</em></span>
+                </label>
+              ))}
+            </fieldset>
+          )}
+          <div class="buy">
+            <div class="qty"><button type="button" data-q="-1" aria-label="Mniej">−</button><input id="qty" type="number" min="1" max="10" value="1" aria-label="Ilość" /><button type="button" data-q="1" aria-label="Więcej">+</button></div>
+            <button class="btn big" id="add" data-default-variant={v0.id}>Dodaj do koszyka</button>
+          </div>
+          <div class="added" id="added" hidden>✓ Dodano do koszyka. <a href="/koszyk">Przejdź do koszyka →</a></div>
+          <ul class="perks muted"><li>🚚 Wysyłka InPost w 1–3 dni robocze – 20 zł</li><li>💳 BLIK, Przelewy24, karta, Apple Pay, Google Pay</li><li>↩️ 14 dni na zwrot bez podania przyczyny</li></ul>
+        </div>
+      </div>
+
+      <div class="details">
+        <div><h2>Opis</h2><p>{p.description}</p>
+          <ul class="feat">{p.features.map((f) => <li>{f}</li>)}</ul></div>
+        <div class="card box"><h3>W zestawie</h3><ul>{p.inBox.map((f) => <li>{f}</li>)}</ul></div>
+      </div>
+
+      <h2 style="margin-top:64px">Zobacz też</h2>
+      <div class="grid2">{others.map((o) => (
+        <a class="card mini" href={`/produkt/${o.id}`}><img src={o.images[0]} alt="" loading="lazy" /><div><b>{o.name}</b><div class="muted">{o.variants.length > 1 ? 'od ' : ''}{formatPrice(Math.min(...o.variants.map((v) => v.price)))}</div></div></a>
+      ))}</div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { addToCart } from '../../scripts/cart.js';
+  const info = document.querySelector('[data-product]') as HTMLElement;
+  const id = info.dataset.product!;
+  const price = document.getElementById('price')!;
+  const qty = document.getElementById('qty') as HTMLInputElement;
+  const add = document.getElementById('add') as HTMLButtonElement;
+  document.querySelectorAll<HTMLInputElement>('input[name=variant]').forEach((r) =>
+    r.addEventListener('change', () => { price.textContent = r.dataset.price!; }));
+  document.querySelectorAll<HTMLButtonElement>('[data-q]').forEach((b) =>
+    b.addEventListener('click', () => { qty.value = String(Math.min(10, Math.max(1, (+qty.value || 1) + +b.dataset.q!))); }));
+  add.addEventListener('click', () => {
+    const v = (document.querySelector('input[name=variant]:checked') as HTMLInputElement)?.value || add.dataset.defaultVariant!;
+    addToCart(id, v, Math.min(10, Math.max(1, +qty.value || 1)));
+    document.getElementById('added')!.hidden = false;
+    add.textContent = '✓ Dodano';
+    setTimeout(() => (add.textContent = 'Dodaj do koszyka'), 1800);
+  });
+  const main = document.getElementById('mainImg') as HTMLImageElement;
+  document.querySelectorAll<HTMLButtonElement>('.th').forEach((t) => t.addEventListener('click', () => {
+    main.src = t.dataset.src!; document.querySelectorAll('.th').forEach((x) => x.classList.remove('on')); t.classList.add('on');
+  }));
+</script>
+
+<style>
+.crumbs{font-size:.9rem;margin-bottom:20px}
+.pp{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+@media(max-width:860px){.pp{grid-template-columns:1fr;gap:28px}}
+.main{background:#0e0f11;border-radius:20px;overflow:hidden;aspect-ratio:1;display:grid;place-items:center}
+.main img{width:100%;height:100%;object-fit:contain}
+.thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.th{width:76px;height:76px;padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:none;cursor:pointer}
+.th.on{border-color:var(--blue)} .th img{width:100%;height:100%;object-fit:cover}
+.info h1{font-size:clamp(1.8rem,4vw,2.6rem);margin-top:10px}
+.lead{color:var(--muted);font-size:1.05rem}
+.price{font-size:2rem;font-weight:700;margin:16px 0}
+.variants{border:0;padding:0;margin:0 0 20px;display:grid;gap:10px}
+.variants legend{font-weight:600;margin-bottom:8px}
+.var{display:block;cursor:pointer;position:relative}
+.var input{position:absolute;opacity:0}
+.var span{display:flex;justify-content:space-between;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;transition:.15s}
+.var em{font-style:normal;color:var(--muted)}
+.var input:checked + span{border-color:var(--blue);background:rgba(63,130,220,.1)}
+.var input:focus-visible + span{outline:2px solid var(--blue2)}
+.buy{display:flex;gap:12px}
+.qty{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.qty button{background:none;border:0;color:var(--text);width:44px;font-size:1.2rem;cursor:pointer}
+.qty input{width:48px;text-align:center;border:0;background:none;padding:0;-moz-appearance:textfield}
+.qty input::-webkit-inner-spin-button{-webkit-appearance:none}
+.buy .btn{flex:1;min-width:0;white-space:nowrap}
+.added{margin-top:14px;color:var(--ok)}
+.perks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:6px;font-size:.95rem}
+.details{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;margin-top:64px}
+@media(max-width:860px){.details{grid-template-columns:1fr}}
+.feat li{margin:6px 0}
+.box{padding:24px;align-self:start}.box ul{padding-left:20px;margin:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.mini{display:flex;gap:16px;align-items:center;padding:12px;color:var(--text)!important;text-decoration:none!important}
+.mini img{width:80px;height:80px;object-fit:cover;border-radius:10px}
+.mini:hover{border-color:var(--blue)}
+</style>

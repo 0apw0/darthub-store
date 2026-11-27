@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { PRODUCTS } from '../data/products.js';
+---
+<Base title="Sklep" description="Ring detekcyjny, konsola i pełny zestaw Darthub do automatycznego liczenia punktów w darta.">
+  <section class="section">
+    <div class="wrap">
+      <h1>Sklep</h1>
+      <p class="muted" style="margin-bottom:32px">Wybierz pełny zestaw albo dobierz elementy osobno.</p>
+      <div class="grid3">{PRODUCTS.map((p) => <ProductCard p={p} />)}</div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,40 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../data/site.js';
+// UWAGA: wzór regulaminu – przed startem sprzedaży warto, żeby przejrzał go prawnik / księgowy.
+---
+<Page title="Regulamin sklepu">
+  <h2>§1. Sprzedawca</h2>
+  <p>Sklep internetowy Darthub prowadzi {SITE.companyName}, {SITE.address}, NIP: {SITE.nip}, e-mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a> („Sprzedawca”).</p>
+  <h2>§2. Postanowienia ogólne</h2>
+  <ol>
+    <li>Regulamin określa zasady składania zamówień, płatności, dostawy, odstąpienia od umowy i reklamacji.</li>
+    <li>Do korzystania ze sklepu potrzebne jest urządzenie z dostępem do Internetu, aktualna przeglądarka i adres e-mail.</li>
+    <li>Ceny podane są w złotych polskich i są cenami brutto. Koszt dostawy jest widoczny w koszyku przed złożeniem zamówienia.</li>
+  </ol>
+  <h2>§3. Zamówienia</h2>
+  <ol>
+    <li>Aby złożyć zamówienie, dodaj produkty do koszyka, wybierz sposób dostawy, zaakceptuj regulamin i przejdź do płatności.</li>
+    <li>Umowa sprzedaży zostaje zawarta z chwilą opłacenia zamówienia. Potwierdzenie otrzymasz e-mailem.</li>
+  </ol>
+  <h2>§4. Płatności</h2>
+  <p>Płatności obsługuje Stripe Payments Europe Ltd. Dostępne metody: BLIK, Przelewy24, karta płatnicza, Apple Pay, Google Pay. Zamówienie jest realizowane po zaksięgowaniu płatności.</p>
+  <h2>§5. Dostawa</h2>
+  <p>Dostawa odbywa się na terenie Polski przez InPost (paczkomat lub kurier). Zamówienie nadajemy w ciągu 1–3 dni roboczych od zaksięgowania płatności.</p>
+  <h2>§6. Odstąpienie od umowy</h2>
+  <ol>
+    <li>Konsument (oraz przedsiębiorca na prawach konsumenta) może odstąpić od umowy w terminie 14 dni od otrzymania produktu, bez podania przyczyny, wysyłając oświadczenie na adres e-mail Sprzedawcy.</li>
+    <li>Sprzedawca zwraca wszystkie płatności, w tym koszt najtańszej oferowanej dostawy, w ciągu 14 dni od otrzymania oświadczenia, tą samą metodą płatności. Sprzedawca może wstrzymać zwrot do czasu otrzymania produktu lub dowodu jego odesłania.</li>
+    <li>Kupujący odsyła produkt w ciągu 14 dni od złożenia oświadczenia i ponosi bezpośredni koszt jego zwrotu.</li>
+  </ol>
+  <h2>§7. Reklamacje</h2>
+  <ol>
+    <li>Sprzedawca odpowiada za zgodność towaru z umową na zasadach określonych w ustawie o prawach konsumenta (przez 2 lata od wydania towaru).</li>
+    <li>Reklamację można złożyć e-mailem. Sprzedawca odpowiada na nią w ciągu 14 dni.</li>
+    <li>Konsument może skorzystać z pozasądowych sposobów rozwiązywania sporów, m.in. przez rzecznika konsumentów lub inspekcję handlową.</li>
+  </ol>
+  <h2>§8. Dane osobowe</h2>
+  <p>Zasady przetwarzania danych opisuje <a href="/polityka-prywatnosci">polityka prywatności</a>.</p>
+  <h2>§9. Postanowienia końcowe</h2>
+  <p>W sprawach nieuregulowanych stosuje się przepisy prawa polskiego, w szczególności Kodeksu cywilnego i ustawy o prawach konsumenta. Regulamin obowiązuje od dnia publikacji.</p>
+</Page>

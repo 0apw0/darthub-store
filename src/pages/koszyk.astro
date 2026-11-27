@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import { SHIPPING } from '../data/site.js';
+import { formatPrice } from '../data/products.js';
+---
+<Base title="Koszyk">
+  <section class="section" style="padding-top:40px">
+    <div class="wrap">
+      <h1>Koszyk</h1>
+      <div id="empty" class="card emptybox" hidden>
+        <p>Twój koszyk jest pusty.</p>
+        <a class="btn" href="/sklep">Przejdź do sklepu</a>
+      </div>
+      <div id="full" class="layout" hidden>
+        <div>
+          <div id="lines" class="lines"></div>
+          <div class="card ship">
+            <h3>Dostawa</h3>
+            {Object.entries(SHIPPING).map(([id, s], i) => (
+              <label class="opt"><input type="radio" name="delivery" value={id} checked={i === 0} /><span><b>{s.label}</b><em>{formatPrice(s.price)} · {s.days[0]}–{s.days[1]} dni robocze</em></span></label>
+            ))}
+            <div id="pmBox" class="pm">
+              <label for="pm">Kod paczkomatu</label>
+              <input id="pm" placeholder="np. KRA01M" autocomplete="off" maxlength="12" />
+              <small class="muted">Nie znasz kodu? <a href="https://inpost.pl/znajdz-paczkomat" target="_blank" rel="noopener">Znajdź paczkomat na mapie InPost</a>. Adres i telefon podasz w następnym kroku.</small>
+            </div>
+          </div>
+        </div>
+        <aside class="card sum">
+          <h3>Podsumowanie</h3>
+          <div class="row"><span>Produkty</span><span id="sub"></span></div>
+          <div class="row"><span>Dostawa</span><span id="shipc"></span></div>
+          <div class="row total"><span>Razem</span><span id="tot"></span></div>
+          <label class="terms"><input type="checkbox" id="terms" /> <span>Akceptuję <a href="/regulamin" target="_blank">regulamin</a> i <a href="/polityka-prywatnosci" target="_blank">politykę prywatności</a>.</span></label>
+          <button class="btn big" id="go" style="width:100%">Przejdź do płatności</button>
+          <p id="err" class="err" hidden></p>
+          <p class="muted small">Płatność obsługuje Stripe: BLIK, Przelewy24, karta, Apple Pay, Google Pay. Cena zawiera VAT, jeśli ma zastosowanie.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { getCart, setQty } from '../scripts/cart.js';
+  import { findProduct, findVariant, formatPrice } from '../data/products.js';
+  import { SHIPPING } from '../data/site.js';
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const pmInput = $('pm') as HTMLInputElement;
+  const delivery = () => (document.querySelector('input[name=delivery]:checked') as HTMLInputElement).value as keyof typeof SHIPPING;
+
+  function render() {
+    const cart = getCart().filter((l: any) => findVariant(findProduct(l.id), l.variant));
+    $('empty').hidden = cart.length > 0;
+    $('full').hidden = cart.length === 0;
+    let sub = 0;
+    $('lines').innerHTML = cart.map((l: any) => {
+      const p = findProduct(l.id)!, v = findVariant(p, l.variant)!;
+      sub += v.price * l.qty;
+      return `<div class="card line">
+        <img src="${p.images[0]}" alt="">
+        <div class="ln"><a href="/produkt/${p.id}"><b>${p.name}</b></a>${v.name ? `<div class="muted">${v.name}</div>` : ''}<div class="muted">${formatPrice(v.price)} / szt.</div></div>
+        <div class="qty"><button data-id="${p.id}" data-v="${v.id}" data-d="-1" aria-label="Mniej">−</button><span>${l.qty}</span><button data-id="${p.id}" data-v="${v.id}" data-d="1" aria-label="Więcej">+</button></div>
+        <div class="lp">${formatPrice(v.price * l.qty)}</div>
+        <button class="rm" data-id="${p.id}" data-v="${v.id}" data-d="-99" aria-label="Usuń">✕</button>
+      </div>`;
+    }).join('');
+    const ship = SHIPPING[delivery()].price;
+    $('sub').textContent = formatPrice(sub);
+    $('shipc').textContent = formatPrice(ship);
+    $('tot').textContent = formatPrice(sub + ship);
+    $('pmBox').hidden = delivery() !== 'paczkomat';
+    $('lines').querySelectorAll<HTMLButtonElement>('button[data-d]').forEach((b) => b.onclick = () => {
+      const l = getCart().find((x: any) => x.id === b.dataset.id && x.variant === b.dataset.v);
+      if (l) setQty(l.id, l.variant, l.qty + +b.dataset.d!);
+      render();
+    });
+  }
+  document.querySelectorAll('input[name=delivery]').forEach((r) => r.addEventListener('change', render));
+  try { pmInput.value = localStorage.getItem('darthub-pm') || ''; } catch {}
+  render();
+
+  const err = (m: string) => { const e = $('err'); e.textContent = m; e.hidden = !m; };
+  $('go').addEventListener('click', async () => {
+    err('');
+    const d = delivery();
+    const pm = pmInput.value.trim().toUpperCase();
+    if (d === 'paczkomat' && !/^[A-Z]{3}[0-9]{1,4}[A-Z]{0,3}$/.test(pm)) return err('Wpisz poprawny kod paczkomatu, np. KRA01M.');
+    if (!($('terms') as HTMLInputElement).checked) return err('Zaakceptuj regulamin, aby przejść do płatności.');
+    try { localStorage.setItem('darthub-pm', pm); } catch {}
+    const btn = $('go') as HTMLButtonElement;
+    btn.disabled = true; btn.textContent = 'Przekierowuję do płatności…';
+    try {
+      const r = await fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ items: getCart(), delivery: d, paczkomat: d === 'paczkomat' ? pm : '' }) });
+      const j = await r.json();
+      if (!r.ok || !j.url) throw new Error(j.error || 'Błąd płatności');
+      location.href = j.url;
+    } catch (e: any) {
+      err(e.message || 'Coś poszło nie tak. Spróbuj ponownie.');
+      btn.disabled = false; btn.textContent = 'Przejdź do płatności';
+    }
+  });
+</script>
+
+<style>
+.emptybox{padding:40px;text-align:center}
+.layout{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:start;margin-top:24px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.lines{display:grid;gap:12px}
+:global(.line){display:grid;grid-template-columns:84px 1fr auto auto auto;gap:16px;align-items:center;padding:12px}
+:global(.line img){width:84px;height:84px;object-fit:cover;border-radius:10px}
+:global(.line a){color:var(--text)}
+:global(.line .lp){font-weight:700;min-width:90px;text-align:right}
+:global(.line .rm){background:none;border:0;color:var(--muted);cursor:pointer;font-size:1rem;padding:8px}
+:global(.line .rm:hover){color:var(--err)}
+:global(.qty){display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px}
+:global(.qty button){background:none;border:0;color:var(--text);width:34px;height:34px;cursor:pointer;font-size:1.1rem}
+:global(.qty span){min-width:22px;text-align:center}
+@media(max-width:600px){:global(.line){grid-template-columns:64px 1fr auto;grid-template-areas:"i n r" "i q p"}
+  :global(.line img){width:64px;height:64px;grid-area:i} :global(.line .ln){grid-area:n} :global(.line .qty){grid-area:q;justify-self:start}
+  :global(.line .lp){grid-area:p} :global(.line .rm){grid-area:r}}
+.ship{padding:22px;margin-top:20px;display:grid;gap:10px}
+.ship h3{margin:0 0 4px}
+.opt{cursor:pointer;position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px}
+.opt em{font-style:normal;color:var(--muted);font-size:.92rem}
+.opt input:checked + span{border-color:var(--blue);background:rgba(63,130,220,.1)}
+.pm{display:grid;gap:6px;margin-top:6px}
+.sum{padding:24px;position:sticky;top:88px;display:grid;gap:12px}
+.sum h3{margin:0}
+.row{display:flex;justify-content:space-between}
+.total{font-size:1.25rem;font-weight:700;border-top:1px solid var(--line);padding-top:12px}
+.terms{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.92rem;cursor:pointer}
+.terms input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--blue)}
+.err{color:var(--err);margin:0}
+.small{font-size:.82rem;margin:0}
+</style>
