@@ -3,8 +3,8 @@ export const SITE = {
   name: 'Darthub',
   owner: 'Paweł Jańczyk',
   companyName: 'Darthub Paweł Jańczyk', // pełna nazwa firmy z CEIDG
-  address: '[ulica, kod pocztowy, miasto]', // TODO: adres z CEIDG
-  nip: '[NIP – w trakcie nadawania]', // TODO: wpisać po otrzymaniu
+  address: 'ul. Zadole 44a/80, 40-719 Katowice',
+  nip: 'w trakcie nadawania', // TODO: wpisać NIP po otrzymaniu
   regon: '',
   email: 'paw.twitch69@gmail.com', // TODO: docelowy mail sklepu
   phone: '',
