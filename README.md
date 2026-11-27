@@ -32,3 +32,8 @@ npm run preview                   # http://localhost:8788
 ## Before launch
 - Fill in the address and NIP in `src/data/site.js`.
 - Check the terms (`regulamin`) and privacy policy. They are a template.
+
+## Note on secrets
+After adding or changing a variable in Cloudflare, you need a new deployment for it to take effect:
+Workers & Pages → darthub-store → **Deployments** tab → ⋯ next to the latest deployment → **Retry deployment**.
+A push to GitHub (`main`) also triggers a new deployment.
