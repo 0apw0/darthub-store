@@ -33,6 +33,11 @@ npm run preview                   # http://localhost:8788
 - Fill in the address and NIP in `src/data/site.js`.
 - Check the terms (`regulamin`) and privacy policy. They are a template.
 
+## Current setup
+- Domain: darthubpl.com (Cloudflare Pages, DNS on Cloudflare, registrar Namecheap)
+- Stripe: test mode, webhook `https://darthubpl.com/api/stripe-webhook`
+- Emails: Resend, domain darthubpl.com, sender `sklep@darthubpl.com`
+
 ## Note on secrets
 After adding or changing a variable in Cloudflare, you need a new deployment for it to take effect:
 Workers & Pages → darthub-store → **Deployments** tab → ⋯ next to the latest deployment → **Retry deployment**.
