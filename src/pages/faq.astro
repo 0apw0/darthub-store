@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
+import { SITE } from '../data/site.js';
 const qa = [
   ['Czy ring współpracuje z Autodarts?', 'Tak. Ring detekcyjny podłączasz do swojego komputera i używasz z Autodarts. Konsola Darthub nie jest wtedy potrzebna.'],
   ['Czym różni się konsola standardowa od dotykowej?', 'Obie mają ten sam ekran i głośnik. Wersję dotykową obsługujesz palcem bezpośrednio na ekranie, a standardową – klawiaturą/pilotem.'],
@@ -13,6 +14,7 @@ const qa = [
 ---
 <Page title="Najczęstsze pytania">
   {qa.map(([q, a]) => <details class="card qa"><summary>{q}</summary><p class="muted">{a}</p></details>)}
+  {SITE.autodartsVideo && <p style="margin-top:28px"><a href="/instrukcja-montazu">▶ Film: jak zamontować ring i podłączyć go do Autodarts</a></p>}
   <p style="margin-top:28px">Nie ma tu odpowiedzi? <a href="/kontakt">Napisz do nas</a>.</p>
 </Page>
 <style>

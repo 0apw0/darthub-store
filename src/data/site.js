@@ -8,6 +8,8 @@ export const SITE = {
   regon: '',
   email: 'paw.twitch69@gmail.com', // TODO: docelowy mail sklepu
   phone: '',
+  // Link do filmu YouTube z instrukcją montażu ringu (Autodarts). Pusty = strona i linki ukryte.
+  autodartsVideo: '',
   googleReviewsUrl: 'https://maps.app.goo.gl/2eoCKVs4TyumBHQW9',
 };
 
