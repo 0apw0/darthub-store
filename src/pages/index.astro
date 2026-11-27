@@ -29,9 +29,19 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
   <section class="reviews-top" id="opinie">
     <div class="wrap">
       <h2>Co mówią klienci</h2>
-      <div class="reviews-widget">
-        <script is:inline defer async src="https://cdn.trustindex.io/loader.js?8554b1b863fc718f8936515ac22"></script>
-      </div>
+      <div class="reviews-widget" id="ti-box"></div>
+      <script is:inline>
+        // Trustindex ładowany po załadowaniu strony – wstawiony od razu w HTML nie renderował się na telefonach.
+        (function () {
+          function go() {
+            var s = document.createElement('script');
+            s.src = 'https://cdn.trustindex.io/loader.js?8554b1b863fc718f8936515ac22';
+            s.async = true;
+            document.getElementById('ti-box').appendChild(s);
+          }
+          if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+        })();
+      </script>
       <p style="margin-top:12px"><a href={SITE.googleReviewsUrl} target="_blank" rel="noopener">Wszystkie opinie w Google →</a></p>
     </div>
   </section>
