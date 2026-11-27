@@ -31,12 +31,19 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
       <h2>Co mówią klienci</h2>
       <div class="reviews-widget" id="ti-box"></div>
       <script is:inline>
-        // Trustindex ładowany po załadowaniu strony – wstawiony od razu w HTML nie renderował się na telefonach.
+        // Trustindex ładowany po załadowaniu strony.
         (function () {
           function go() {
             var s = document.createElement('script');
             s.src = 'https://cdn.trustindex.io/loader.js?8554b1b863fc718f8936515ac22';
             s.async = true;
+            // Na telefonach widżet czeka na pierwsze dotknięcie ekranu – wywołujemy je od razu.
+            s.onload = function () {
+              setTimeout(function () {
+                window.dispatchEvent(new Event('touchstart'));
+                document.dispatchEvent(new Event('touchstart'));
+              }, 300);
+            };
             document.getElementById('ti-box').appendChild(s);
           }
           if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
