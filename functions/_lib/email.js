@@ -87,12 +87,13 @@ export function customerEmail(o) {
   return { subject, text, html };
 }
 
-export async function sendEmail(env, { to, subject, text, html, replyTo }) {
-  if (!env.RESEND_API_KEY) { console.log('[email skipped – no RESEND_API_KEY]', to, subject); return; }
+export async function sendEmail(env, { to, subject, text, html, replyTo, attachments }) {
+  if (!env.RESEND_API_KEY) { console.log('[email skipped – no RESEND_API_KEY]', to, subject, attachments?.map((a) => a.filename)); return true; }
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: env.MAIL_FROM || 'Darthub <onboarding@resend.dev>', to: [to], subject, text, html, reply_to: replyTo }),
+    body: JSON.stringify({ from: env.MAIL_FROM || 'Darthub <onboarding@resend.dev>', to: [to], subject, text, html, reply_to: replyTo, attachments }),
   });
   if (!res.ok) console.error('resend error', res.status, await res.text());
+  return res.ok;
 }

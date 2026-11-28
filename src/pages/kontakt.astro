@@ -19,6 +19,7 @@ import { SITE } from '../data/site.js';
       </select>
     </label>
     <label>Wiadomość<textarea name="wiadomosc" id="wiadomosc" required maxlength="2000" rows="5"></textarea></label>
+    <label>Zdjęcie lub plik (opcjonalnie)<input type="file" name="plikInput" id="plik" accept="image/*,.pdf" /><span class="muted tiny">Zdjęcie, zrzut ekranu lub PDF, do 8 MB.</span></label>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <button class="btn big" type="submit">Wyślij wiadomość</button>
     <p class="formmsg" id="formMsg" role="status"></p>
@@ -40,13 +41,32 @@ import { SITE } from '../data/site.js';
     (document.getElementById('temat') as HTMLSelectElement).value = 'Pytanie o cenę';
     (document.getElementById('wiadomosc') as HTMLTextAreaElement).value = `Dzień dobry, proszę o cenę: ${q.slice(0, 80)}.`;
   }
+  const toB64 = (blob: Blob) => new Promise<string>((ok, err) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = err; r.readAsDataURL(blob); });
+  // Duże zdjęcia z telefonu zmniejszamy do 2000 px (JPEG), żeby szybciej szły. Gdy przeglądarka nie umie ich odczytać, wysyłamy oryginał.
+  async function packFile(f: File) {
+    if (f.type.startsWith('image/') && f.size > 1.5 * 1024 * 1024) {
+      try {
+        const bmp = await createImageBitmap(f);
+        const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+        const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+        c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height);
+        const blob = await new Promise<Blob | null>((ok) => c.toBlob(ok, 'image/jpeg', 0.85));
+        if (blob) return { name: f.name.replace(/\.[^.]+$/, '') + '.jpg', data: await toB64(blob) };
+      } catch {}
+    }
+    return { name: f.name, data: await toB64(f) };
+  }
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(form) as any);
+    const data: any = Object.fromEntries(new FormData(form) as any);
+    delete data.plikInput;
+    const f = (document.getElementById('plik') as HTMLInputElement).files?.[0];
     if (!data.imie || !data.kontakt || !String(data.wiadomosc).trim()) { msg.textContent = 'Uzupełnij imię, kontakt i wiadomość.'; msg.className = 'formmsg err'; return; }
+    if (f && f.size > 8 * 1024 * 1024) { msg.textContent = 'Plik jest za duży (maks. 8 MB).'; msg.className = 'formmsg err'; return; }
     const btn = form.querySelector('button')!;
     btn.disabled = true; btn.textContent = 'Wysyłam…';
     try {
+      if (f) data.plik = await packFile(f);
       const r = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
       if (!r.ok) throw new Error();
       form.reset();
