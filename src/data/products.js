@@ -11,8 +11,8 @@ export const PRODUCTS = [
     variants: [
       { id: 'zwykla', name: 'z konsolą standardową', price: 139900 },
       { id: 'dotykowa', name: 'z konsolą dotykową', price: 199900 },
-      { id: 'zwykla-tarcza', name: 'z konsolą standardową + tarcza Blade 6, lotki i opona', price: 189900 },
-      { id: 'dotykowa-tarcza', name: 'z konsolą dotykową + tarcza Blade 6, lotki i opona', price: 249900 },
+      { id: 'zwykla-tarcza', name: 'z konsolą standardową + tarcza Blade 6, lotki i opona', price: 209900 },
+      { id: 'dotykowa-tarcza', name: 'z konsolą dotykową + tarcza Blade 6, lotki i opona', price: 269900 },
     ],
     features: [
       'Ring z 3 kamerami – automatyczne rozpoznawanie rzutów',
@@ -77,7 +77,7 @@ export const PRODUCTS = [
     badge: 'Zestaw startowy',
     brand: 'Winmau',
     images: ['/img/tarcza-blade6.svg'], // TODO: prawdziwe zdjęcie zestawu
-    variants: [{ id: 'standard', name: '', price: 59900 }],
+    variants: [{ id: 'standard', name: '', price: 80000 }],
     features: [
       'Winmau Blade 6 – turniejowa tarcza sizalowa',
       'Opona (surround) chroniąca ścianę przed chybionymi rzutami',
