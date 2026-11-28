@@ -66,6 +66,6 @@ h1{font-size:clamp(2rem,5vw,3.4rem)} h2{font-size:clamp(1.5rem,3.4vw,2.3rem)} h3
 .prose li{margin:.3em 0}
 .note{background:rgba(255,190,60,.1);border:1px solid rgba(255,190,60,.35);color:#ffd27a;padding:12px 16px;border-radius:12px;font-size:.9rem}
 input[type=radio],input[type=checkbox]{width:auto}
-input:where(:not([type=radio],[type=checkbox])),select{font:inherit;color:var(--text);background:var(--bg2);border:1.5px solid var(--line);border-radius:10px;padding:.7em .9em;width:100%}
+input:where(:not([type=radio],[type=checkbox])),select,textarea{font:inherit;color:var(--text);background:var(--bg2);border:1.5px solid var(--line);border-radius:10px;padding:.7em .9em;width:100%}
 input:focus,select:focus{outline:none;border-color:var(--blue)}
 label{font-weight:500}

@@ -102,7 +102,7 @@ const jsonLd = {
                   <span class="muted">{a.short}</span>
                   {Number.isInteger(v.price)
                     ? <button class="btn xadd" data-id={a.id} data-v={v.id}>+ Dodaj · {formatPrice(v.price)}</button>
-                    : <a class="btn ghost" href="/kontakt">Zapytaj o cenę</a>}
+                    : <a class="btn ghost" href={`/kontakt?produkt=${encodeURIComponent(a.name)}`}>Zapytaj o cenę</a>}
                 </div>
               </div>
             );

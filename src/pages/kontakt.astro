@@ -2,10 +2,66 @@
 import Page from '../layouts/Page.astro';
 import { SITE } from '../data/site.js';
 ---
-<Page title="Kontakt">
-  <p>Masz pytanie o zestaw, montaż albo zamówienie? Napisz – odpowiadamy zwykle tego samego dnia.</p>
-  <p style="font-size:1.2rem"><a href={`mailto:${SITE.email}`}>✉️ {SITE.email}</a></p>
+<Page title="Kontakt" description="Napisz lub zadzwoń do Darthub – pytania o zestawy, akcesoria, ceny i montaż. Odpowiadam osobiście, zwykle tego samego dnia.">
+  <p>Masz pytanie o zestaw, akcesoria, cenę albo montaż? Wypełnij formularz – odpowiadam osobiście, zwykle tego samego dnia.</p>
+
+  <form class="card cform" id="contactForm" novalidate>
+    <label>Imię<input name="imie" required maxlength="80" autocomplete="given-name" /></label>
+    <label>E-mail lub telefon<input name="kontakt" required maxlength="120" autocomplete="email" /></label>
+    <label>Temat
+      <select name="temat" id="temat">
+        <option>Pytanie o produkt</option>
+        <option>Pytanie o cenę</option>
+        <option>Moje zamówienie</option>
+        <option>Montaż i konfiguracja</option>
+        <option>Oferta dla firm</option>
+        <option>Inne</option>
+      </select>
+    </label>
+    <label>Wiadomość<textarea name="wiadomosc" id="wiadomosc" required maxlength="2000" rows="5"></textarea></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button class="btn big" type="submit">Wyślij wiadomość</button>
+    <p class="formmsg" id="formMsg" role="status"></p>
+    <p class="muted tiny">Dane wykorzystam tylko do odpowiedzi na wiadomość (<a href="/polityka-prywatnosci">polityka prywatności</a>).</p>
+  </form>
+
+  <h2>Albo bezpośrednio</h2>
   {SITE.phone && <p style="font-size:1.2rem"><a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>📞 {SITE.phone}</a></p>}
+  <p style="font-size:1.2rem"><a href={`mailto:${SITE.email}`}>✉️ {SITE.email}</a></p>
   <h2>Dane sprzedawcy</h2>
   <p>{SITE.companyName}<br />{SITE.address}<br />NIP: {SITE.nip}</p>
 </Page>
+
+<script>
+  const form = document.getElementById('contactForm') as HTMLFormElement;
+  const msg = document.getElementById('formMsg')!;
+  const q = new URLSearchParams(location.search).get('produkt');
+  if (q) {
+    (document.getElementById('temat') as HTMLSelectElement).value = 'Pytanie o cenę';
+    (document.getElementById('wiadomosc') as HTMLTextAreaElement).value = `Dzień dobry, proszę o cenę: ${q.slice(0, 80)}.`;
+  }
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form) as any);
+    if (!data.imie || !data.kontakt || !String(data.wiadomosc).trim()) { msg.textContent = 'Uzupełnij imię, kontakt i wiadomość.'; msg.className = 'formmsg err'; return; }
+    const btn = form.querySelector('button')!;
+    btn.disabled = true; btn.textContent = 'Wysyłam…';
+    try {
+      const r = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+      if (!r.ok) throw new Error();
+      form.reset();
+      msg.textContent = '✓ Dziękuję! Odezwę się najszybciej, jak to możliwe.'; msg.className = 'formmsg ok';
+    } catch {
+      msg.textContent = 'Nie udało się wysłać. Zadzwoń lub napisz bezpośrednio – dane poniżej.'; msg.className = 'formmsg err';
+    } finally { btn.disabled = false; btn.textContent = 'Wyślij wiadomość'; }
+  });
+</script>
+
+<style>
+.cform{padding:24px;display:grid;gap:14px;max-width:560px;margin:24px 0 8px}
+.cform label{display:grid;gap:6px;font-size:.92rem}
+.cform textarea{resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.formmsg{margin:0;min-height:1.4em}.formmsg.ok{color:var(--ok)}.formmsg.err{color:var(--err)}
+.tiny{font-size:.82rem;margin:0}
+</style>
