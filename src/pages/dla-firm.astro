@@ -1,0 +1,167 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, VAT_NOTE, B2B_PACKAGES } from '../data/site.js';
+const zl = (n) => n.toLocaleString('pl-PL') + ' zł';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Wyposażenie strefy darta dla pubów i hoteli – Darthub',
+  provider: { '@type': 'Organization', name: 'Darthub', url: 'https://darthubpl.com/' },
+  areaServed: 'PL',
+  serviceType: 'Elektroniczna tarcza do darta do pubu, hotelu i strefy rozrywki',
+};
+const perks = [
+  { t: '100% bezobsługowo (tryb kiosk)', d: 'Włączasz do gniazdka i działa. Bez klawiatury, myszki i bez angażowania barmana – goście sami wybierają grę na ekranie.', i: 'M13 2 3 14h9l-1 8 10-12h-9l1-8z' },
+  { t: 'Cicha i bezawaryjna praca', d: 'Konsola bez aktywnego chłodzenia – zero szumu wentylatorów na sali. Oświetlenie LED tarczy ma niezależne zasilanie.', i: 'M11 5 6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6' },
+  { t: 'Proste rozliczenie na firmę', d: 'Pełna faktura kosztowa. Cena całkowita bez doliczania 23% VAT – sprzedawca korzysta ze zwolnienia z VAT. Brak opłat licencyjnych.', i: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5' },
+  { t: 'Personalizacja pod lokal', d: 'Dopasujemy kolorystykę elementów do wnętrza albo dodamy logo Twojego pubu lub hotelu.', i: 'M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2zM6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z' },
+];
+---
+<Base
+  title="Elektroniczna tarcza do darta do pubu i hotelu – oferta dla firm"
+  description="Bezobsługowe stanowiska do darta z automatycznym liczeniem punktów (Autodarts) dla pubów, hoteli i stref rozrywki. Gotowe pakiety, faktura, 14 dni testu w lokalu."
+  jsonLd={jsonLd}
+>
+  <section class="hero-b2b">
+    <div class="wrap">
+      <span class="badge">Dla pubów · hoteli · klubów · stref rozrywki · biur</span>
+      <h1>Strefa darta, która przyciąga gości i zarabia na barze</h1>
+      <p class="lead">Bez żetonów, bez abonamentów i bez angażowania obsługi. Stanowisko z automatycznym liczeniem punktów działa samo – Ty liczysz tylko utarg.</p>
+      <div class="cta">
+        <a class="btn big" href="#test">Przetestuj 14 dni za darmo</a>
+        <a class="btn ghost big" href="#pakiety">Zobacz pakiety</a>
+      </div>
+    </div>
+    <img class="hero-b2b-img" src="/img/klienci/1.jpg" alt="Stanowisko do darta Darthub w lokalu" loading="eager" />
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Dlaczego właściciele lokali wybierają Darthub</h2>
+      <div class="perks">
+        {perks.map((p) => (
+          <div class="card perk">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={p.i} /></svg>
+            <h3>{p.t}</h3>
+            <p class="muted">{p.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="pakiety">
+    <div class="wrap">
+      <h2>Gotowe pakiety pod klucz</h2>
+      <p class="muted">Wyposażenie strefy rozrywki w hotelu, pubie czy klubie – dostarczamy komplet, Ty wieszasz i włączasz.</p>
+      <div class="pkgs">
+        {B2B_PACKAGES.map((p) => (
+          <article class:list={['card pkg', { featured: p.featured }]}>
+            {p.featured && <span class="badge">Najczęściej wybierany</span>}
+            <h3>{p.name}</h3>
+            <p class="seats">{p.seats}</p>
+            <p class="pprice">{p.price ? zl(p.price) : 'Wycena indywidualna'}</p>
+            <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
+            <a class="btn" href="#test" data-pkg={p.name}>{p.price ? 'Zamów / zapytaj' : 'Poproś o wycenę'}</a>
+          </article>
+        ))}
+      </div>
+      <p class="note-vat">{VAT_NOTE.replace('Cena całkowita.', 'Podane ceny są cenami całkowitymi.')}</p>
+    </div>
+  </section>
+
+  <section class="section" id="test">
+    <div class="wrap test">
+      <div>
+        <span class="badge">Bez ryzyka</span>
+        <h2>Przetestuj w swoim lokalu przez 14 dni bez zobowiązań</h2>
+        <p>Przywozimy kompletne stanowisko na <b>wolnostojącym stojaku</b> – zero wiercenia w ścianach. Goście grają, Ty sprawdzasz, jak to wpływa na ruch i sprzedaż. Jeśli się nie sprawdzi, zabieramy sprzęt.</p>
+        <p class="muted">Oferta testu dotyczy lokali w regionie (Śląsk i okolice). Z innych miast – napisz, ustalimy szczegóły.</p>
+        <div class="direct">
+          {SITE.phone && <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>📞 {SITE.phone}</a>}
+          <a href={`mailto:${SITE.email}?subject=Darthub%20dla%20firm`}>✉️ {SITE.email}</a>
+        </div>
+      </div>
+      <form class="card lead" id="leadForm" novalidate>
+        <h3>Zamów test lub wycenę</h3>
+        <label>Nazwa firmy / lokalu<input name="firma" required maxlength="120" autocomplete="organization" /></label>
+        <label>Miasto<input name="miasto" required maxlength="80" autocomplete="address-level2" /></label>
+        <label>Telefon lub e-mail<input name="kontakt" required maxlength="120" autocomplete="email" /></label>
+        <label>Liczba stanowisk
+          <select name="stanowiska"><option>1</option><option selected>2</option><option>3</option><option>4+</option><option>Nie wiem jeszcze</option></select>
+        </label>
+        <label>Pakiet / wiadomość (opcjonalnie)<input name="wiadomosc" id="pkgField" maxlength="500" /></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn big" type="submit">Wyślij zgłoszenie</button>
+        <p class="formmsg" id="formMsg" role="status"></p>
+        <p class="muted tiny">Odpowiadam osobiście, zwykle tego samego dnia. Dane wykorzystam tylko do kontaktu w sprawie oferty (<a href="/polityka-prywatnosci">polityka prywatności</a>).</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>Jak to wygląda w praktyce</h2>
+      <div class="gal">{[2, 6, 7, 8].map((n) => <img src={`/img/klienci/${n}.jpg`} alt="Stanowisko Darthub u klienta" loading="lazy" />)}</div>
+      <p style="margin-top:20px"><a href="/instrukcja-montazu">▶ Zobacz film z montażu</a> · <a href="/#opinie">Opinie klientów (5,0 w Google)</a></p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('leadForm') as HTMLFormElement;
+  const msg = document.getElementById('formMsg')!;
+  const pkg = document.getElementById('pkgField') as HTMLInputElement;
+  document.querySelectorAll<HTMLAnchorElement>('[data-pkg]').forEach((a) =>
+    a.addEventListener('click', () => { pkg.value = 'Interesuje mnie: ' + a.dataset.pkg; }));
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form) as any);
+    if (!data.firma || !data.miasto || !data.kontakt) { msg.textContent = 'Uzupełnij nazwę lokalu, miasto i kontakt.'; msg.className = 'formmsg err'; return; }
+    const btn = form.querySelector('button')!;
+    btn.disabled = true; btn.textContent = 'Wysyłam…';
+    try {
+      const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+      if (!r.ok) throw new Error();
+      form.reset();
+      msg.textContent = '✓ Dziękuję! Odezwę się najszybciej, jak to możliwe.'; msg.className = 'formmsg ok';
+    } catch {
+      msg.textContent = 'Nie udało się wysłać. Napisz proszę bezpośrednio na adres e-mail obok.'; msg.className = 'formmsg err';
+    } finally { btn.disabled = false; btn.textContent = 'Wyślij zgłoszenie'; }
+  });
+</script>
+
+<style>
+.hero-b2b{position:relative;padding:56px 0;background:radial-gradient(900px 500px at 85% 10%,rgba(63,130,220,.25),transparent 60%);overflow:hidden}
+.hero-b2b .wrap{position:relative;z-index:1;max-width:var(--max)}
+.hero-b2b h1{max-width:16em;margin-top:12px}
+.hero-b2b .lead{font-size:1.12rem;color:var(--muted);max-width:36em}
+.hero-b2b-img{display:none}
+@media(min-width:1000px){.hero-b2b .wrap>*{max-width:600px}.hero-b2b-img{display:block;position:absolute;right:max(16px,calc((100vw - var(--max))/2 + 16px));top:40px;bottom:40px;width:min(36vw,460px);height:calc(100% - 80px);object-fit:cover;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.5)}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.alt{background:var(--bg2)}
+.perks{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:24px}
+.perk{padding:24px}.perk svg{color:var(--blue2);margin-bottom:12px}.perk p{margin:0}
+.pkgs{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:24px;align-items:stretch}
+.pkg{padding:26px;display:flex;flex-direction:column;gap:6px}
+.pkg.featured{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.pkg .badge{align-self:flex-start}
+.pkg h3{margin:6px 0 0}
+.seats{color:var(--muted);margin:0}
+.pprice{font-size:1.6rem;font-weight:700;margin:8px 0}
+.pkg ul{padding-left:20px;margin:0 0 18px;flex:1}
+.pkg li{margin:5px 0}
+.note-vat{margin-top:16px;color:var(--muted);font-size:.92rem}
+.test{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media(max-width:860px){.test{grid-template-columns:1fr;gap:24px}}
+.direct{display:grid;gap:10px;margin-top:20px;font-size:1.1rem;font-weight:600}
+.lead{padding:24px;display:grid;gap:14px}
+.lead h3{margin:0}
+.lead label{display:grid;gap:6px;font-size:.92rem}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.formmsg{margin:0;min-height:1.4em}.formmsg.ok{color:var(--ok)}.formmsg.err{color:var(--err)}
+.tiny{font-size:.8rem;margin:0}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+@media(max-width:700px){.gal{grid-template-columns:repeat(2,1fr)}}
+</style>

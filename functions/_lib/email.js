@@ -3,6 +3,8 @@ import { SITE } from '../../src/data/site.js';
 const zl = (g) => (g / 100).toLocaleString('pl-PL', { minimumFractionDigits: 2 }) + ' zł';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+const cf = (s, key) => (s.custom_fields || []).find((f) => f.key === key)?.text?.value || '';
+
 export function orderFromSession(s) {
   const m = s.metadata || {};
   const cd = s.customer_details || {};
@@ -16,7 +18,8 @@ export function orderFromSession(s) {
     email: cd.email || '',
     phone: cd.phone || '',
     address: [addr.line1, addr.line2, [addr.postal_code, addr.city].filter(Boolean).join(' ')].filter(Boolean).join(', '),
-    taxId: (cd.tax_ids || []).map((t) => t.value).join(', '),
+    taxId: [...(cd.tax_ids || []).map((t) => t.value), cf(s, 'nip')].filter(Boolean).join(', '),
+    company: cf(s, 'firma'),
     items: (s.line_items?.data || []).map((l) => ({ name: l.description, qty: l.quantity, total: l.amount_total })),
     subtotal: s.amount_subtotal,
     shipping: s.total_details?.amount_shipping ?? s.shipping_cost?.amount_total ?? 0,
@@ -44,6 +47,7 @@ export function ownerEmail(o) {
     `  Telefon:  ${o.phone}`,
     `  E-mail:   ${o.email}`,
     o.delivery === 'paczkomat' && o.address ? `  Adres (do faktury): ${o.address}` : null,
+    o.company ? `  Firma (faktura): ${o.company}` : null,
     o.taxId ? `  NIP: ${o.taxId}` : null,
     '',
     `Produkty: ${zl(o.subtotal)}   Dostawa: ${zl(o.shipping)}   ZAPŁACONO: ${zl(o.total)}`,
@@ -62,7 +66,7 @@ export function ownerEmail(o) {
   <tr><td style="padding:6px 0;color:#666">Dostawa</td><td style="text-align:right;color:#666">${zl(o.shipping)}</td></tr>
   <tr><td style="padding:6px 0;font-weight:700">Razem</td><td style="text-align:right;font-weight:700">${zl(o.total)}</td></tr></table>
   <h3 style="margin:22px 0 8px">Odbiorca</h3>
-  <table>${row('Imię i nazwisko', o.name)}${row('Telefon', o.phone)}${row('E-mail', o.email)}${row(o.delivery === 'paczkomat' ? 'Paczkomat' : 'Adres', o.delivery === 'paczkomat' ? o.paczkomat : o.address)}${o.delivery === 'paczkomat' ? row('Adres (faktura)', o.address) : ''}${row('NIP', o.taxId)}</table>
+  <table>${row('Imię i nazwisko', o.name)}${row('Telefon', o.phone)}${row('E-mail', o.email)}${row(o.delivery === 'paczkomat' ? 'Paczkomat' : 'Adres', o.delivery === 'paczkomat' ? o.paczkomat : o.address)}${o.delivery === 'paczkomat' ? row('Adres (faktura)', o.address) : ''}${row('Firma (faktura)', o.company)}${row('NIP', o.taxId)}</table>
   <p style="margin-top:24px"><a href="${dash}" style="background:#3f82dc;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none">Otwórz płatność w Stripe</a></p>
   <pre style="background:#f6f6f6;padding:12px;border-radius:6px;font-size:13px;white-space:pre-wrap">${esc(text)}</pre>
 </div>`;

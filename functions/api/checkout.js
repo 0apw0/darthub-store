@@ -1,4 +1,4 @@
-import { PRODUCTS } from '../../src/data/products.js';
+import { findProduct } from '../../src/data/products.js';
 import { SHIPPING } from '../../src/data/site.js';
 import { stripe } from '../_lib/stripe.js';
 
@@ -21,10 +21,10 @@ export async function onRequestPost({ request, env }) {
   const items = Array.isArray(body.items) ? body.items.slice(0, 20) : [];
   const lines = [];
   for (const it of items) {
-    const p = PRODUCTS.find((x) => x.id === it?.id);
+    const p = findProduct(it?.id);
     const v = p?.variants.find((x) => x.id === it?.variant);
     const qty = Math.floor(Number(it?.qty));
-    if (!p || !v || !(qty >= 1 && qty <= 10)) continue;
+    if (!p || !v || !Number.isInteger(v.price) || !(qty >= 1 && qty <= 10)) continue;
     lines.push({ p, v, qty });
   }
   if (!lines.length) return json({ error: 'Koszyk jest pusty.' }, 400);
@@ -53,7 +53,7 @@ export async function onRequestPost({ request, env }) {
         unit_amount: v.price,
         product_data: {
           name: v.name ? `${p.name} – ${v.name}` : p.name,
-          images: [origin + p.images[0]],
+          images: p.images[0] ? [origin + p.images[0]] : undefined,
           metadata: { product_id: p.id, variant_id: v.id },
         },
       },
@@ -70,6 +70,10 @@ export async function onRequestPost({ request, env }) {
       },
     }],
     phone_number_collection: { enabled: true },
+    custom_fields: [
+      { key: 'firma', label: { type: 'custom', custom: 'Nazwa firmy do faktury (opcjonalnie)' }, type: 'text', optional: true, text: { maximum_length: 120 } },
+      { key: 'nip', label: { type: 'custom', custom: 'NIP do faktury (opcjonalnie)' }, type: 'text', optional: true, text: { maximum_length: 20 } },
+    ],
     metadata: { order_number: nr, delivery, paczkomat, summary: summary.slice(0, 480) },
     payment_intent_data: { description: `Zamówienie ${nr}`, metadata: { order_number: nr, delivery, paczkomat } },
     custom_text: {

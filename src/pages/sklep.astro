@@ -2,13 +2,15 @@
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { PRODUCTS } from '../data/products.js';
+import { VAT_NOTE } from '../data/site.js';
 ---
-<Base title="Sklep" description="Ring detekcyjny, konsola i pełny zestaw Darthub do automatycznego liczenia punktów w darta.">
+<Base title="Sklep – zestawy Autodarts, ringi z LED, konsole i stojaki na lotki" description="Zestaw Autodarts, ring detekcyjny z oświetleniem LED, konsola z pionowym ekranem i akcesoria (stojak na lotki). Polska produkcja, wysyłka InPost, faktura (zwolnienie z VAT).">
   <section class="section">
     <div class="wrap">
       <h1>Sklep</h1>
       <p class="muted" style="margin-bottom:32px">Wybierz pełny zestaw albo dobierz elementy osobno.</p>
       <div class="grid3">{PRODUCTS.map((p) => <ProductCard p={p} />)}</div>
+      <p class="muted" style="margin-top:20px;font-size:.9rem">{VAT_NOTE} Szukasz wyposażenia dla lokalu? <a href="/dla-firm">Oferta dla pubów i hoteli →</a></p>
     </div>
   </section>
 </Base>

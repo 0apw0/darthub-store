@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
-import { SITE } from '../data/site.js';
-const { title, jsonLd, noindex = false, image = '/img/zestaw.jpg', description = 'Darthub – automatyczne liczenie punktów w darta. Ring detekcyjny z 3 kamerami i konsola z ekranem. Wysyłka w całej Polsce.' } = Astro.props;
+import { SITE, VAT_NOTE } from '../data/site.js';
+const { title, jsonLd, noindex = false, image = '/img/zestaw.jpg', description = 'Zestaw Autodarts od polskiego producenta: ring detekcyjny z oświetleniem LED i konsola z pionowym ekranem. Do domu i do pubu. Od 1399 zł, bez abonamentu, faktura (zwolnienie z VAT).' } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site).href;
 const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie punktów w darta | Ring Autodarts i konsola';
 ---
@@ -31,17 +31,30 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
   <header class="hdr">
     <div class="wrap">
       <a class="logo" href="/" aria-label="Darthub – strona główna"><img src="/img/logo.jpg" alt="Darthub" width="117" height="34" /></a>
-      <nav>
+      <nav class="nav-d" aria-label="Menu główne">
         <a href="/sklep">Sklep</a>
         <a href="/instrukcja-montazu">Instrukcja</a>
-        <a class="hide-m" href="/#opinie">Opinie</a>
-        <a class="hide-m" href="/faq">FAQ</a>
-        <a class="hide-m" href="/kontakt">Kontakt</a>
+        <a href="/#opinie">Opinie</a>
+        <a href="/faq">FAQ</a>
+        <a href="/kontakt">Kontakt</a>
+        <a class="b2b" href="/dla-firm">Dla firm (Puby / Hotele)</a>
       </nav>
+      <a class="b2b b2b-m" href="/dla-firm">Dla firm</a>
       <a class="cartlink" href="/koszyk" aria-label="Koszyk">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
         <span class="count" data-cart-count data-n="0">0</span>
       </a>
+      <details class="menu-m">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <nav aria-label="Menu mobilne">
+          <a href="/sklep">Sklep</a>
+          <a href="/dla-firm">Dla firm (Puby / Hotele)</a>
+          <a href="/instrukcja-montazu">Instrukcja montażu</a>
+          <a href="/#opinie">Opinie</a>
+          <a href="/faq">FAQ</a>
+          <a href="/kontakt">Kontakt</a>
+        </nav>
+      </details>
     </div>
   </header>
   <main><slot /></main>
@@ -50,12 +63,14 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
       <div class="cols">
         <div>
           <img src="/img/logo.jpg" alt="Darthub" style="height:30px;width:auto;margin-bottom:12px" />
-          <p>Automatyczne liczenie punktów w darta. Projektujemy i składamy w Polsce.</p>
+          <p>Polski producent sprzętu do darta: konsole Autodarts, ringi detekcyjne z LED i akcesoria. Projektuję, składam i wspieram osobiście.</p>
+          <p class="legal">{SITE.companyName}<br />{SITE.address}<br />NIP: {SITE.nip}<br />{VAT_NOTE}</p>
         </div>
         <div><h4>Sklep</h4><ul>
           <li><a href="/produkt/pelny-zestaw">Pełny zestaw</a></li>
           <li><a href="/produkt/ring-detekcyjny">Ring detekcyjny</a></li>
           <li><a href="/produkt/konsola">Konsola</a></li>
+          <li><a href="/dla-firm"><b>Dla firm (Puby / Hotele)</b></a></li>
         </ul></div>
         <div><h4>Informacje</h4><ul>
           {SITE.autodartsVideo && <li><a href="/instrukcja-montazu">Instrukcja montażu</a></li>}
@@ -66,8 +81,11 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
         </ul></div>
         <div><h4>Kontakt</h4><ul>
           <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-          <li><a href="/kontakt">Formularz i dane firmy</a></li>
-        </ul></div>
+          {SITE.phone && <li><a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a></li>}
+          <li><a href="/kontakt">Dane firmy</a></li>
+        </ul>
+        <h4 style="margin-top:18px">Płatności i dostawa</h4>
+        <p class="pay">BLIK · Przelewy24 · Karta · Apple Pay · Google Pay<br />InPost Paczkomat · Kurier InPost</p></div>
       </div>
       <p style="margin-top:32px">© {new Date().getFullYear()} {SITE.companyName}. Płatności obsługuje Stripe.</p>
     </div>

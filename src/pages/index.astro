@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { PRODUCTS, formatPrice } from '../data/products.js';
-import { SITE } from '../data/site.js';
+import { SITE, VAT_NOTE } from '../data/site.js';
 import { REVIEWS, REVIEWS_RATING } from '../data/reviews.js';
 const zestaw = PRODUCTS[0];
 const jsonLd = {
@@ -23,15 +23,15 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
   <section class="hero">
     <div class="wrap hero-in">
       <div>
-        <span class="badge">Automatyczne liczenie punktów</span>
+        <span class="badge">Zestaw Autodarts · automatyczne liczenie punktów</span>
         <h1>Rzucaj. <span class="blue">Darthub</span> policzy resztę.</h1>
-        <p class="lead">Ring z trzema kamerami rozpoznaje każdy rzut, a konsola z ekranem prowadzi grę i ogłasza wynik. Koniec z kartką i liczeniem w pamięci.</p>
+        <p class="lead">Ring z trzema kamerami i oświetleniem LED rozpoznaje każdy rzut, a konsola z pionowym ekranem prowadzi grę i ogłasza wynik. Podłączasz i grasz – w domu, w pubie, w hotelu.</p>
         <div class="cta">
-          <a class="btn big" href={`/produkt/${zestaw.id}`}>Kup pełny zestaw – od {formatPrice(zestaw.variants[0].price)}</a>
-          <a class="btn ghost big" href="/sklep">Wszystkie produkty</a>
+          <a class="btn big" href="/sklep">Zobacz produkty do domu</a>
+          <a class="btn ghost big" href="/dla-firm">Oferta dla pubów i hoteli</a>
         </div>
         <ul class="trust">
-          <li>✓ Wysyłka w 1–3 dni</li><li>✓ BLIK, Przelewy24, karta</li><li>✓ 14 dni na zwrot</li>
+          <li>✓ Polska produkcja</li><li>✓ Wysyłka InPost w 1–3 dni</li><li>✓ BLIK, Apple Pay, Google Pay</li><li>✓ Faktura (zwolnienie z VAT)</li>
         </ul>
       </div>
       <img class="hero-img" src="/img/zestaw.jpg" alt="Pełny zestaw Darthub: ring detekcyjny na tarczy i konsola na ścianie" width="1206" height="1031" fetchpriority="high" />
@@ -65,6 +65,26 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
     </div>
   </section>
 
+  <section class="section alt" id="porownanie">
+    <div class="wrap">
+      <h2>Darthub vs. drogie systemy premium</h2>
+      <p class="muted">Gotowe systemy automatycznego liczenia punktów kosztują zwykle 3500–4500 zł. Zobacz, co dostajesz u nas.</p>
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead><tr><th></th><th class="us">Darthub</th><th>Systemy premium</th></tr></thead>
+          <tbody>
+            <tr><th>Cena kompletu</th><td class="us"><b>od {formatPrice(zestaw.variants[0].price)}</b></td><td>ok. 3500–4500 zł</td></tr>
+            <tr><th>Opłaty miesięczne</th><td class="us"><b>Brak obowiązkowych subskrypcji</b></td><td>Zależnie od producenta</td></tr>
+            <tr><th>Tarcza</th><td class="us"><b>Standardowe tarcze sizalowe</b> – także Twoja obecna</td><td>Zależnie od systemu</td></tr>
+            <tr><th>Oświetlenie LED</th><td class="us"><b>W zestawie</b>, z osobnym zasilaniem</td><td>Zależnie od modelu</td></tr>
+            <tr><th>Części i wsparcie</th><td class="us"><b>Polska produkcja</b>, części od ręki, kontakt bezpośrednio z twórcą</td><td>Często import i serwis za granicą</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small-note">{VAT_NOTE}</p>
+    </div>
+  </section>
+
   <section class="section alt">
     <div class="wrap">
       <h2>Produkty</h2>
@@ -77,6 +97,19 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
       <h2>Darthub u naszych klientów</h2>
       <p class="muted">Zestawy, które już grają w domach, klubach i pubach.</p>
       <div class="gallery">{gallery.map((src) => <img src={src} alt="Zestaw Darthub u klienta" loading="lazy" />)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="card b2b-teaser">
+        <div>
+          <span class="badge">Dla pubów, hoteli i stref rozrywki</span>
+          <h2>Strefa darta, która zarabia na barze</h2>
+          <p class="muted">Bezobsługowe stanowiska w trybie kiosk, bez żetonów i abonamentów. Gotowe pakiety na 1, 2 lub 4+ stanowisk i 14 dni testu w Twoim lokalu.</p>
+        </div>
+        <a class="btn big" href="/dla-firm">Zobacz ofertę dla firm</a>
+      </div>
     </div>
   </section>
 
@@ -96,6 +129,8 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
 .blue{color:var(--blue2)}
 .lead{font-size:1.15rem;color:var(--muted);max-width:34em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 20px}
+.cta .btn.big{padding:.95em 1.4em;font-size:1rem}
+@media(max-width:520px){.cta .btn{flex:1 1 100%}}
 .trust{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted);font-size:.95rem}
 @media(max-width:860px){.hero-in{grid-template-columns:1fr;gap:28px}.hero-img{order:-1}}
 .alt{background:var(--bg2)}
@@ -107,6 +142,18 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
 .review{padding:22px;margin:0}.stars{color:#ffc542;letter-spacing:2px}
 .review blockquote{margin:10px 0}
 .final{text-align:center}
+.cmp-wrap{overflow-x:auto;margin-top:24px;border-radius:16px;border:1px solid var(--line)}
+.cmp{width:100%;border-collapse:collapse;min-width:560px;background:var(--card)}
+.cmp th,.cmp td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:.95rem}
+.cmp thead th{font-size:1rem}
+.cmp tbody th{color:var(--muted);font-weight:500;width:26%}
+.cmp .us{background:rgba(63,130,220,.1)}
+.cmp thead .us{color:var(--blue2)}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.small-note{font-size:.85rem;margin-top:10px}
+.b2b-teaser{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:32px;background:linear-gradient(135deg,rgba(63,130,220,.18),var(--card))}
+.b2b-teaser h2{margin-top:10px}
+@media(max-width:760px){.b2b-teaser{flex-direction:column;align-items:flex-start;padding:24px}}
 .reviews-top{padding:24px 0 8px}
 .rsum{color:var(--muted);margin:0 0 16px}
 .stars{color:#ffc542;letter-spacing:2px}.stars.sm{font-size:.85rem}

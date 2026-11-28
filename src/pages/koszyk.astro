@@ -34,7 +34,7 @@ import { formatPrice } from '../data/products.js';
           <label class="terms"><input type="checkbox" id="terms" /> <span>Akceptuję <a href="/regulamin" target="_blank">regulamin</a> i <a href="/polityka-prywatnosci" target="_blank">politykę prywatności</a>.</span></label>
           <button class="btn big" id="go" style="width:100%">Przejdź do płatności</button>
           <p id="err" class="err" hidden></p>
-          <p class="muted small">Płatność obsługuje Stripe: BLIK, Przelewy24, karta, Apple Pay, Google Pay. Cena zawiera VAT, jeśli ma zastosowanie.</p>
+          <p class="muted small">Płatność obsługuje Stripe: BLIK, Przelewy24, karta, Apple Pay, Google Pay. Cena całkowita. Wystawiam fakturę (zwolnienie z VAT).</p>
         </aside>
       </div>
     </div>
@@ -51,7 +51,7 @@ import { formatPrice } from '../data/products.js';
   const delivery = () => (document.querySelector('input[name=delivery]:checked') as HTMLInputElement).value as keyof typeof SHIPPING;
 
   function render() {
-    const cart = getCart().filter((l: any) => findVariant(findProduct(l.id), l.variant));
+    const cart = getCart().filter((l: any) => Number.isInteger(findVariant(findProduct(l.id), l.variant)?.price));
     $('empty').hidden = cart.length > 0;
     $('full').hidden = cart.length === 0;
     let sub = 0;
@@ -59,7 +59,7 @@ import { formatPrice } from '../data/products.js';
       const p = findProduct(l.id)!, v = findVariant(p, l.variant)!;
       sub += v.price * l.qty;
       return `<div class="card line">
-        <img src="${p.images[0]}" alt="">
+        <img src="${p.images[0] || '/favicon.png'}" alt="">
         <div class="ln"><a href="/produkt/${p.id}"><b>${p.name}</b></a>${v.name ? `<div class="muted">${v.name}</div>` : ''}<div class="muted">${formatPrice(v.price)} / szt.</div></div>
         <div class="qty"><button data-id="${p.id}" data-v="${v.id}" data-d="-1" aria-label="Mniej">−</button><span>${l.qty}</span><button data-id="${p.id}" data-v="${v.id}" data-d="1" aria-label="Więcej">+</button></div>
         <div class="lp">${formatPrice(v.price * l.qty)}</div>

@@ -4,6 +4,7 @@ export const PRODUCTS = [
   {
     id: 'pelny-zestaw',
     name: 'Pełny zestaw Darthub',
+    seoTitle: 'Zestaw Autodarts – ring z LED i konsola z ekranem',
     short: 'Ring detekcyjny + konsola. Wszystko, czego potrzebujesz do automatycznego liczenia punktów.',
     badge: 'Najczęściej wybierany',
     images: ['/img/zestaw.jpg', '/img/ring.jpg', '/img/konsola.jpg', '/img/konsola-dotykowa.jpg'],
@@ -12,8 +13,9 @@ export const PRODUCTS = [
       { id: 'dotykowa', name: 'z konsolą dotykową', price: 199900 },
     ],
     features: [
-      'Ring z 3 kamerami – automatyczne rozpoznawanie rzutów',
-      'Konsola z ekranem i głośnikiem – wynik zawsze na widoku',
+      'Ring z 3 kamerami – automatyczne rozpoznawanie rzutów (Autodarts)',
+      'Oświetlenie LED tarczy z osobnym zasilaniem',
+      'Konsola z pionowym ekranem w trybie kiosk – podłączasz i grasz',
       'Gotowy do gry po podłączeniu',
       'Wybierz wersję konsoli: standardową lub dotykową',
     ],
@@ -24,6 +26,7 @@ export const PRODUCTS = [
   {
     id: 'ring-detekcyjny',
     name: 'Ring detekcyjny',
+    seoTitle: 'Ring detekcyjny z oświetleniem LED do darta (Autodarts)',
     short: 'Ring z 3 kamerami do podłączenia do Twojego komputera. Współpracuje z Autodarts.',
     badge: 'Współpracuje z Autodarts',
     images: ['/img/ring.jpg', '/img/ring-laptop.jpg', '/img/klienci/7.jpg'],
@@ -32,7 +35,8 @@ export const PRODUCTS = [
       '3 kamery – rozpoznawanie rzutów z każdej strony tarczy',
       'Podłączasz do własnego komputera',
       'Współpracuje z Autodarts',
-      'Montaż na standardowej tarczy',
+      'Oświetlenie LED z niezależnym zasilaniem',
+      'Montaż na standardowej tarczy sizalowej',
     ],
     inBox: ['Ring detekcyjny z 3 kamerami', 'Okablowanie', 'Elementy montażowe'],
     description:
@@ -41,6 +45,7 @@ export const PRODUCTS = [
   {
     id: 'konsola',
     name: 'Konsola Darthub',
+    seoTitle: 'Konsola do darta z pionowym ekranem (Autodarts, tryb kiosk)',
     short: 'Ekran z głośnikiem do prowadzenia gry. Wersja standardowa lub dotykowa.',
     badge: '',
     images: ['/img/konsola.jpg', '/img/konsola-dotykowa.jpg', '/img/konsola-zwykla.jpg', '/img/konsola-gra.jpg'],
@@ -50,6 +55,8 @@ export const PRODUCTS = [
     ],
     features: [
       'Duży pionowy ekran – wynik widoczny z linii rzutu',
+      'Tryb kiosk: włączasz do gniazdka i grasz (system Autodarts)',
+      'Bez wentylatorów – obudowa bez aktywnego chłodzenia, zero szumu',
       'Wbudowany głośnik',
       'Wersja standardowa (sterowanie klawiaturą) lub dotykowa',
       'Montaż na ścianie obok tarczy',
@@ -60,7 +67,16 @@ export const PRODUCTS = [
   },
 ];
 
-export const findProduct = (id) => PRODUCTS.find((p) => p.id === id);
+// Akcesoria do sekcji „Uzupełnij swoje stanowisko”.
+// Gdy price = null, przycisk zmienia się w „Zapytaj o cenę”. Gdy dodasz cenę, można je kupić od razu.
+export const ACCESSORIES = [
+  { id: 'stojak-na-lotki', name: 'Stojak na lotki', short: 'Porządek przy tarczy – lotki zawsze pod ręką.', images: [], variants: [{ id: 'standard', name: '', price: null }] }, // TODO: cena + zdjęcie
+  { id: 'adapter-stojaka', name: 'Adapter do stojaka', short: 'Montaż ringu i konsoli na stojaku wolnostojącym.', images: [], variants: [{ id: 'standard', name: '', price: null }] }, // TODO: cena + zdjęcie
+  { id: 'zestaw-prezentowy', name: 'Zestaw prezentowy', short: 'Gotowy pomysł na prezent dla gracza.', images: [], variants: [{ id: 'standard', name: '', price: null }] }, // TODO: cena + zdjęcie
+];
+const ALL = [...PRODUCTS, ...ACCESSORIES];
+
+export const findProduct = (id) => ALL.find((p) => p.id === id);
 export const findVariant = (p, v) => p?.variants.find((x) => x.id === v);
 export const formatPrice = (grosze) =>
   (grosze / 100).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/,00$/, '') + ' zł';

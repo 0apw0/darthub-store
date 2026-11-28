@@ -7,9 +7,12 @@ export const SITE = {
   nip: 'w trakcie nadawania', // TODO: wpisać NIP po otrzymaniu
   regon: '',
   email: 'paw.twitch69@gmail.com', // TODO: docelowy mail sklepu
-  phone: '',
+  phone: '', // TODO: numer telefonu, np. '+48 500 600 700' – pojawi się w stopce, kontakcie i na /dla-firm
   // Link do filmu YouTube z instrukcją montażu ringu (Autodarts). Pusty = strona i linki ukryte.
   autodartsVideo: 'https://youtu.be/_hs8Tb-fKso',
+  // Krótkie pionowe wideo (15–20 s, MP4 do 25 MB) do kart produktów, np. '/video/rzut.mp4'
+  // (plik wrzuć do public/video/). Pusty = sekcja ukryta.
+  proofVideo: '',
   googleReviewsUrl: 'https://maps.app.goo.gl/2eoCKVs4TyumBHQW9',
 };
 
@@ -17,3 +20,32 @@ export const SHIPPING = {
   paczkomat: { label: 'InPost Paczkomat', price: 2000, days: [1, 3] },
   kurier: { label: 'Kurier InPost', price: 2000, days: [1, 3] },
 };
+
+// Komunikat podatkowy – JDG ze zwolnieniem z VAT. Nie używamy „netto” ani „+23% VAT”.
+export const VAT_NOTE = 'Cena całkowita. Wystawiam fakturę (zwolnienie z VAT).';
+
+// Pakiety B2B na /dla-firm. price w złotych (np. 2499) albo null = „Wycena indywidualna”.
+export const B2B_PACKAGES = [
+  {
+    id: 'start',
+    name: 'Pakiet Start',
+    seats: '1 stanowisko',
+    price: null, // TODO: cena pakietu Start
+    items: ['Tarcza sizalowa', 'Ring detekcyjny z osobno zasilanym oświetleniem LED', 'Konsola z pionowym ekranem (tryb kiosk)', 'Uchwyt ścienny lub wolnostojący stojak'],
+  },
+  {
+    id: 'pub',
+    name: 'Pakiet Pub / Strefa Rozrywki',
+    seats: '2 stanowiska',
+    price: null, // TODO: cena pakietu Pub
+    featured: true,
+    items: ['Kompletne wyposażenie 2 stanowisk', 'Tarcze, ringi z LED, konsole', 'Uchwyty ścienne lub stojaki', 'Zestaw uchwytów na lotki'],
+  },
+  {
+    id: 'hotel',
+    name: 'Pakiet Hotel / Klub',
+    seats: '4+ stanowisk',
+    price: null, // zostaw null – wycena indywidualna
+    items: ['Dowolna liczba stanowisk', 'Personalizacja kolorów i logo lokalu', 'Pomoc przy uruchomieniu na miejscu', 'Bezpośrednie wsparcie techniczne'],
+  },
+];
