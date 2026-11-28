@@ -2,7 +2,7 @@
 import Page from '../layouts/Page.astro';
 import { SITE } from '../data/site.js';
 const qa = [
-  ['Czy ring współpracuje z Autodarts?', 'Tak. Ring detekcyjny podłączasz do swojego komputera i używasz z Autodarts. Konsola Darthub nie jest wtedy potrzebna.'],
+  ['Na jakim oprogramowaniu to działa?', 'Na własnym oprogramowaniu Darthub. Konsola pracuje w trybie kiosk: włączasz ją do gniazdka i od razu wybierasz grę na ekranie, bez instalowania czegokolwiek.'],
   ['Czym różni się konsola standardowa od dotykowej?', 'Obie mają ten sam pionowy ekran i głośnik, działają w trybie kiosk (podłączasz i grasz) i nie mają wentylatorów. Wersję dotykową obsługujesz palcem bezpośrednio na ekranie.'],
   ['Czy potrzebuję komputera?', 'Do pełnego zestawu – nie, wszystko działa na konsoli. Sam ring podłączasz do własnego komputera.'],
   ['Na jakiej tarczy działa?', 'Ring montujesz wokół standardowej tarczy sizalowej (np. Winmau Blade). Napisz do nas, jeśli masz nietypową tarczę.'],
@@ -14,7 +14,7 @@ const qa = [
 ---
 <Page title="Najczęstsze pytania">
   {qa.map(([q, a]) => <details class="card qa"><summary>{q}</summary><p class="muted">{a}</p></details>)}
-  {SITE.autodartsVideo && <p style="margin-top:28px"><a href="/instrukcja-montazu">▶ Film: jak zamontować ring i podłączyć go do Autodarts</a></p>}
+  {SITE.installVideo && <p style="margin-top:28px"><a href="/instrukcja-montazu">▶ Film: jak zamontować ring i uruchomić stanowisko</a></p>}
   <p style="margin-top:28px">Nie ma tu odpowiedzi? <a href="/kontakt">Napisz do nas</a>.</p>
 </Page>
 <style>

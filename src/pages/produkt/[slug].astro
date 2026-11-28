@@ -75,7 +75,7 @@ const jsonLd = {
       <div class="details">
         <div><h2>Opis</h2><p>{p.description}</p>
           <ul class="feat">{p.features.map((f) => <li>{f}</li>)}</ul>
-          {SITE.autodartsVideo && p.id !== 'konsola' && <p><a class="btn ghost" href="/instrukcja-montazu">▶ Zobacz instrukcję montażu (Autodarts)</a></p>}</div>
+          {SITE.installVideo && p.id !== 'konsola' && <p><a class="btn ghost" href="/instrukcja-montazu">▶ Zobacz instrukcję montażu</a></p>}</div>
         <div class="card box"><h3>W zestawie</h3><ul>{p.inBox.map((f) => <li>{f}</li>)}</ul></div>
       </div>
 

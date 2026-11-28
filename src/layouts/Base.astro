@@ -1,9 +1,9 @@
 ---
 import '../styles/global.css';
 import { SITE, VAT_NOTE } from '../data/site.js';
-const { title, jsonLd, noindex = false, image = '/img/zestaw.jpg', description = 'Zestaw Autodarts od polskiego producenta: ring detekcyjny z oświetleniem LED i konsola z pionowym ekranem. Do domu i do pubu. Od 1399 zł, bez abonamentu, faktura (zwolnienie z VAT).' } = Astro.props;
+const { title, jsonLd, noindex = false, image = '/img/zestaw.jpg', description = 'Elektroniczna tarcza do darta od polskiego producenta: ring detekcyjny z oświetleniem LED i konsola z pionowym ekranem na własnym oprogramowaniu Darthub. Do domu i do pubu. Od 1399 zł, bez abonamentu, faktura (zwolnienie z VAT).' } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site).href;
-const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie punktów w darta | Ring Autodarts i konsola';
+const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie punktów w darta | Ring z LED i konsola';
 ---
 <!doctype html>
 <html lang="pl">
@@ -63,7 +63,7 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
       <div class="cols">
         <div>
           <img src="/img/logo.jpg" alt="Darthub" style="height:30px;width:auto;margin-bottom:12px" />
-          <p>Polski producent sprzętu do darta: konsole Autodarts, ringi detekcyjne z LED i akcesoria. Projektuję, składam i wspieram osobiście.</p>
+          <p>Polski producent sprzętu do darta: konsole z automatycznym liczeniem punktów (własne oprogramowanie), ringi detekcyjne z LED i akcesoria. Projektuję, składam i wspieram osobiście.</p>
           <p class="legal">{SITE.companyName}<br />{SITE.address}<br />NIP: {SITE.nip}<br />{VAT_NOTE}</p>
         </div>
         <div><h4>Sklep</h4><ul>
@@ -73,7 +73,7 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
           <li><a href="/dla-firm"><b>Dla firm (Puby / Hotele)</b></a></li>
         </ul></div>
         <div><h4>Informacje</h4><ul>
-          {SITE.autodartsVideo && <li><a href="/instrukcja-montazu">Instrukcja montażu</a></li>}
+          {SITE.installVideo && <li><a href="/instrukcja-montazu">Instrukcja montażu</a></li>}
           <li><a href="/dostawa-i-platnosci">Dostawa i płatności</a></li>
           <li><a href="/zwroty">Zwroty i reklamacje</a></li>
           <li><a href="/regulamin">Regulamin</a></li>

@@ -5,12 +5,12 @@ function embed(url) {
   const m = String(url).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
   return m ? `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0` : '';
 }
-const src = embed(SITE.autodartsVideo);
+const src = embed(SITE.installVideo);
 ---
-<Page title="Instrukcja montażu ringu (Autodarts)" description="Film krok po kroku: jak zamontować ring detekcyjny Darthub i podłączyć go do Autodarts.">
-  <p>Zobacz, jak zamontować ring detekcyjny na tarczy i skonfigurować go z Autodarts. Montaż zajmuje zwykle kilkanaście minut.</p>
+<Page title="Instrukcja montażu ringu Darthub" description="Film krok po kroku: jak zamontować ring detekcyjny Darthub i uruchomić stanowisko.">
+  <p>Zobacz, jak zamontować ring detekcyjny na tarczy i uruchomić stanowisko. Montaż zajmuje zwykle kilkanaście minut.</p>
   {src ? (
-    <div class="video"><iframe src={src} title="Instrukcja montażu ringu Darthub – Autodarts" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="video"><iframe src={src} title="Instrukcja montażu ringu Darthub" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
   ) : (
     <p class="muted">Film pojawi się tu wkrótce.</p>
   )}
