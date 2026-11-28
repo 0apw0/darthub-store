@@ -7,7 +7,7 @@ export const SITE = {
   nip: 'w trakcie nadawania', // TODO: wpisać NIP po otrzymaniu
   regon: '',
   email: 'paw.twitch69@gmail.com', // TODO: docelowy mail sklepu
-  phone: '', // TODO: numer telefonu, np. '+48 500 600 700' – pojawi się w stopce, kontakcie i na /dla-firm
+  phone: '+48 515 275 780',
   // Link do filmu YouTube z instrukcją montażu. Pusty = strona i linki ukryte.
   installVideo: 'https://youtu.be/_hs8Tb-fKso',
   // Krótkie pionowe wideo (15–20 s, MP4 do 25 MB) do kart produktów, np. '/video/rzut.mp4'

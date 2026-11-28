@@ -1,11 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { PRODUCTS, ACCESSORIES, formatPrice } from '../../data/products.js';
+import { PRODUCTS, ACCESSORIES, formatPrice, findProduct } from '../../data/products.js';
 import { SITE, VAT_NOTE } from '../../data/site.js';
 export function getStaticPaths() {
   return PRODUCTS.map((p) => ({ params: { slug: p.id }, props: { p } }));
 }
 const { p } = Astro.props;
+const XSELL = [...(p.id !== 'tarcza-blade-6' ? [findProduct('tarcza-blade-6')] : []), ...ACCESSORIES];
 const v0 = p.variants[0];
 const others = PRODUCTS.filter((x) => x.id !== p.id);
 const url = new URL(`/produkt/${p.id}`, Astro.site).href;
@@ -15,7 +16,7 @@ const jsonLd = {
   name: p.name,
   description: p.description,
   image: p.images.map((i) => new URL(i, Astro.site).href),
-  brand: { '@type': 'Brand', name: 'Darthub' },
+  brand: { '@type': 'Brand', name: p.brand || 'Darthub' },
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'PLN',
@@ -75,11 +76,11 @@ const jsonLd = {
       <div class="details">
         <div><h2>Opis</h2><p>{p.description}</p>
           <ul class="feat">{p.features.map((f) => <li>{f}</li>)}</ul>
-          {SITE.installVideo && p.id !== 'konsola' && <p><a class="btn ghost" href="/instrukcja-montazu">▶ Zobacz instrukcję montażu</a></p>}</div>
+          {SITE.installVideo && !['konsola', 'tarcza-blade-6'].includes(p.id) && <p><a class="btn ghost" href="/instrukcja-montazu">▶ Zobacz instrukcję montażu</a></p>}</div>
         <div class="card box"><h3>W zestawie</h3><ul>{p.inBox.map((f) => <li>{f}</li>)}</ul></div>
       </div>
 
-      {SITE.proofVideo && (
+      {SITE.proofVideo && !p.brand && (
         <div class="proof">
           <video src={SITE.proofVideo} autoplay muted loop playsinline preload="metadata" aria-label="Rzut trzema lotkami i natychmiastowe liczenie punktów"></video>
           <div><h2>Zobacz, jak to działa</h2><p class="muted">Trzy lotki, wynik od razu na pionowym ekranie. Bez wpisywania, bez kartki, bez liczenia w pamięci.</p></div>
@@ -89,7 +90,7 @@ const jsonLd = {
       <section class="xsell">
         <h2>Uzupełnij swoje stanowisko</h2>
         <div class="xgrid">
-          {ACCESSORIES.map((a) => {
+          {XSELL.map((a) => {
             const v = a.variants[0];
             return (
               <div class="card xitem">
@@ -99,7 +100,7 @@ const jsonLd = {
                   <span class="muted">{a.short}</span>
                   {Number.isInteger(v.price)
                     ? <button class="btn xadd" data-id={a.id} data-v={v.id}>+ Dodaj · {formatPrice(v.price)}</button>
-                    : <a class="btn ghost" href={`mailto:${SITE.email}?subject=${encodeURIComponent('Pytanie: ' + a.name)}`}>Zapytaj o cenę</a>}
+                    : <a class="btn ghost" href="/kontakt">Zapytaj o cenę</a>}
                 </div>
               </div>
             );

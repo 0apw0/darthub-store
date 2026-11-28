@@ -5,7 +5,7 @@ import { SITE } from '../data/site.js';
 <Page title="Kontakt">
   <p>Masz pytanie o zestaw, montaż albo zamówienie? Napisz – odpowiadamy zwykle tego samego dnia.</p>
   <p style="font-size:1.2rem"><a href={`mailto:${SITE.email}`}>✉️ {SITE.email}</a></p>
-  {SITE.phone && <p style="font-size:1.2rem"><a href={`tel:${SITE.phone}`}>📞 {SITE.phone}</a></p>}
+  {SITE.phone && <p style="font-size:1.2rem"><a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>📞 {SITE.phone}</a></p>}
   <h2>Dane sprzedawcy</h2>
   <p>{SITE.companyName}<br />{SITE.address}<br />NIP: {SITE.nip}</p>
 </Page>

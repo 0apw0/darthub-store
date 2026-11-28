@@ -66,10 +66,29 @@ export const PRODUCTS = [
     description:
       'Konsola Darthub to ekran, który wisi obok tarczy i prowadzi całą grę: pokazuje wynik, podpowiada zakończenia i ogłasza punkty przez głośnik. Wybierz wersję standardową albo dotykową, którą obsługujesz palcem prosto z linii rzutu.',
   },
+  {
+    id: 'tarcza-blade-6',
+    name: 'Tarcza Winmau Blade 6 + opona + lotki',
+    seoTitle: 'Tarcza do darta Winmau Blade 6 z oponą i lotkami – zestaw startowy',
+    short: 'Profesjonalna tarcza sizalowa Winmau Blade 6 z ochronną oponą i kompletem lotek. Gotowa pod ring Darthub.',
+    badge: 'Zestaw startowy',
+    brand: 'Winmau',
+    images: ['/img/tarcza-blade6.svg'], // TODO: prawdziwe zdjęcie zestawu
+    variants: [{ id: 'standard', name: '', price: 59900 }],
+    features: [
+      'Winmau Blade 6 – turniejowa tarcza sizalowa',
+      'Opona (surround) chroniąca ścianę przed chybionymi rzutami',
+      'Komplet lotek stalowych w zestawie',
+      'Pasuje do ringu detekcyjnego Darthub',
+    ],
+    inBox: ['Tarcza Winmau Blade 6', 'Opona na tarczę', 'Komplet lotek', 'Elementy montażowe'],
+    description:
+      'Wszystko, czego potrzebujesz, żeby zacząć grać: turniejowa tarcza Winmau Blade 6, opona chroniąca ścianę i komplet lotek. Tarcza pasuje do ringu detekcyjnego Darthub, więc możesz zamówić ją razem z ringiem albo pełnym zestawem i mieć całe stanowisko w jednej paczce.',
+  },
 ];
 
 // Akcesoria do sekcji „Uzupełnij swoje stanowisko”.
-// Gdy price = null, przycisk zmienia się w „Zapytaj o cenę”. Gdy dodasz cenę, można je kupić od razu.
+// Gdy price = null, przycisk „Zapytaj o cenę” prowadzi do /kontakt. Gdy dodasz cenę, można je kupić od razu.
 export const ACCESSORIES = [
   { id: 'stojak-na-lotki', name: 'Stojak na lotki', short: 'Porządek przy tarczy – lotki zawsze pod ręką.', images: [], variants: [{ id: 'standard', name: '', price: null }] }, // TODO: cena + zdjęcie
   { id: 'adapter-stojaka', name: 'Adapter do stojaka', short: 'Montaż ringu i konsoli na stojaku wolnostojącym.', images: [], variants: [{ id: 'standard', name: '', price: null }] }, // TODO: cena + zdjęcie
