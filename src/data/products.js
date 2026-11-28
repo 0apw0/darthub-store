@@ -11,6 +11,8 @@ export const PRODUCTS = [
     variants: [
       { id: 'zwykla', name: 'z konsolą standardową', price: 139900 },
       { id: 'dotykowa', name: 'z konsolą dotykową', price: 199900 },
+      { id: 'zwykla-tarcza', name: 'z konsolą standardową + tarcza Blade 6, lotki i opona', price: 189900 },
+      { id: 'dotykowa-tarcza', name: 'z konsolą dotykową + tarcza Blade 6, lotki i opona', price: 249900 },
     ],
     features: [
       'Ring z 3 kamerami – automatyczne rozpoznawanie rzutów',
@@ -18,8 +20,9 @@ export const PRODUCTS = [
       'Konsola z pionowym ekranem w trybie kiosk – podłączasz i grasz',
       'Gotowy do gry po podłączeniu',
       'Wybierz wersję konsoli: standardową lub dotykową',
+      'Opcjonalnie z tarczą Winmau Blade 6, lotkami i oponą – kompletne stanowisko w jednej paczce (100 zł taniej niż osobno)',
     ],
-    inBox: ['Ring detekcyjny z 3 kamerami', 'Konsola Darthub (wybrana wersja)', 'Okablowanie i elementy montażowe'],
+    inBox: ['Ring detekcyjny z 3 kamerami', 'Konsola Darthub (wybrana wersja)', 'Okablowanie i elementy montażowe', 'W wersji z tarczą: tarcza Winmau Blade 6, opona i komplet lotek'],
     description:
       'Kompletny system do automatycznego liczenia punktów w darta. Ring z trzema kamerami rozpoznaje każdy rzut, a konsola Darthub pokazuje wynik i prowadzi grę. Zawieszasz, podłączasz i grasz – bez kartki, bez liczenia w pamięci.',
   },

@@ -50,7 +50,7 @@ const jsonLd = {
           <p class="vatline">{VAT_NOTE}</p>
           {p.variants.length > 1 && (
             <fieldset class="variants">
-              <legend>Wersja konsoli</legend>
+              <legend>{p.id === 'pelny-zestaw' ? 'Wybierz wersję' : 'Wersja konsoli'}</legend>
               {p.variants.map((v, i) => (
                 <label class="var">
                   <input type="radio" name="variant" value={v.id} data-price={formatPrice(v.price)} checked={i === 0} />
