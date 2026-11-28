@@ -6,7 +6,7 @@ export const SITE = {
   address: 'ul. Zadole 44a/80, 40-719 Katowice',
   nip: 'w trakcie nadawania', // TODO: wpisać NIP po otrzymaniu
   regon: '',
-  email: 'paw.twitch69@gmail.com', // TODO: docelowy mail sklepu
+  email: 'sklepdarthub@gmail.com',
   phone: '+48 515 275 780',
   // Link do filmu YouTube z instrukcją montażu. Pusty = strona i linki ukryte.
   installVideo: 'https://youtu.be/_hs8Tb-fKso',
