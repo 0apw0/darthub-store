@@ -35,12 +35,13 @@ export const PRODUCTS = [
       '3 kamery – rozpoznawanie rzutów z każdej strony tarczy',
       'Podłączasz do własnego komputera',
       'Działa z oprogramowaniem Darthub',
+      'Kompatybilny z programami takimi jak Autodarts',
       'Oświetlenie LED z niezależnym zasilaniem',
       'Montaż na standardowej tarczy sizalowej',
     ],
     inBox: ['Ring detekcyjny z 3 kamerami', 'Okablowanie', 'Elementy montażowe'],
     description:
-      'Ring detekcyjny z trzema kamerami i oświetleniem LED, który montujesz wokół tarczy. Działa z oprogramowaniem Darthub – automatyczne liczenie punktów, podpowiedzi zakończeń i statystyki.',
+      'Ring detekcyjny z trzema kamerami i oświetleniem LED, który montujesz wokół tarczy. Podłączasz go do własnego komputera i działa z oprogramowaniem Darthub – automatyczne liczenie punktów, podpowiedzi zakończeń i statystyki. Jest też kompatybilny z programami takimi jak Autodarts.',
   },
   {
     id: 'konsola',
