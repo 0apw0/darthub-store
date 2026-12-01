@@ -54,4 +54,4 @@ export const B2B_PACKAGES = [
 // Pusty = brak Google Analytics i brak banera cookies.
 // Opcjonalnie w Cloudflare (Variables and secrets) zmienna GA_API_SECRET:
 // wtedy zakup liczy serwer po potwierdzeniu płatności przez Stripe.
-export const GA_ID = '';
+export const GA_ID = 'G-EHLB6G04P2';
