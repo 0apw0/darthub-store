@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, VAT_NOTE, GA_ID } from '../data/site.js';
+import { SITE, VAT_NOTE, GA_ID, SOCIAL } from '../data/site.js';
 const { title, jsonLd, noindex = false, image = '/img/zestaw.jpg', description = 'Elektroniczna tarcza do darta od polskiego producenta: ring detekcyjny z oświetleniem LED i konsola z pionowym ekranem na własnym oprogramowaniu Darthub. Do domu i do pubu. Od 1399 zł, bez abonamentu, faktura (zwolnienie z VAT).' } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site).href;
 const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie punktów w darta | Ring z LED i konsola';
@@ -104,6 +104,10 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
           <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
           {SITE.phone && <li><a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a></li>}
           <li><a href="/kontakt">Dane firmy</a></li>
+        </ul>
+        <h4 style="margin-top:18px">Obserwuj nas</h4>
+        <ul class="social">
+          {SOCIAL.filter((s) => s.url).map((s) => <li><a href={s.url} target="_blank" rel="noopener me">{s.name}</a></li>)}
         </ul>
         <h4 style="margin-top:18px">Płatności i dostawa</h4>
         <p class="pay">BLIK · Karta · Apple Pay · Google Pay<br />InPost Paczkomat · Kurier InPost</p>

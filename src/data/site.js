@@ -16,6 +16,16 @@ export const SITE = {
   googleReviewsUrl: 'https://maps.app.goo.gl/2eoCKVs4TyumBHQW9',
 };
 
+// Profile w social mediach – pusty adres = link ukryty w stopce.
+export const SOCIAL = [
+  { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61586353597253' },
+  { name: 'Instagram', url: 'https://www.instagram.com/darthubpl/' },
+  { name: 'YouTube', url: 'https://www.youtube.com/@darthubpl' },
+  { name: 'TikTok', url: '' }, // TODO: https://www.tiktok.com/@darthubpl po dokończeniu w aplikacji
+  { name: 'X', url: 'https://x.com/darthubpl' },
+  { name: 'Pinterest', url: '' }, // TODO: adres profilu Pinterest
+];
+
 export const SHIPPING = {
   paczkomat: { label: 'InPost Paczkomat', price: 2000, days: [1, 5] },
   kurier: { label: 'Kurier InPost', price: 2000, days: [1, 5] },
