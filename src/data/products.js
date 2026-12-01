@@ -97,7 +97,29 @@ export const ACCESSORIES = [
   { id: 'adapter-stojaka', name: 'Adapter do stojaka', short: 'Montaż ringu i konsoli na stojaku wolnostojącym.', images: [], variants: [{ id: 'standard', name: '', price: null }] }, // TODO: cena + zdjęcie
   { id: 'zestaw-prezentowy', name: 'Zestaw prezentowy', short: 'Gotowy pomysł na prezent dla gracza.', images: [], variants: [{ id: 'standard', name: '', price: null }] }, // TODO: cena + zdjęcie
 ];
-const ALL = [...PRODUCTS, ...ACCESSORIES];
+// Produkty ukryte: mają własną stronę i działają w koszyku/Stripe, ale nie ma ich na liście sklepu,
+// stronie głównej ani w sitemapie (strona ma noindex). Prowadzi do nich tylko dyskretny link.
+export const HIDDEN_PRODUCTS = [
+  {
+    id: 'wersja-diy',
+    name: 'Wersja DIY – stelaż ringu',
+    seoTitle: 'Wersja DIY – stelaż ringu ze śrubami i insertami',
+    short: 'Sam stelaż ringu ze śrubami i insertami gwintowanymi – dla tych, którzy chcą zbudować resztę po swojemu.',
+    badge: 'Dla majsterkowiczów',
+    images: ['/img/ring.jpg'], // TODO: zdjęcie samego stelaża
+    variants: [{ id: 'standard', name: '', price: 21900 }],
+    features: [
+      'Stelaż ringu Darthub – ta sama konstrukcja co w gotowym ringu',
+      'Komplet śrub i insertów gwintowanych do złożenia',
+      'Bez kamer, elektroniki i oświetlenia LED – elementy dobierasz sam',
+      'Dla osób, które chcą zbudować system po swojemu',
+    ],
+    inBox: ['Stelaż ringu', 'Śruby', 'Inserty gwintowane'],
+    description:
+      'Wersja DIY to sam stelaż ringu Darthub razem ze śrubami i insertami gwintowanymi. W zestawie nie ma kamer, elektroniki ani oświetlenia LED – to propozycja dla osób, które chcą samodzielnie dobrać i zamontować resztę elementów. Jeśli wolisz gotowe rozwiązanie, wybierz ring detekcyjny albo pełny zestaw.',
+  },
+];
+const ALL = [...PRODUCTS, ...HIDDEN_PRODUCTS, ...ACCESSORIES];
 
 export const findProduct = (id) => ALL.find((p) => p.id === id);
 export const findVariant = (p, v) => p?.variants.find((x) => x.id === v);
