@@ -1,6 +1,7 @@
 import { findProduct } from '../../src/data/products.js';
 import { SHIPPING } from '../../src/data/site.js';
 import { stripe } from '../_lib/stripe.js';
+import { gaServerMode } from '../_lib/ga.js';
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } });
@@ -38,6 +39,10 @@ export async function onRequestPost({ request, env }) {
   const nr = orderNumber();
   const ship = SHIPPING[delivery];
   const shipName = delivery === 'paczkomat' ? `${ship.label} ${paczkomat}` : ship.label;
+  const ga = body.ga && typeof body.ga === 'object' ? body.ga : {};
+  const gaCid = /^[0-9.]{3,40}$/.test(String(ga.cid || '')) ? String(ga.cid) : '';
+  const gaSid = /^[0-9]{1,20}$/.test(String(ga.sid || '')) ? String(ga.sid) : '';
+  const gaItems = lines.map(({ p, v, qty }) => `${p.id}:${v.id}:${qty}`).join(',').slice(0, 480);
   const summary = lines.map(({ p, v, qty }) => `${qty}x ${p.name}${v.name ? ' – ' + v.name : ''}`).join('; ');
 
   const params = {
@@ -74,7 +79,7 @@ export async function onRequestPost({ request, env }) {
       { key: 'firma', label: { type: 'custom', custom: 'Nazwa firmy do faktury (opcjonalnie)' }, type: 'text', optional: true, text: { maximum_length: 120 } },
       { key: 'nip', label: { type: 'custom', custom: 'NIP do faktury (opcjonalnie)' }, type: 'text', optional: true, text: { maximum_length: 20 } },
     ],
-    metadata: { order_number: nr, delivery, paczkomat, summary: summary.slice(0, 480) },
+    metadata: { order_number: nr, delivery, paczkomat, summary: summary.slice(0, 480), ga_cid: gaCid, ga_sid: gaSid, ga_items: gaItems },
     payment_intent_data: { description: `Zamówienie ${nr}`, metadata: { order_number: nr, delivery, paczkomat } },
     custom_text: {
       submit: { message: delivery === 'paczkomat' ? `Paczka trafi do paczkomatu ${paczkomat}. Telefon jest potrzebny do powiadomienia SMS od InPost.` : 'Paczkę dostarczy kurier InPost na podany adres.' },
@@ -85,7 +90,7 @@ export async function onRequestPost({ request, env }) {
 
   try {
     const session = await stripe(env, 'POST', 'checkout/sessions', params);
-    return json({ url: session.url });
+    return json({ url: session.url, track: gaServerMode(env) ? 'server' : 'client' });
   } catch (e) {
     console.error('checkout error', e.message);
     return json({ error: 'Nie udało się rozpocząć płatności. Spróbuj ponownie za chwilę.' }, 502);

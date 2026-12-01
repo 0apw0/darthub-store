@@ -42,3 +42,9 @@ npm run preview                   # http://localhost:8788
 After adding or changing a variable in Cloudflare, you need a new deployment for it to take effect:
 Workers & Pages → darthub-store → **Deployments** tab → ⋯ next to the latest deployment → **Retry deployment**.
 A push to GitHub (`main`) also triggers a new deployment.
+
+## Statystyki
+- **Cloudflare Web Analytics** (bez cookies, liczy wszystkich): Workers & Pages → darthub-store → Metrics → Web Analytics → Enable.
+- **Google Analytics 4** (po zgodzie z banera): wpisz identyfikator `G-...` w `GA_ID` w `src/data/site.js`. Pusty = brak GA i brak banera.
+- Lejek: `select_item` → `view_item` → `add_to_cart` → `view_cart` → `begin_checkout` → `purchase`, plus `generate_lead` (formularze).
+- Zakup liczony przez serwer po webhooku Stripe, jeśli w Cloudflare jest zmienna `GA_API_SECRET` (GA4 → Strumienie danych → Klucze tajne interfejsu Measurement Protocol). Bez niej zakup wysyła strona `/zamowienie/sukces`.
