@@ -7,7 +7,7 @@ export const PRODUCTS = [
     seoTitle: 'Zestaw do automatycznego liczenia punktów – ring z LED i konsola z ekranem',
     short: 'Ring detekcyjny + konsola. Wszystko, czego potrzebujesz do automatycznego liczenia punktów.',
     badge: 'Najczęściej wybierany',
-    images: ['/img/zestaw.jpg', '/img/ring.jpg', '/img/konsola.jpg', '/img/konsola-dotykowa.jpg'],
+    images: ['/img/zestaw.jpg', '/img/konsola.jpg', '/img/ring-laptop.jpg'],
     variants: [
       { id: 'zwykla', name: 'z konsolą standardową', price: 139900 },
       { id: 'dotykowa', name: 'z konsolą dotykową', price: 199900 },
@@ -32,7 +32,7 @@ export const PRODUCTS = [
     seoTitle: 'Ring detekcyjny z oświetleniem LED do darta',
     short: 'Ring z 3 kamerami i oświetleniem LED – serce systemu automatycznego liczenia punktów Darthub.',
     badge: 'Oprogramowanie Darthub',
-    images: ['/img/ring.jpg', '/img/ring-laptop.jpg', '/img/klienci/7.jpg'],
+    images: ['/img/ring-laptop.jpg', '/img/klienci/7.jpg'],
     variants: [{ id: 'standard', name: '', price: 49900 }],
     features: [
       '3 kamery – rozpoznawanie rzutów z każdej strony tarczy',
@@ -52,7 +52,7 @@ export const PRODUCTS = [
     seoTitle: 'Konsola do darta z pionowym ekranem (tryb kiosk)',
     short: 'Ekran z głośnikiem do prowadzenia gry. Wersja standardowa lub dotykowa.',
     badge: '',
-    images: ['/img/konsola.jpg', '/img/konsola-dotykowa.jpg', '/img/konsola-zwykla.jpg', '/img/konsola-gra.jpg'],
+    images: ['/img/konsola.jpg', '/img/konsola-zwykla.jpg'],
     variants: [
       { id: 'zwykla', name: 'standardowa', price: 89900 },
       { id: 'dotykowa', name: 'dotykowa', price: 150000 },
