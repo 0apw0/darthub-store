@@ -76,15 +76,15 @@ export const PRODUCTS = [
     short: 'Profesjonalna tarcza sizalowa Winmau Blade 6 z ochronną oponą i kompletem lotek. Gotowa pod ring Darthub.',
     badge: 'Zestaw startowy',
     brand: 'Winmau',
-    images: ['/img/tarcza-blade6.svg'], // TODO: prawdziwe zdjęcie zestawu
+    images: ['/img/tarcza-blade6.jpg'],
     variants: [{ id: 'standard', name: '', price: 80000 }],
     features: [
       'Winmau Blade 6 – turniejowa tarcza sizalowa',
       'Opona (surround) chroniąca ścianę przed chybionymi rzutami',
-      'Komplet lotek stalowych w zestawie',
+      '6 lotek stalowych + zapasowe piórka i shafty',
       'Pasuje do ringu detekcyjnego Darthub',
     ],
-    inBox: ['Tarcza Winmau Blade 6', 'Opona na tarczę', 'Komplet lotek', 'Elementy montażowe'],
+    inBox: ['Tarcza Winmau Blade 6', 'Opona na tarczę (4 elementy)', '6 lotek stalowych', 'Zapasowe piórka, shafty i akcesoria', 'Elementy montażowe'],
     description:
       'Wszystko, czego potrzebujesz, żeby zacząć grać: turniejowa tarcza Winmau Blade 6, opona chroniąca ścianę i komplet lotek. Tarcza pasuje do ringu detekcyjnego Darthub, więc możesz zamówić ją razem z ringiem albo pełnym zestawem i mieć całe stanowisko w jednej paczce.',
   },
