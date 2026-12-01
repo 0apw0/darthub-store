@@ -1,5 +1,5 @@
-import { PRODUCTS } from '../data/products.js';
-const pages = ['/', '/sklep', ...PRODUCTS.map((p) => `/produkt/${p.id}`), '/dla-firm', '/instrukcja-montazu', '/faq', '/kontakt', '/dostawa-i-platnosci', '/zwroty', '/regulamin', '/polityka-prywatnosci'];
+import { PRODUCTS, SHOP_ONLY_PRODUCTS } from '../data/products.js';
+const pages = ['/', '/sklep', ...[...PRODUCTS, ...SHOP_ONLY_PRODUCTS].map((p) => `/produkt/${p.id}`), '/dla-firm', '/instrukcja-montazu', '/faq', '/kontakt', '/dostawa-i-platnosci', '/zwroty', '/regulamin', '/polityka-prywatnosci'];
 export function GET({ site }) {
   const today = new Date().toISOString().slice(0, 10);
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
