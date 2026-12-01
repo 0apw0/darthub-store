@@ -106,7 +106,7 @@ export const SHOP_ONLY_PRODUCTS = [
     seoTitle: 'Wersja DIY – stelaż ringu ze śrubami i insertami',
     short: 'Sam stelaż ringu ze śrubami i insertami gwintowanymi – dla tych, którzy chcą zbudować resztę po swojemu.',
     badge: 'Dla majsterkowiczów',
-    images: ['/img/ring.jpg'], // TODO: zdjęcie samego stelaża
+    images: ['/img/zestaw.jpg'], // TODO: zdjęcie samego stelaża
     variants: [{ id: 'standard', name: '', price: 21900 }],
     features: [
       'Stelaż ringu Darthub – ta sama konstrukcja co w gotowym ringu',
