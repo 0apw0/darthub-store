@@ -97,9 +97,9 @@ export const ACCESSORIES = [
   { id: 'adapter-stojaka', name: 'Adapter do stojaka', short: 'Montaż ringu i konsoli na stojaku wolnostojącym.', images: [], variants: [{ id: 'standard', name: '', price: null }] }, // TODO: cena + zdjęcie
   { id: 'zestaw-prezentowy', name: 'Zestaw prezentowy', short: 'Gotowy pomysł na prezent dla gracza.', images: [], variants: [{ id: 'standard', name: '', price: null }] }, // TODO: cena + zdjęcie
 ];
-// Produkty ukryte: mają własną stronę i działają w koszyku/Stripe, ale nie ma ich na liście sklepu,
-// stronie głównej ani w sitemapie (strona ma noindex). Prowadzi do nich tylko dyskretny link.
-export const HIDDEN_PRODUCTS = [
+// Produkty widoczne tylko na liście w /sklep: mają własną stronę i działają w koszyku/Stripe,
+// ale nie ma ich na stronie głównej ani w „Zobacz też” na stronach innych produktów.
+export const SHOP_ONLY_PRODUCTS = [
   {
     id: 'wersja-diy',
     name: 'Wersja DIY – stelaż ringu',
@@ -119,7 +119,7 @@ export const HIDDEN_PRODUCTS = [
       'Wersja DIY to sam stelaż ringu Darthub razem ze śrubami i insertami gwintowanymi. W zestawie nie ma kamer, elektroniki ani oświetlenia LED – to propozycja dla osób, które chcą samodzielnie dobrać i zamontować resztę elementów. Jeśli wolisz gotowe rozwiązanie, wybierz ring detekcyjny albo pełny zestaw.',
   },
 ];
-const ALL = [...PRODUCTS, ...HIDDEN_PRODUCTS, ...ACCESSORIES];
+const ALL = [...PRODUCTS, ...SHOP_ONLY_PRODUCTS, ...ACCESSORIES];
 
 export const findProduct = (id) => ALL.find((p) => p.id === id);
 export const findVariant = (p, v) => p?.variants.find((x) => x.id === v);

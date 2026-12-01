@@ -1,15 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { PRODUCTS, HIDDEN_PRODUCTS, ACCESSORIES, formatPrice, findProduct } from '../../data/products.js';
+import { PRODUCTS, SHOP_ONLY_PRODUCTS, ACCESSORIES, formatPrice, findProduct } from '../../data/products.js';
 import { SITE, VAT_NOTE } from '../../data/site.js';
 export function getStaticPaths() {
   return [
-    ...PRODUCTS.map((p) => ({ params: { slug: p.id }, props: { p, hidden: false } })),
-    ...HIDDEN_PRODUCTS.map((p) => ({ params: { slug: p.id }, props: { p, hidden: true } })),
+    ...PRODUCTS.map((p) => ({ params: { slug: p.id }, props: { p } })),
+    ...SHOP_ONLY_PRODUCTS.map((p) => ({ params: { slug: p.id }, props: { p } })),
   ];
 }
-const { p, hidden } = Astro.props;
-const diy = findProduct('wersja-diy');
+const { p } = Astro.props;
 const XSELL = [...(p.id !== 'tarcza-blade-6' ? [findProduct('tarcza-blade-6')] : []), ...ACCESSORIES];
 const v0 = p.variants[0];
 const others = PRODUCTS.filter((x) => x.id !== p.id);
@@ -33,7 +32,7 @@ const jsonLd = {
   },
 };
 ---
-<Base title={p.seoTitle || p.name} description={`${p.short} ${VAT_NOTE} Wysyłka InPost 1–5 dni.`} image={p.images[0]} jsonLd={hidden ? undefined : jsonLd} noindex={hidden}>
+<Base title={p.seoTitle || p.name} description={`${p.short} ${VAT_NOTE} Wysyłka InPost 1–5 dni.`} image={p.images[0]} jsonLd={jsonLd}>
   <section class="section" style="padding-top:40px">
     <div class="wrap">
       <p class="crumbs muted"><a href="/sklep">Sklep</a> / {p.name}</p>
@@ -68,9 +67,6 @@ const jsonLd = {
             <button class="btn big" id="add" data-default-variant={v0.id}>Dodaj do koszyka</button>
           </div>
           <div class="added" id="added" hidden>✓ Dodano do koszyka. <a href="/koszyk">Przejdź do koszyka →</a></div>
-          {diy && ['ring-detekcyjny', 'pelny-zestaw'].includes(p.id) && (
-            <p class="diylink">Wolisz zbudować sam? <a href={`/produkt/${diy.id}`}>Wersja DIY: stelaż, śruby i inserty za {formatPrice(diy.variants[0].price)}</a></p>
-          )}
           <ul class="trustbox">
             {p.brand
               ? <li><span>✅</span><div><b>Oryginalny produkt {p.brand}</b><br />Pomogę dobrać i zamontować z ringiem Darthub</div></li>
@@ -187,7 +183,6 @@ const jsonLd = {
 .qty input::-webkit-inner-spin-button{-webkit-appearance:none}
 .buy .btn{flex:1;min-width:0;white-space:nowrap}
 .added{margin-top:14px;color:var(--ok)}
-.diylink{margin:14px 0 0;font-size:.85rem;color:var(--muted)}
 .vatline{color:var(--muted);font-size:.88rem;margin:-10px 0 16px}
 .trustbox{list-style:none;padding:16px;margin:20px 0 0;display:grid;gap:12px;font-size:.9rem;background:var(--bg2);border:1px solid var(--line);border-radius:14px;color:var(--muted)}
 .trustbox li{display:flex;gap:12px;align-items:flex-start}.trustbox span{font-size:1.2rem;line-height:1.3}.trustbox b{color:var(--text)}
