@@ -76,12 +76,12 @@ export function ownerEmail(o) {
 export function customerEmail(o) {
   const where = o.delivery === 'paczkomat' ? `do paczkomatu ${o.paczkomat}` : `kurierem na adres: ${o.address}`;
   const subject = `Dziękujemy za zamówienie ${o.nr} – Darthub`;
-  const text = `Cześć${o.name ? ' ' + o.name.split(' ')[0] : ''}!\n\nDziękujemy za zakupy w Darthub. Płatność ${zl(o.total)} została przyjęta.\n\nZamówienie ${o.nr}:\n${o.items.map((i) => `- ${i.qty} x ${i.name}`).join('\n')}\nDostawa: ${zl(o.shipping)}\n\nPaczkę wyślemy ${where} w ciągu 1–3 dni roboczych. Numer śledzenia dostaniesz od InPost.\n\nPytania? Odpisz na tę wiadomość albo napisz na ${SITE.email}.\n\nDo zobaczenia przy tarczy!\nZespół Darthub`;
+  const text = `Cześć${o.name ? ' ' + o.name.split(' ')[0] : ''}!\n\nDziękujemy za zakupy w Darthub. Płatność ${zl(o.total)} została przyjęta.\n\nZamówienie ${o.nr}:\n${o.items.map((i) => `- ${i.qty} x ${i.name}`).join('\n')}\nDostawa: ${zl(o.shipping)}\n\nPaczkę wyślemy ${where} w ciągu 1–5 dni roboczych. Numer śledzenia dostaniesz od InPost.\n\nPytania? Odpisz na tę wiadomość albo napisz na ${SITE.email}.\n\nDo zobaczenia przy tarczy!\nZespół Darthub`;
   const html = `<div style="font-family:Arial,sans-serif;max-width:560px;color:#111;line-height:1.5">
   <h2>Dziękujemy za zamówienie! 🎯</h2>
   <p>Płatność <b>${zl(o.total)}</b> została przyjęta. Numer zamówienia: <b>${esc(o.nr)}</b>.</p>
   <ul>${o.items.map((i) => `<li>${i.qty} × ${esc(i.name)} – ${zl(i.total)}</li>`).join('')}<li>Dostawa – ${zl(o.shipping)}</li></ul>
-  <p>Paczkę wyślemy <b>${esc(where)}</b> w ciągu 1–3 dni roboczych. Numer śledzenia dostaniesz od InPost.</p>
+  <p>Paczkę wyślemy <b>${esc(where)}</b> w ciągu 1–5 dni roboczych. Numer śledzenia dostaniesz od InPost.</p>
   <p>Pytania? Odpisz na tę wiadomość albo napisz na <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
   <p>Do zobaczenia przy tarczy!<br>Zespół Darthub</p></div>`;
   return { subject, text, html };

@@ -17,8 +17,8 @@ export const SITE = {
 };
 
 export const SHIPPING = {
-  paczkomat: { label: 'InPost Paczkomat', price: 2000, days: [1, 3] },
-  kurier: { label: 'Kurier InPost', price: 2000, days: [1, 3] },
+  paczkomat: { label: 'InPost Paczkomat', price: 2000, days: [1, 5] },
+  kurier: { label: 'Kurier InPost', price: 2000, days: [1, 5] },
 };
 
 // Komunikat podatkowy – JDG ze zwolnieniem z VAT. Nie używamy „netto” ani „+23% VAT”.
