@@ -23,7 +23,7 @@ export const SOCIAL = [
   { name: 'YouTube', url: 'https://www.youtube.com/@darthubpl' },
   { name: 'TikTok', url: '' }, // TODO: https://www.tiktok.com/@darthubpl po dokończeniu w aplikacji
   { name: 'X', url: 'https://x.com/darthubpl' },
-  { name: 'Pinterest', url: '' }, // TODO: adres profilu Pinterest
+  { name: 'Pinterest', url: 'https://www.pinterest.com/darthubpl/' },
 ];
 
 export const SHIPPING = {
