@@ -14,7 +14,18 @@ import Base from '../../layouts/Base.astro';
 </Base>
 <script>
   import { clearCart } from '../../scripts/cart.js';
+  import { track, gaOn } from '../../scripts/analytics.js';
   clearCart();
   const n = new URLSearchParams(location.search).get('nr');
+  // Zakup do GA4 z przeglądarki – tylko gdy serwer nie liczy go sam (brak GA_API_SECRET).
+  try {
+    const snap = JSON.parse(sessionStorage.getItem('darthub-checkout') || 'null');
+    const key = `darthub-tx-${n}`;
+    if (snap && n && snap.mode === 'client' && gaOn() && !localStorage.getItem(key)) {
+      track('purchase', { transaction_id: n, currency: 'PLN', value: snap.value, shipping: snap.shipping, items: snap.items });
+      localStorage.setItem(key, '1');
+    }
+    sessionStorage.removeItem('darthub-checkout');
+  } catch {}
   if (n && /^[A-Z0-9-]{6,20}$/.test(n)) document.getElementById('num')!.textContent = `Numer zamówienia: ${n}`;
 </script>

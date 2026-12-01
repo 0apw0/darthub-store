@@ -1,6 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
-import { SITE } from '../data/site.js';
+import { SITE, GA_ID } from '../data/site.js';
 ---
 <Page title="Polityka prywatności">
   <h2>Administrator danych</h2>
@@ -17,12 +17,18 @@ import { SITE } from '../data/site.js';
   <ul>
     <li>Stripe (obsługa płatności),</li>
     <li>InPost (dostawa),</li>
-    <li>Cloudflare (hosting strony) oraz dostawca poczty e-mail używany do wysyłki potwierdzeń,</li>
+    <li>Cloudflare (hosting strony i anonimowe statystyki odwiedzin) oraz dostawca poczty e-mail używany do wysyłki potwierdzeń,</li>
+    {GA_ID && <li>Google Ireland Ltd. (Google Analytics – tylko po Twojej zgodzie),</li>}
     <li>biuro rachunkowe, jeśli z niego korzystamy.</li>
   </ul>
   <p>Część tych firm może przetwarzać dane poza EOG na podstawie standardowych klauzul umownych zatwierdzonych przez Komisję Europejską.</p>
   <h2>Twoje prawa</h2>
   <p>Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia oraz sprzeciwu. Możesz też złożyć skargę do Prezesa UODO.</p>
-  <h2>Pliki cookies</h2>
-  <p>Strona nie używa cookies reklamowych ani analitycznych. Zawartość koszyka zapisujemy w pamięci Twojej przeglądarki (localStorage). Podczas płatności Stripe może używać własnych plików niezbędnych do bezpieczeństwa transakcji.</p>
+  <h2 id="cookies">Pliki cookies i statystyki</h2>
+  <p>Zawartość koszyka zapisujemy w pamięci Twojej przeglądarki (localStorage). Podczas płatności Stripe może używać własnych plików niezbędnych do bezpieczeństwa transakcji. Nie używamy cookies reklamowych.</p>
+  <p><b>Statystyki bez cookies.</b> Cloudflare Web Analytics liczy odwiedziny w sposób zbiorczy, bez plików cookies i bez identyfikowania Cię jako osoby (np. liczba odsłon, kraj, źródło wejścia).</p>
+  {GA_ID && <>
+    <p><b>Google Analytics (tylko po zgodzie).</b> Jeśli klikniesz „Akceptuję” w banerze, używamy Google Analytics 4, żeby wiedzieć, skąd przychodzą odwiedzający, które produkty oglądają, ile osób dodaje produkty do koszyka i kończy zakup. Google zapisuje wtedy pliki cookies <code>_ga</code> i <code>_ga_*</code> (do 14 miesięcy). Podstawa prawna: Twoja zgoda (art. 6 ust. 1 lit. a RODO). Funkcje reklamowe i Google Signals są wyłączone. Dane mogą trafiać do USA na podstawie EU-U.S. Data Privacy Framework. Po zakupie przekazujemy Google numer zamówienia, wartość i listę produktów, bez Twojego imienia, adresu ani e-maila.</p>
+    <p>Zgodę możesz w każdej chwili wycofać przyciskiem <b>Ustawienia cookies</b> na dole strony. Bez zgody Google Analytics się nie uruchamia.</p>
+  </>}
 </Page>

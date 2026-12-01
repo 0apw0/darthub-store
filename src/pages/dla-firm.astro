@@ -109,6 +109,7 @@ const perks = [
 </Base>
 
 <script>
+  import { track } from '../scripts/analytics.js';
   const form = document.getElementById('leadForm') as HTMLFormElement;
   const msg = document.getElementById('formMsg')!;
   const pkg = document.getElementById('pkgField') as HTMLInputElement;
@@ -123,6 +124,7 @@ const perks = [
     try {
       const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
       if (!r.ok) throw new Error();
+      track('generate_lead', { lead_source: 'dla-firm' });
       form.reset();
       msg.textContent = '✓ Dziękuję! Odezwę się najszybciej, jak to możliwe.'; msg.className = 'formmsg ok';
     } catch {

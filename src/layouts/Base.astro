@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, VAT_NOTE } from '../data/site.js';
+import { SITE, VAT_NOTE, GA_ID } from '../data/site.js';
 const { title, jsonLd, noindex = false, image = '/img/zestaw.jpg', description = 'Elektroniczna tarcza do darta od polskiego producenta: ring detekcyjny z oświetleniem LED i konsola z pionowym ekranem na własnym oprogramowaniu Darthub. Do domu i do pubu. Od 1399 zł, bez abonamentu, faktura (zwolnienie z VAT).' } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site).href;
 const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie punktów w darta | Ring z LED i konsola';
@@ -23,6 +23,27 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
   <link rel="sitemap" href="/sitemap.xml" />
   {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   <link rel="icon" href="/favicon.png" />
+  {GA_ID && (
+    <script is:inline define:vars={{ GA_ID }}>
+      // Google Analytics 4 w trybie zgody: skrypt Google ładuje się dopiero po kliknięciu „Akceptuję”.
+      window.dhGAID = GA_ID;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+      window.dhStartGA = function () {
+        if (window.dhGA) return;
+        window.dhGA = true;
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+      };
+      try { if (localStorage.getItem('darthub-consent') === 'granted') window.dhStartGA(); } catch (e) {}
+    </script>
+  )}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -85,14 +106,57 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
           <li><a href="/kontakt">Dane firmy</a></li>
         </ul>
         <h4 style="margin-top:18px">Płatności i dostawa</h4>
-        <p class="pay">BLIK · Karta · Apple Pay · Google Pay<br />InPost Paczkomat · Kurier InPost</p></div>
+        <p class="pay">BLIK · Karta · Apple Pay · Google Pay<br />InPost Paczkomat · Kurier InPost</p>
+        {GA_ID && <p class="pay" style="margin-top:12px"><button type="button" class="linkbtn" data-cc-open>Ustawienia cookies</button></p>}</div>
       </div>
       <p style="margin-top:32px">© {new Date().getFullYear()} {SITE.companyName}. Płatności obsługuje Stripe.</p>
     </div>
   </footer>
+  {GA_ID && (
+    <div id="cc" class="cc" hidden role="dialog" aria-label="Zgoda na pliki cookies">
+      <p>Używam plików cookies Google Analytics, żeby wiedzieć, ile osób odwiedza sklep i co je interesuje. Bez reklam i bez sprzedawania danych. <a href="/polityka-prywatnosci#cookies">Szczegóły</a></p>
+      <div class="cc-b">
+        <button type="button" class="btn ghost" data-cc="denied">Odrzuć</button>
+        <button type="button" class="btn" data-cc="granted">Akceptuję</button>
+      </div>
+    </div>
+    <script is:inline>
+      (function () {
+        var cc = document.getElementById('cc');
+        var c = null;
+        try { c = localStorage.getItem('darthub-consent'); } catch (e) {}
+        if (!c) cc.hidden = false;
+        cc.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-cc]');
+          if (!b) return;
+          var v = b.getAttribute('data-cc');
+          try { localStorage.setItem('darthub-consent', v); } catch (e) {}
+          cc.hidden = true;
+          if (v === 'granted') return window.dhStartGA();
+          if (window.dhGA) {
+            // Wycofanie zgody: kasujemy cookies _ga i przeładowujemy stronę bez Google Analytics.
+            var host = location.hostname.replace(/^www\./, '');
+            document.cookie.split(';').forEach(function (k) {
+              k = k.split('=')[0].trim();
+              if (k.indexOf('_ga') === 0) {
+                document.cookie = k + '=; Max-Age=0; path=/';
+                document.cookie = k + '=; Max-Age=0; path=/; domain=.' + host;
+              }
+            });
+            location.reload();
+          }
+        });
+        document.querySelectorAll('[data-cc-open]').forEach(function (b) {
+          b.addEventListener('click', function () { cc.hidden = false; });
+        });
+      })();
+    </script>
+  )}
   <script>
     import { refreshCount } from '../scripts/cart.js';
+    import { initClickTracking } from '../scripts/analytics.js';
     refreshCount();
+    initClickTracking();
   </script>
 </body>
 </html>

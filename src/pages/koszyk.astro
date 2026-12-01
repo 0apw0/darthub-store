@@ -45,6 +45,7 @@ import { formatPrice } from '../data/products.js';
   import { getCart, setQty } from '../scripts/cart.js';
   import { findProduct, findVariant, formatPrice } from '../data/products.js';
   import { SHIPPING } from '../data/site.js';
+  import { track, gaItems, gaValue, gaIds } from '../scripts/analytics.js';
 
   const $ = (id: string) => document.getElementById(id)!;
   const pmInput = $('pm') as HTMLInputElement;
@@ -80,6 +81,7 @@ import { formatPrice } from '../data/products.js';
   document.querySelectorAll('input[name=delivery]').forEach((r) => r.addEventListener('change', render));
   try { pmInput.value = localStorage.getItem('darthub-pm') || ''; } catch {}
   render();
+  { const it = gaItems(getCart()); if (it.length) track('view_cart', { currency: 'PLN', value: gaValue(it), items: it }); }
 
   const err = (m: string) => { const e = $('err'); e.textContent = m; e.hidden = !m; };
   $('go').addEventListener('click', async () => {
@@ -91,11 +93,17 @@ import { formatPrice } from '../data/products.js';
     try { localStorage.setItem('darthub-pm', pm); } catch {}
     const btn = $('go') as HTMLButtonElement;
     btn.disabled = true; btn.textContent = 'Przekierowuję do płatności…';
+    const items = gaItems(getCart());
+    const shipping = SHIPPING[d].price / 100;
+    const value = Math.round((gaValue(items) + shipping) * 100) / 100;
+    track('begin_checkout', { currency: 'PLN', value, items, shipping_tier: d });
     try {
+      const ga = await gaIds();
       const r = await fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ items: getCart(), delivery: d, paczkomat: d === 'paczkomat' ? pm : '' }) });
+        body: JSON.stringify({ items: getCart(), delivery: d, paczkomat: d === 'paczkomat' ? pm : '', ga }) });
       const j = await r.json();
       if (!r.ok || !j.url) throw new Error(j.error || 'Błąd płatności');
+      try { sessionStorage.setItem('darthub-checkout', JSON.stringify({ items, value, shipping, mode: j.track })); } catch {}
       location.href = j.url;
     } catch (e: any) {
       err(e.message || 'Coś poszło nie tak. Spróbuj ponownie.');

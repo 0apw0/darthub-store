@@ -121,8 +121,11 @@ const jsonLd = {
 
 <script>
   import { addToCart } from '../../scripts/cart.js';
+  import { track, gaItem } from '../../scripts/analytics.js';
+  const addEvent = (it: any) => { if (it) track('add_to_cart', { currency: 'PLN', value: it.price * it.quantity, items: [it] }); };
   document.querySelectorAll<HTMLButtonElement>('.xadd').forEach((b) => b.addEventListener('click', () => {
     addToCart(b.dataset.id!, b.dataset.v!, 1); b.textContent = '✓ Dodano do koszyka';
+    addEvent(gaItem(b.dataset.id!, b.dataset.v!, 1));
   }));
   const info = document.querySelector('[data-product]') as HTMLElement;
   const id = info.dataset.product!;
@@ -133,9 +136,13 @@ const jsonLd = {
     r.addEventListener('change', () => { price.textContent = r.dataset.price!; }));
   document.querySelectorAll<HTMLButtonElement>('[data-q]').forEach((b) =>
     b.addEventListener('click', () => { qty.value = String(Math.min(10, Math.max(1, (+qty.value || 1) + +b.dataset.q!))); }));
+  const viewed = gaItem(id, add.dataset.defaultVariant!, 1);
+  if (viewed) track('view_item', { currency: 'PLN', value: viewed.price, items: [viewed] });
   add.addEventListener('click', () => {
     const v = (document.querySelector('input[name=variant]:checked') as HTMLInputElement)?.value || add.dataset.defaultVariant!;
-    addToCart(id, v, Math.min(10, Math.max(1, +qty.value || 1)));
+    const n = Math.min(10, Math.max(1, +qty.value || 1));
+    addToCart(id, v, n);
+    addEvent(gaItem(id, v, n));
     document.getElementById('added')!.hidden = false;
     add.textContent = '✓ Dodano';
     setTimeout(() => (add.textContent = 'Dodaj do koszyka'), 1800);

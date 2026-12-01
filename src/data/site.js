@@ -49,3 +49,9 @@ export const B2B_PACKAGES = [
     items: ['Dowolna liczba stanowisk', 'Personalizacja kolorów i logo lokalu', 'Pomoc przy uruchomieniu na miejscu', 'Bezpośrednie wsparcie techniczne'],
   },
 ];
+
+// Google Analytics 4 – identyfikator pomiaru (publiczny, np. 'G-ABC123XYZ').
+// Pusty = brak Google Analytics i brak banera cookies.
+// Opcjonalnie w Cloudflare (Variables and secrets) zmienna GA_API_SECRET:
+// wtedy zakup liczy serwer po potwierdzeniu płatności przez Stripe.
+export const GA_ID = 'G-EHLB6G04P2';
