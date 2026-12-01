@@ -97,11 +97,7 @@ export const ACCESSORIES = [
   { id: 'adapter-stojaka', name: 'Adapter do stojaka', short: 'Montaż ringu i konsoli na stojaku wolnostojącym.', images: [], variants: [{ id: 'standard', name: '', price: null }] }, // TODO: cena + zdjęcie
   { id: 'zestaw-prezentowy', name: 'Zestaw prezentowy', short: 'Gotowy pomysł na prezent dla gracza.', images: [], variants: [{ id: 'standard', name: '', price: null }] }, // TODO: cena + zdjęcie
 ];
-// Ukryty produkt do testu płatności na żywo (2 zł, 2026-12-01). Strona: /test-zamowienia (noindex). Usuń po teście.
-export const HIDDEN = [
-  { id: 'test-zamowienia', name: 'Zamówienie testowe', short: 'Test płatności', images: [], variants: [{ id: 'standard', name: '', price: 200 }] },
-];
-const ALL = [...PRODUCTS, ...ACCESSORIES, ...HIDDEN];
+const ALL = [...PRODUCTS, ...ACCESSORIES];
 
 export const findProduct = (id) => ALL.find((p) => p.id === id);
 export const findVariant = (p, v) => p?.variants.find((x) => x.id === v);
