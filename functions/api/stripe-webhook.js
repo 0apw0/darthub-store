@@ -8,8 +8,9 @@ import { gaPurchase } from '../_lib/ga.js';
 //   checkout.session.async_payment_succeeded – płatność opóźniona zaksięgowana (np. Przelewy24, przelew)
 //   checkout.session.async_payment_failed    – płatność opóźniona nieudana (bez maila zamówienia)
 //
-// Maile wysyłamy tylko raz na zamówienie: znacznik zapisujemy w metadanych PaymentIntent,
-// więc ponowienia webhooka przez Stripe nie dublują wiadomości.
+// Maile wysyłamy tylko raz na zamówienie. BLIK wysyła completed i async_payment_succeeded
+// w tej samej sekundzie, więc: klucz idempotencji w Resend (blokuje równoległy duplikat)
+// + znacznik w metadanych PaymentIntent (pomija ponowienia webhooka przez Stripe).
 
 const ok = (msg = 'ok') => new Response(msg, { status: 200 });
 
@@ -41,14 +42,14 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const ownerTo = env.ORDER_EMAIL || SITE.email;
 
   if (!sent.owner_emailed_at) {
-    const sentOk = await sendEmail(env, { to: ownerTo, replyTo: order.email || undefined, ...ownerEmail(order) });
+    const sentOk = await sendEmail(env, { to: ownerTo, replyTo: order.email || undefined, idempotencyKey: `order-${s.id}-owner`, ...ownerEmail(order) });
     // Bez maila do sprzedawcy zwracamy 500 – Stripe ponowi zdarzenie później.
     if (!sentOk) return new Response('owner email failed', { status: 500 });
     await markSent('owner_emailed_at');
     waitUntil(gaPurchase(env, full));
   }
   if (order.email && !sent.customer_emailed_at) {
-    if (await sendEmail(env, { to: order.email, replyTo: ownerTo, ...customerEmail(order) })) await markSent('customer_emailed_at');
+    if (await sendEmail(env, { to: order.email, replyTo: ownerTo, idempotencyKey: `order-${s.id}-customer`, ...customerEmail(order) })) await markSent('customer_emailed_at');
   }
 
   return ok();
