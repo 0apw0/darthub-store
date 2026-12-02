@@ -119,7 +119,23 @@ export const SHOP_ONLY_PRODUCTS = [
       'Wersja DIY to sam stelaż ringu Darthub razem ze śrubami i insertami gwintowanymi. W zestawie nie ma kamer, elektroniki ani oświetlenia LED – to propozycja dla osób, które chcą samodzielnie dobrać i zamontować resztę elementów. Jeśli wolisz gotowe rozwiązanie, wybierz ring detekcyjny albo pełny zestaw.',
   },
 ];
-const ALL = [...PRODUCTS, ...SHOP_ONLY_PRODUCTS, ...ACCESSORIES];
+// Produkty ukryte: działają w koszyku i Stripe, ale nie ma ich w sklepie, na liście ani w mapie strony.
+// Strona tylko z bezpośredniego linku, z noindex.
+export const HIDDEN_PRODUCTS = [
+  {
+    id: 'test-platnosci',
+    name: 'Test płatności',
+    seoTitle: 'Test płatności',
+    short: 'Produkt techniczny do testowania płatności. Nie wysyłamy go.',
+    badge: '',
+    images: ['/img/logo.jpg'],
+    variants: [{ id: 'standard', name: '', price: 200 }],
+    features: ['Produkt techniczny do sprawdzenia płatności (np. BLIK)'],
+    inBox: ['Nic – to tylko test płatności'],
+    description: 'Produkt techniczny do sprawdzenia płatności. Zamówienie zostanie zwrócone.',
+  },
+];
+const ALL = [...PRODUCTS, ...SHOP_ONLY_PRODUCTS, ...HIDDEN_PRODUCTS, ...ACCESSORIES];
 
 export const findProduct = (id) => ALL.find((p) => p.id === id);
 export const findVariant = (p, v) => p?.variants.find((x) => x.id === v);
