@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { PRODUCTS, formatPrice } from '../data/products.js';
-import { SITE, VAT_NOTE } from '../data/site.js';
+import { SITE, VAT_NOTE, SOCIAL } from '../data/site.js';
 import { REVIEWS, REVIEWS_RATING } from '../data/reviews.js';
 const zestaw = PRODUCTS[0];
 const jsonLd = {
@@ -18,7 +18,7 @@ const jsonLd = {
   legalName: SITE.companyName,
   taxID: SITE.nip,
   address: { '@type': 'PostalAddress', streetAddress: 'ul. Zadole 44a/80', postalCode: '40-719', addressLocality: 'Katowice', addressCountry: 'PL' },
-  sameAs: [SITE.googleReviewsUrl],
+  sameAs: [SITE.googleReviewsUrl, ...SOCIAL.filter((s) => s.url).map((s) => s.url)],
 };
 const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
 ---
