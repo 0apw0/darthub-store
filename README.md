@@ -20,7 +20,7 @@ npm run preview                   # http://localhost:8788
    - Settings → Payment methods: turn on BLIK, Przelewy24, Apple Pay, Google Pay.
    - Developers → API keys: copy the `sk_test_...` key.
    - Developers → Webhooks → Add endpoint: `https://YOUR-DOMAIN/api/stripe-webhook`,
-     events `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Copy `whsec_...`.
+     events `checkout.session.completed`, `checkout.session.async_payment_succeeded` and `checkout.session.async_payment_failed`. Copy `whsec_...`.
 2. **Resend** (resend.com, free 3000 emails/month): add and verify your domain, create an API key.
 3. **Cloudflare**: `npx wrangler login`, then `npm run deploy`.
    In Pages → darthub → Settings → Variables and secrets, add:

@@ -87,11 +87,16 @@ export function customerEmail(o) {
   return { subject, text, html };
 }
 
-export async function sendEmail(env, { to, subject, text, html, replyTo, attachments }) {
+// idempotencyKey: Resend nie wyśle drugiego maila z tym samym kluczem (24 h).
+export async function sendEmail(env, { to, subject, text, html, replyTo, attachments, idempotencyKey }) {
   if (!env.RESEND_API_KEY) { console.log('[email skipped – no RESEND_API_KEY]', to, subject, attachments?.map((a) => a.filename)); return true; }
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      'Content-Type': 'application/json',
+      ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}),
+    },
     body: JSON.stringify({ from: env.MAIL_FROM || 'Darthub <onboarding@resend.dev>', to: [to], subject, text, html, reply_to: replyTo, attachments }),
   });
   if (!res.ok) console.error('resend error', res.status, await res.text());
