@@ -10,6 +10,8 @@ export const payuSandbox = (env) => ['1', 'true', 'yes'].includes(String(env.PAY
 export const payuConfigured = (env) => Boolean(env.PAYU_POS_ID && env.PAYU_CLIENT_SECRET && env.PAYU_SECOND_KEY);
 // Czy pokazywać PayU w koszyku i przyjmować nowe zamówienia (powiadomienia obsługujemy zawsze, gdy są klucze).
 export const payuEnabled = (env) => payuConfigured(env) && (PAYU_LIVE || payuSandbox(env));
+// Test przed włączeniem dla klientów: koszyk otwarty jako /koszyk?payu=test pokazuje PayU mimo PAYU_LIVE = false.
+export const payuAllowed = (env, test) => payuConfigured(env) && (PAYU_LIVE || payuSandbox(env) || test === true);
 const base = (env) => env.PAYU_API_URL || (payuSandbox(env) ? 'https://secure.snd.payu.com' : 'https://secure.payu.com'); // PAYU_API_URL tylko do testów lokalnych
 
 export async function payuToken(env) {

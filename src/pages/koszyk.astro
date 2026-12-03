@@ -81,7 +81,8 @@ import { formatPrice } from '../data/products.js';
     $('payNote').textContent = payu ? 'Płatność obsługuje PayU S.A.: BLIK, szybki przelew, karta, Apple Pay, Google Pay.' : 'Płatność obsługuje Stripe: karta, Apple Pay, Google Pay.';
   }
   // PayU pokazujemy tylko, gdy serwer ma skonfigurowane klucze.
-  fetch('/api/payment-methods').then((r) => r.json()).then((m) => {
+  const payuTest = new URLSearchParams(location.search).get('payu') === 'test';
+  fetch('/api/payment-methods' + (payuTest ? '?payu=test' : '')).then((r) => r.json()).then((m) => {
     if (!m.payu) return;
     $('optPayu').hidden = false;
     (document.querySelector('input[name=method][value=payu]') as HTMLInputElement).checked = true;
@@ -149,7 +150,7 @@ import { formatPrice } from '../data/products.js';
     try {
       const ga = await gaIds();
       const r = await fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ items: getCart(), delivery: d, paczkomat: d === 'paczkomat' ? pm : '', ga, method: m, buyer: m === 'payu' ? buyer : undefined }) });
+        body: JSON.stringify({ items: getCart(), delivery: d, paczkomat: d === 'paczkomat' ? pm : '', ga, method: m, buyer: m === 'payu' ? buyer : undefined, payuTest: payuTest || undefined }) });
       const j = await r.json();
       if (!r.ok || !j.url) throw new Error(j.error || 'Błąd płatności');
       try { sessionStorage.setItem('darthub-checkout', JSON.stringify({ items, value, shipping, mode: j.track })); } catch {}
