@@ -4,28 +4,43 @@ import Base from '../../layouts/Base.astro';
 <Base noindex title="Dziękujemy za zamówienie">
   <section class="section">
     <div class="wrap" style="text-align:center;max-width:640px">
-      <div style="font-size:3.5rem">🎯</div>
-      <h1>Dziękujemy za zamówienie!</h1>
-      <p class="muted">Płatność została przyjęta. Potwierdzenie wysłaliśmy na Twój adres e-mail. Paczkę nadamy w ciągu 1–5 dni roboczych, a numer śledzenia dostaniesz od InPost.</p>
-      <p id="num" class="muted"></p>
-      <a class="btn" href="/">Wróć na stronę główną</a>
+      <div id="ok">
+        <div style="font-size:3.5rem">🎯</div>
+        <h1>Dziękujemy za zamówienie!</h1>
+        <p class="muted" id="okText">Płatność została przyjęta. Potwierdzenie wysłaliśmy na Twój adres e-mail. Paczkę nadamy w ciągu 1–5 dni roboczych, a numer śledzenia dostaniesz od InPost.</p>
+        <p id="num" class="muted"></p>
+        <a class="btn" href="/">Wróć na stronę główną</a>
+      </div>
+      <div id="fail" hidden>
+        <div style="font-size:3.5rem">⚠️</div>
+        <h1>Płatność nie została zakończona</h1>
+        <p class="muted">Nic nie zostało pobrane albo płatność została anulowana. Twój koszyk czeka – możesz spróbować ponownie, także inną metodą płatności.</p>
+        <a class="btn" href="/koszyk">Wróć do koszyka</a>
+      </div>
     </div>
   </section>
 </Base>
 <script>
   import { clearCart } from '../../scripts/cart.js';
   import { track, gaOn } from '../../scripts/analytics.js';
-  clearCart();
-  const n = new URLSearchParams(location.search).get('nr');
+  const q = new URLSearchParams(location.search);
+  const n = q.get('nr');
+  // PayU dopisuje ?error=... do continueUrl, gdy płatność się nie udała – wtedy nie czyścimy koszyka.
+  const failed = q.has('error');
+  document.getElementById('ok')!.hidden = failed;
+  document.getElementById('fail')!.hidden = !failed;
+  if (q.get('p') === 'payu' && !failed)
+    document.getElementById('okText')!.textContent = 'Gdy PayU potwierdzi płatność (zwykle w ciągu minuty), wyślemy potwierdzenie na Twój adres e-mail. Paczkę nadamy w ciągu 1–5 dni roboczych od zaksięgowania płatności, a numer śledzenia dostaniesz od InPost.';
+  if (!failed) clearCart();
   // Zakup do GA4 z przeglądarki – tylko gdy serwer nie liczy go sam (brak GA_API_SECRET).
   try {
     const snap = JSON.parse(sessionStorage.getItem('darthub-checkout') || 'null');
     const key = `darthub-tx-${n}`;
-    if (snap && n && snap.mode === 'client' && gaOn() && !localStorage.getItem(key)) {
+    if (!failed && snap && n && snap.mode === 'client' && gaOn() && !localStorage.getItem(key)) {
       track('purchase', { transaction_id: n, currency: 'PLN', value: snap.value, shipping: snap.shipping, items: snap.items });
       localStorage.setItem(key, '1');
     }
-    sessionStorage.removeItem('darthub-checkout');
+    if (!failed) sessionStorage.removeItem('darthub-checkout');
   } catch {}
   if (n && /^[A-Z0-9-]{6,20}$/.test(n)) document.getElementById('num')!.textContent = `Numer zamówienia: ${n}`;
 </script>

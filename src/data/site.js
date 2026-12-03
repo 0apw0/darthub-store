@@ -65,3 +65,8 @@ export const B2B_PACKAGES = [
 // Opcjonalnie w Cloudflare (Variables and secrets) zmienna GA_API_SECRET:
 // wtedy zakup liczy serwer po potwierdzeniu płatności przez Stripe.
 export const GA_ID = 'G-EHLB6G04P2';
+
+// PayU (BLIK, szybkie przelewy, karty, Apple/Google Pay). false = na stronie produkcyjnej PayU jest ukryte,
+// nawet jeśli klucze są już w Cloudflare (konto PayU czeka na aktywację). Sandbox (PAYU_SANDBOX=1) działa zawsze.
+// Po aktywacji konta zmień na true – pokażą się opcja w koszyku i teksty o BLIK.
+export const PAYU_LIVE = false;

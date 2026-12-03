@@ -1,49 +1,39 @@
-import { findProduct } from '../../src/data/products.js';
-import { SHIPPING } from '../../src/data/site.js';
 import { stripe } from '../_lib/stripe.js';
 import { gaServerMode } from '../_lib/ga.js';
+import { json, orderNumber, parseCheckout } from '../_lib/order.js';
+import { payuEnabled, createPayuOrder, parseBuyer } from '../_lib/payu.js';
 
-const json = (data, status = 200) =>
-  new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } });
-
-function orderNumber() {
-  const d = new Date();
-  const ymd = d.toISOString().slice(2, 10).replace(/-/g, '');
-  const rnd = crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().slice(0, 4).padStart(4, '0');
-  return `DH-${ymd}-${rnd}`;
-}
-
+// Jeden endpoint, dwie bramki: body.method === 'payu' → PayU (BLIK, przelewy, karty, Apple/Google Pay),
+// w przeciwnym razie Stripe Checkout (karta, Apple Pay, Google Pay; BLIK wyłączony w panelu Stripe).
 export async function onRequestPost({ request, env }) {
-  if (!env.STRIPE_SECRET_KEY) return json({ error: 'Płatności nie są jeszcze skonfigurowane.' }, 500);
   let body;
   try { body = await request.json(); } catch { return json({ error: 'Nieprawidłowe dane.' }, 400); }
 
-  // Ceny zawsze z serwera – nigdy z przeglądarki.
-  const items = Array.isArray(body.items) ? body.items.slice(0, 20) : [];
-  const lines = [];
-  for (const it of items) {
-    const p = findProduct(it?.id);
-    const v = p?.variants.find((x) => x.id === it?.variant);
-    const qty = Math.floor(Number(it?.qty));
-    if (!p || !v || !Number.isInteger(v.price) || !(qty >= 1 && qty <= 10)) continue;
-    lines.push({ p, v, qty });
-  }
-  if (!lines.length) return json({ error: 'Koszyk jest pusty.' }, 400);
-
-  const delivery = body.delivery === 'kurier' ? 'kurier' : 'paczkomat';
-  const paczkomat = String(body.paczkomat || '').trim().toUpperCase();
-  if (delivery === 'paczkomat' && !/^[A-Z]{3}[0-9]{1,4}[A-Z]{0,3}$/.test(paczkomat))
-    return json({ error: 'Wpisz poprawny kod paczkomatu.' }, 400);
+  const c = parseCheckout(body);
+  if (c.error) return json({ error: c.error }, 400);
 
   const origin = env.SITE_URL || new URL(request.url).origin;
   const nr = orderNumber();
-  const ship = SHIPPING[delivery];
-  const shipName = delivery === 'paczkomat' ? `${ship.label} ${paczkomat}` : ship.label;
-  const ga = body.ga && typeof body.ga === 'object' ? body.ga : {};
-  const gaCid = /^[0-9.]{3,40}$/.test(String(ga.cid || '')) ? String(ga.cid) : '';
-  const gaSid = /^[0-9]{1,20}$/.test(String(ga.sid || '')) ? String(ga.sid) : '';
-  const gaItems = lines.map(({ p, v, qty }) => `${p.id}:${v.id}:${qty}`).join(',').slice(0, 480);
-  const summary = lines.map(({ p, v, qty }) => `${qty}x ${p.name}${v.name ? ' – ' + v.name : ''}`).join('; ');
+  const track = gaServerMode(env) ? 'server' : 'client';
+
+  if (body.method === 'payu') {
+    if (!payuEnabled(env)) return json({ error: 'Płatności PayU nie są jeszcze dostępne. Wybierz inną metodę.' }, 400);
+    const b = parseBuyer(body.buyer, c.delivery);
+    if (b.error) return json({ error: b.error }, 400);
+    try {
+      const url = await createPayuOrder(env, {
+        nr, c, buyer: b.buyer, origin,
+        customerIp: request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for')?.split(',')[0].trim() || '127.0.0.1',
+      });
+      return json({ url, track });
+    } catch (e) {
+      console.error('payu checkout error', e.message);
+      return json({ error: 'Nie udało się rozpocząć płatności PayU. Spróbuj ponownie za chwilę.' }, 502);
+    }
+  }
+
+  if (!env.STRIPE_SECRET_KEY) return json({ error: 'Płatności nie są jeszcze skonfigurowane.' }, 500);
+  const { lines, delivery, paczkomat, ship, shipName, gaCid, gaSid, gaItems, summary } = c;
 
   const params = {
     mode: 'payment',
@@ -90,7 +80,7 @@ export async function onRequestPost({ request, env }) {
 
   try {
     const session = await stripe(env, 'POST', 'checkout/sessions', params);
-    return json({ url: session.url, track: gaServerMode(env) ? 'server' : 'client' });
+    return json({ url: session.url, track });
   } catch (e) {
     console.error('checkout error', e.message);
     return json({ error: 'Nie udało się rozpocząć płatności. Spróbuj ponownie za chwilę.' }, 502);

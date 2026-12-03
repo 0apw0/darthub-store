@@ -3,3 +3,12 @@ STRIPE_WEBHOOK_SECRET=whsec_...
 RESEND_API_KEY=re_...
 ORDER_EMAIL=
 MAIL_FROM=Darthub <sklep@twojadomena.pl>
+
+# PayU – lokalnie i w podglądzie (Preview) używaj sandboxa. Publiczny testowy POS z dokumentacji PayU:
+PAYU_SANDBOX=1
+PAYU_POS_ID=300746
+PAYU_CLIENT_ID=300746
+PAYU_CLIENT_SECRET=2ee86a66e5d97e3fadc400c9f19b065d
+PAYU_SECOND_KEY=b6ca15b0d1020e8094d9b5f8d163db54
+# Tylko do testów z atrapą API PayU:
+# PAYU_API_URL=http://127.0.0.1:9911

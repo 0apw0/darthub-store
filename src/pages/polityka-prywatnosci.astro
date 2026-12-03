@@ -4,28 +4,49 @@ import { SITE, GA_ID } from '../data/site.js';
 ---
 <Page title="Polityka prywatności">
   <h2>Administrator danych</h2>
-  <p>Administratorem Twoich danych jest {SITE.companyName}, {SITE.address}, NIP: {SITE.nip}. Kontakt: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
-  <h2>Jakie dane i po co</h2>
+  <p>Administratorem Twoich danych osobowych jest {SITE.owner}, prowadzący działalność gospodarczą (CEIDG) pod firmą <b>{SITE.companyName}</b>, {SITE.address}, NIP: {SITE.nip}, REGON: {SITE.regon} („Administrator”).</p>
+  <p>Kontakt w sprawach danych osobowych: e-mail <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, telefon {SITE.phone} lub pisemnie na adres powyżej. Administrator nie wyznaczył inspektora ochrony danych.</p>
+
+  <h2>Cele, podstawy prawne i okres przechowywania</h2>
   <ul>
-    <li><b>Realizacja zamówienia</b> (imię i nazwisko, adres, e-mail, telefon, kod paczkomatu) – art. 6 ust. 1 lit. b RODO.</li>
-    <li><b>Odpowiedź na zapytanie z formularza dla firm</b> (nazwa lokalu, miasto, dane kontaktowe) – art. 6 ust. 1 lit. b i f RODO, do czasu zakończenia rozmów.</li>
-    <li><b>Odpowiedź na wiadomość z formularza kontaktowego</b> (imię, dane kontaktowe, treść i ewentualny załącznik) – art. 6 ust. 1 lit. f RODO, do czasu zakończenia korespondencji.</li>
-    <li><b>Obowiązki księgowe i podatkowe</b> – art. 6 ust. 1 lit. c RODO, przez okres wymagany przepisami.</li>
-    <li><b>Obsługa reklamacji i ewentualnych roszczeń</b> – art. 6 ust. 1 lit. f RODO, do czasu przedawnienia roszczeń.</li>
+    <li><b>Zawarcie i wykonanie umowy sprzedaży</b> – realizacja zamówienia, płatność, dostawa, kontakt w sprawie zamówienia (imię i nazwisko, adres, e-mail, telefon, kod paczkomatu, dane firmy i NIP, jeśli je podasz). Podstawa: art. 6 ust. 1 lit. b RODO. Okres: do czasu wykonania umowy, a potem przez okres przedawnienia roszczeń.</li>
+    <li><b>Obowiązki księgowe i podatkowe</b> (faktury, dowody sprzedaży). Podstawa: art. 6 ust. 1 lit. c RODO. Okres: 5 lat od końca roku podatkowego, w którym upłynął termin płatności podatku.</li>
+    <li><b>Obsługa zwrotów, reklamacji i gwarancji</b>. Podstawa: art. 6 ust. 1 lit. c RODO (obowiązki z ustawy o prawach konsumenta) i lit. f RODO (nasz prawnie uzasadniony interes). Okres: do zakończenia sprawy, a potem przez okres przedawnienia roszczeń.</li>
+    <li><b>Ustalenie, dochodzenie lub obrona roszczeń</b>. Podstawa: art. 6 ust. 1 lit. f RODO. Okres: do przedawnienia roszczeń (co do zasady 6 lat, dla roszczeń z umowy sprzedaży – 2 lata, licząc do końca roku kalendarzowego).</li>
+    <li><b>Odpowiedź na zapytanie z formularza dla firm</b> (nazwa lokalu, miasto, dane kontaktowe). Podstawa: art. 6 ust. 1 lit. b i f RODO. Okres: do zakończenia rozmów, maksymalnie 12 miesięcy od ostatniego kontaktu.</li>
+    <li><b>Odpowiedź na wiadomość z formularza kontaktowego lub e-mail</b> (imię, dane kontaktowe, treść i ewentualny załącznik). Podstawa: art. 6 ust. 1 lit. f RODO. Okres: do zakończenia korespondencji, maksymalnie 12 miesięcy od ostatniego kontaktu.</li>
+    {GA_ID && <li><b>Statystyki Google Analytics</b> – tylko po Twojej zgodzie (art. 6 ust. 1 lit. a RODO), do czasu jej wycofania; szczegóły niżej.</li>}
   </ul>
-  <h2>Komu przekazujemy dane</h2>
+  <p>Podanie danych jest dobrowolne, ale bez danych potrzebnych do zamówienia (imię i nazwisko, adres, e-mail, telefon) nie możemy go zrealizować. Nie podejmujemy wobec Ciebie decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, w tym profilowania.</p>
+
+  <h2>Odbiorcy danych</h2>
+  <p>Twoje dane przekazujemy tylko w zakresie potrzebnym do danego celu:</p>
   <ul>
-    <li>Stripe (obsługa płatności),</li>
-    <li>InPost (dostawa),</li>
-    <li>Cloudflare (hosting strony i anonimowe statystyki odwiedzin) oraz dostawca poczty e-mail używany do wysyłki potwierdzeń,</li>
-    {GA_ID && <li>Google Ireland Ltd. (Google Analytics – tylko po Twojej zgodzie),</li>}
-    <li>biuro rachunkowe, jeśli z niego korzystamy.</li>
+    <li><b>PayU S.A.</b> z siedzibą w Poznaniu, ul. Grunwaldzka 186, 60-166 Poznań (KRS 0000274399, NIP 7792308495) – jeśli płacisz przez PayU, przekazujemy PayU dane potrzebne do obsługi płatności (imię i nazwisko, e-mail, telefon, adres, numer i kwota zamówienia). PayU jest odrębnym administratorem danych w zakresie realizacji płatności; zasady opisuje polityka prywatności na stronie <a href="https://poland.payu.com/" target="_blank" rel="noopener">poland.payu.com</a>.</li>
+    <li><b>Stripe Payments Europe Ltd.</b> (Dublin, Irlandia) – jeśli płacisz kartą, Apple Pay lub Google Pay przez Stripe; Stripe jest odrębnym administratorem danych w zakresie płatności.</li>
+    <li><b>InPost sp. z o.o.</b> (Kraków) – dostawa paczki (imię i nazwisko, telefon, e-mail, adres lub kod paczkomatu).</li>
+    <li><b>Cloudflare, Inc.</b> (hosting strony i anonimowe statystyki odwiedzin) oraz <b>Resend</b> i <b>Google</b> (dostawcy poczty e-mail używani do wysyłki potwierdzeń i korespondencji) – jako podmioty przetwarzające dane na nasze zlecenie.</li>
+    {GA_ID && <li><b>Google Ireland Ltd.</b> (Google Analytics – tylko po Twojej zgodzie).</li>}
+    <li>Biuro rachunkowe, jeśli z niego korzystamy, oraz organy publiczne, gdy wymagają tego przepisy.</li>
   </ul>
-  <p>Część tych firm może przetwarzać dane poza EOG na podstawie standardowych klauzul umownych zatwierdzonych przez Komisję Europejską.</p>
+  <p>Część tych firm może przetwarzać dane poza Europejskim Obszarem Gospodarczym (np. w USA) na podstawie decyzji Komisji Europejskiej (EU-U.S. Data Privacy Framework) lub standardowych klauzul umownych zatwierdzonych przez Komisję Europejską.</p>
+
   <h2>Twoje prawa</h2>
-  <p>Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia oraz sprzeciwu. Możesz też złożyć skargę do Prezesa UODO.</p>
+  <p>Masz prawo:</p>
+  <ul>
+    <li>dostępu do swoich danych i otrzymania ich kopii,</li>
+    <li>sprostowania (poprawienia) danych,</li>
+    <li>usunięcia danych, jeśli nie musimy ich dalej przechowywać (np. z powodów podatkowych),</li>
+    <li>ograniczenia przetwarzania,</li>
+    <li>przeniesienia danych przetwarzanych na podstawie umowy lub zgody,</li>
+    <li>sprzeciwu wobec przetwarzania opartego na naszym prawnie uzasadnionym interesie,</li>
+    <li>wycofania zgody w dowolnym momencie (bez wpływu na zgodność z prawem przetwarzania przed jej wycofaniem),</li>
+    <li>wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).</li>
+  </ul>
+  <p><b>Jak skorzystać z praw:</b> napisz na <a href={`mailto:${SITE.email}`}>{SITE.email}</a> lub na adres {SITE.address}. Odpowiemy w ciągu miesiąca. Możemy poprosić o informacje potrzebne do potwierdzenia, że wniosek składasz Ty (np. numer zamówienia).</p>
+
   <h2 id="cookies">Pliki cookies i statystyki</h2>
-  <p>Zawartość koszyka zapisujemy w pamięci Twojej przeglądarki (localStorage). Podczas płatności Stripe może używać własnych plików niezbędnych do bezpieczeństwa transakcji. Nie używamy cookies reklamowych.</p>
+  <p>Zawartość koszyka zapisujemy w pamięci Twojej przeglądarki (localStorage). Podczas płatności PayU i Stripe mogą używać własnych plików niezbędnych do bezpieczeństwa transakcji. Nie używamy cookies reklamowych.</p>
   <p><b>Statystyki bez cookies.</b> Cloudflare Web Analytics liczy odwiedziny w sposób zbiorczy, bez plików cookies i bez identyfikowania Cię jako osoby (np. liczba odsłon, kraj, źródło wejścia).</p>
   {GA_ID && <>
     <p><b>Google Analytics (tylko po zgodzie).</b> Jeśli klikniesz „Akceptuję” w banerze, używamy Google Analytics 4, żeby wiedzieć, skąd przychodzą odwiedzający, które produkty oglądają, ile osób dodaje produkty do koszyka i kończy zakup. Google zapisuje wtedy pliki cookies <code>_ga</code> i <code>_ga_*</code> (do 14 miesięcy). Podstawa prawna: Twoja zgoda (art. 6 ust. 1 lit. a RODO). Funkcje reklamowe i Google Signals są wyłączone. Dane mogą trafiać do USA na podstawie EU-U.S. Data Privacy Framework. Po zakupie przekazujemy Google numer zamówienia, wartość i listę produktów, bez Twojego imienia, adresu ani e-maila.</p>
