@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, VAT_NOTE, GA_ID, SOCIAL } from '../data/site.js';
+import { SITE, VAT_NOTE, GA_ID, SOCIAL, PAYU_LIVE } from '../data/site.js';
 const { title, jsonLd, noindex = false, image = '/img/zestaw.jpg', description = 'Elektroniczna tarcza do darta od polskiego producenta: ring detekcyjny z oświetleniem LED i konsola z pionowym ekranem na własnym oprogramowaniu Darthub. Do domu i do pubu. Od 1399 zł, bez abonamentu, faktura (zwolnienie z VAT).' } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site).href;
 const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie punktów w darta | Ring z LED i konsola';
@@ -110,10 +110,10 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
           {SOCIAL.filter((s) => s.url).map((s) => <li><a href={s.url} target="_blank" rel="noopener me">{s.name}</a></li>)}
         </ul>
         <h4 style="margin-top:18px">Płatności i dostawa</h4>
-        <p class="pay">Karta · Apple Pay · Google Pay<br />InPost Paczkomat · Kurier InPost</p>
+        <p class="pay">{PAYU_LIVE && 'BLIK · Przelew · '}Karta · Apple Pay · Google Pay<br />InPost Paczkomat · Kurier InPost</p>
         {GA_ID && <p class="pay" style="margin-top:12px"><button type="button" class="linkbtn" data-cc-open>Ustawienia cookies</button></p>}</div>
       </div>
-      <p style="margin-top:32px">© {new Date().getFullYear()} {SITE.companyName}. Płatności obsługuje Stripe.</p>
+      <p style="margin-top:32px">© {new Date().getFullYear()} {SITE.companyName}. Płatności obsługuje {PAYU_LIVE ? 'PayU i Stripe' : 'Stripe'}.</p>
     </div>
   </footer>
   {GA_ID && (

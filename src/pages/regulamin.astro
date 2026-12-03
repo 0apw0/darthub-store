@@ -1,39 +1,67 @@
 ---
 import Page from '../layouts/Page.astro';
-import { SITE } from '../data/site.js';
+import { SITE, SHIPPING } from '../data/site.js';
+import { formatPrice } from '../data/products.js';
 // UWAGA: wzór regulaminu – przed startem sprzedaży warto, żeby przejrzał go prawnik / księgowy.
+const PAYU = 'PayU S.A. z siedzibą w Poznaniu, ul. Grunwaldzka 186, 60-166 Poznań, KRS 0000274399, NIP 7792308495';
 ---
 <Page title="Regulamin sklepu">
   <h2>§1. Sprzedawca</h2>
-  <p>Sklep internetowy Darthub prowadzi {SITE.companyName}, {SITE.address}, NIP: {SITE.nip}, REGON: {SITE.regon}, e-mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a> („Sprzedawca”).</p>
+  <p>Sklep internetowy Darthub (darthubpl.com) prowadzi {SITE.owner}, przedsiębiorca wpisany do Centralnej Ewidencji i Informacji o Działalności Gospodarczej (CEIDG) pod firmą <b>{SITE.companyName}</b>, adres: {SITE.address}, NIP: {SITE.nip}, REGON: {SITE.regon} („Sprzedawca”).</p>
+  <p>Kontakt: e-mail <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, telefon <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a>, adres do korespondencji: {SITE.address}.</p>
+
   <h2>§2. Postanowienia ogólne</h2>
   <ol>
-    <li>Regulamin określa zasady składania zamówień, płatności, dostawy, odstąpienia od umowy, reklamacji i gwarancji.</li>
-    <li>Do korzystania ze sklepu potrzebne jest urządzenie z dostępem do Internetu, aktualna przeglądarka i adres e-mail.</li>
+    <li>Regulamin określa zasady składania zamówień, płatności, dostawy, odstąpienia od umowy, reklamacji i gwarancji. Regulamin jest dostępny bezpłatnie na tej stronie i można go zapisać lub wydrukować.</li>
+    <li>Do korzystania ze sklepu potrzebne jest urządzenie z dostępem do Internetu, aktualna przeglądarka z włączoną obsługą JavaScript oraz adres e-mail.</li>
     <li>Ceny podane są w złotych polskich i są cenami całkowitymi. Sprzedawca korzysta ze zwolnienia z VAT (art. 113 ust. 1 ustawy o VAT). Do każdego zamówienia można otrzymać fakturę. Koszt dostawy jest widoczny w koszyku przed złożeniem zamówienia.</li>
+    <li>Zakazane jest dostarczanie przez kupującego treści o charakterze bezprawnym.</li>
   </ol>
+
   <h2>§3. Zamówienia</h2>
   <ol>
-    <li>Aby złożyć zamówienie, dodaj produkty do koszyka, wybierz sposób dostawy, zaakceptuj regulamin i przejdź do płatności.</li>
-    <li>Umowa sprzedaży zostaje zawarta z chwilą opłacenia zamówienia. Potwierdzenie otrzymasz e-mailem.</li>
+    <li>Aby złożyć zamówienie, dodaj produkty do koszyka, wybierz sposób dostawy i metodę płatności, podaj dane potrzebne do realizacji, zaakceptuj regulamin i kliknij przycisk „Zamawiam i płacę”.</li>
+    <li>Umowa sprzedaży zostaje zawarta z chwilą opłacenia zamówienia. Potwierdzenie zamówienia wraz z jego treścią otrzymasz e-mailem.</li>
   </ol>
+
   <h2>§4. Płatności</h2>
-  <p>Płatności obsługuje Stripe Payments Europe Ltd. Dostępne metody: karta płatnicza, Apple Pay, Google Pay. Zamówienie jest realizowane po zaksięgowaniu płatności.</p>
-  <h2>§5. Dostawa</h2>
-  <p>Dostawa odbywa się na terenie Polski przez InPost (paczkomat lub kurier). Zamówienie nadajemy w ciągu 1–5 dni roboczych od zaksięgowania płatności.</p>
-  <h2>§6. Odstąpienie od umowy</h2>
   <ol>
-    <li>Konsument (oraz przedsiębiorca na prawach konsumenta) może odstąpić od umowy w terminie 14 dni od otrzymania produktu, bez podania przyczyny, wysyłając oświadczenie na adres e-mail Sprzedawcy.</li>
+    <li>Zamówienie opłacasz z góry, online. Dostępne metody płatności są widoczne w koszyku przed złożeniem zamówienia.</li>
+    <li>Płatności kartą płatniczą, Apple Pay i Google Pay obsługuje Stripe Payments Europe Ltd. (Dublin, Irlandia).</li>
+    <li>Płatności BLIK, szybkimi przelewami (pay-by-link), kartami płatniczymi, Apple Pay i Google Pay obsługuje także {PAYU}, krajowa instytucja płatnicza nadzorowana przez Komisję Nadzoru Finansowego.</li>
+    <li>Zamówienie jest realizowane po zaksięgowaniu płatności. Nieopłacone zamówienie wygasa.</li>
+    <li>Zwrot płatności (np. po odstąpieniu od umowy lub uznaniu reklamacji) następuje tą samą metodą, którą zapłacono, chyba że kupujący zgodzi się na inną, bez dodatkowych kosztów.</li>
+  </ol>
+
+  <h2>§5. Dostawa i czas realizacji</h2>
+  <ol>
+    <li>Dostawa odbywa się wyłącznie na terenie Polski. Dostępne sposoby dostawy:
+      <ul>{Object.values(SHIPPING).map((s) => <li>{s.label} – {formatPrice(s.price)}</li>)}</ul>
+    </li>
+    <li>Czas realizacji zamówienia (przygotowanie i nadanie paczki) wynosi od 1 do 5 dni roboczych od zaksięgowania płatności (maksymalnie 5 dni roboczych). Do tego dochodzi czas doręczenia przez InPost, zwykle 1–2 dni robocze.</li>
+    <li>Po nadaniu paczki InPost wysyła SMS i e-mail z numerem do śledzenia.</li>
+  </ol>
+
+  <h2>§6. Odstąpienie od umowy (zwrot w 14 dni)</h2>
+  <ol>
+    <li>Konsument (oraz przedsiębiorca na prawach konsumenta) może odstąpić od umowy w terminie 14 dni od otrzymania produktu, bez podania przyczyny i niezależnie od wybranej metody płatności.</li>
+    <li>Jak zgłosić zwrot: wyślij oświadczenie o odstąpieniu na <a href={`mailto:${SITE.email}`}>{SITE.email}</a> lub pocztą na adres {SITE.address}, podając numer zamówienia, imię i nazwisko. Możesz skorzystać ze wzoru formularza ze strony <a href="/zwroty">Zwroty, reklamacje i gwarancja</a> – nie jest to obowiązkowe. Potwierdzimy otrzymanie oświadczenia e-mailem.</li>
+    <li>Produkt odeślij w ciągu 14 dni od złożenia oświadczenia na adres zwrotów: <b>{SITE.companyName}, {SITE.address}</b>.</li>
+    <li>Bezpośredni koszt odesłania produktu ponosi kupujący.</li>
     <li>Sprzedawca zwraca wszystkie płatności, w tym koszt najtańszej oferowanej dostawy, w ciągu 14 dni od otrzymania oświadczenia, tą samą metodą płatności. Sprzedawca może wstrzymać zwrot do czasu otrzymania produktu lub dowodu jego odesłania.</li>
-    <li>Kupujący odsyła produkt w ciągu 14 dni od złożenia oświadczenia i ponosi bezpośredni koszt jego zwrotu.</li>
+    <li>Kupujący odpowiada za zmniejszenie wartości produktu wynikające z korzystania z niego w sposób wykraczający poza konieczny do stwierdzenia jego charakteru, cech i funkcjonowania.</li>
   </ol>
-  <h2>§7. Reklamacje</h2>
+
+  <h2>§7. Reklamacje (zgodność towaru z umową)</h2>
   <ol>
-    <li>Sprzedawca odpowiada za zgodność towaru z umową na zasadach określonych w ustawie o prawach konsumenta (przez 2 lata od wydania towaru).</li>
-    <li>Reklamację można złożyć e-mailem. Sprzedawca odpowiada na nią w ciągu 14 dni.</li>
-    <li>Konsument może skorzystać z pozasądowych sposobów rozwiązywania sporów, m.in. przez rzecznika konsumentów lub inspekcję handlową.</li>
+    <li>Sprzedawca odpowiada za zgodność towaru z umową na zasadach określonych w ustawie o prawach konsumenta, jeśli brak zgodności ujawni się w ciągu 2 lat od wydania towaru.</li>
+    <li>Reklamację złóż e-mailem na <a href={`mailto:${SITE.email}`}>{SITE.email}</a> lub pisemnie na adres {SITE.address}. Podaj numer zamówienia, opis problemu (najlepiej ze zdjęciem lub krótkim filmem) i swoje żądanie (naprawa, wymiana, obniżenie ceny lub odstąpienie od umowy).</li>
+    <li>Jeśli do rozpatrzenia reklamacji potrzebny jest towar, odeślij go na adres: <b>{SITE.companyName}, {SITE.address}</b>. Koszt odesłania reklamowanego towaru pokrywa Sprzedawca – zwrócimy go lub prześlemy etykietę.</li>
+    <li>Sprzedawca odpowiada na reklamację w ciągu 14 dni od jej otrzymania. Brak odpowiedzi w tym terminie oznacza uznanie reklamacji.</li>
+    <li>Konsument może skorzystać z pozasądowych sposobów rozwiązywania sporów, m.in. przez miejskiego lub powiatowego rzecznika konsumentów albo wojewódzki inspektorat Inspekcji Handlowej.</li>
   </ol>
-  <h2>§8. Gwarancja Darthub</h2>
+
+  <h2>§8. Gwarancja Darthub i obsługa posprzedażowa</h2>
   <ol>
     <li>Na urządzenia Darthub (ring detekcyjny, konsola Darthub i pełny zestaw) Sprzedawca udziela własnej gwarancji na 12 miesięcy od dnia wydania towaru Kupującemu. Gwarantem jest Sprzedawca wskazany w §1. Gwarancja obowiązuje na terytorium Polski.</li>
     <li>W ramach gwarancji Sprzedawca bezpłatnie naprawi urządzenie albo wymieni je na wolne od wad, jeśli wada ujawni się w okresie gwarancji. Koszt przesyłki urządzenia w ramach gwarancji pokrywa Sprzedawca.</li>
@@ -41,9 +69,12 @@ import { SITE } from '../data/site.js';
     <li>Aby skorzystać z gwarancji, napisz na adres e-mail Sprzedawcy, podając numer zamówienia i opis problemu (najlepiej ze zdjęciem lub krótkim filmem). Sprzedawca odpowie w ciągu 14 dni i przekaże dalsze instrukcje.</li>
     <li>Produkty innych producentów sprzedawane w sklepie (np. tarcze Winmau) nie są objęte gwarancją Darthub; mogą być objęte gwarancją producenta.</li>
     <li>Gwarancja nie wyłącza, nie ogranicza ani nie zawiesza uprawnień Kupującego wynikających z przepisów o odpowiedzialności Sprzedawcy za zgodność towaru z umową (§7). Kupujący sam decyduje, z której podstawy korzysta.</li>
+    <li>Po zakupie Sprzedawca bezpłatnie pomaga w montażu i uruchomieniu urządzeń (e-mail, telefon, film instruktażowy na stronie).</li>
   </ol>
+
   <h2>§9. Dane osobowe</h2>
-  <p>Zasady przetwarzania danych opisuje <a href="/polityka-prywatnosci">polityka prywatności</a>.</p>
+  <p>Zasady przetwarzania danych osobowych, w tym przekazywania ich operatorom płatności (Stripe, PayU S.A.), opisuje <a href="/polityka-prywatnosci">polityka prywatności</a>.</p>
+
   <h2>§10. Postanowienia końcowe</h2>
-  <p>W sprawach nieuregulowanych stosuje się przepisy prawa polskiego, w szczególności Kodeksu cywilnego i ustawy o prawach konsumenta. Regulamin obowiązuje od dnia publikacji.</p>
+  <p>W sprawach nieuregulowanych stosuje się przepisy prawa polskiego, w szczególności Kodeksu cywilnego, ustawy o prawach konsumenta i ustawy o świadczeniu usług drogą elektroniczną. Regulamin obowiązuje od dnia publikacji.</p>
 </Page>

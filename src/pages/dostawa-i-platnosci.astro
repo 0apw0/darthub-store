@@ -1,13 +1,18 @@
 ---
 import Page from '../layouts/Page.astro';
-import { SHIPPING } from '../data/site.js';
+import { SHIPPING, PAYU_LIVE } from '../data/site.js';
 import { formatPrice } from '../data/products.js';
 ---
 <Page title="Dostawa i płatności">
   <h2>Dostawa</h2>
-  <p>Wysyłamy na terenie Polski. Zamówienie nadajemy w ciągu 1–5 dni roboczych od zaksięgowania płatności.</p>
+  <p>Wysyłamy wyłącznie na terenie Polski. Zamówienie przygotowujemy i nadajemy w ciągu 1–5 dni roboczych od zaksięgowania płatności (maksymalnie 5 dni roboczych). Doręczenie przez InPost trwa zwykle 1–2 dni robocze.</p>
   <ul>{Object.values(SHIPPING).map((s) => <li><b>{s.label}</b> – {formatPrice(s.price)}</li>)}</ul>
   <p>Po nadaniu paczki InPost wyśle Ci SMS i e-mail z numerem do śledzenia.</p>
   <h2>Płatności</h2>
-  <p>Płatności obsługuje Stripe. Możesz zapłacić kartą płatniczą (Visa, Mastercard), Apple Pay lub Google Pay. Dane karty nie trafiają do nas – przetwarza je wyłącznie Stripe.</p>
+  <p>Płacisz z góry, online. Dostępne metody wybierasz w koszyku:</p>
+  <ul>
+    {PAYU_LIVE && <li><b>BLIK, szybki przelew, karta, Apple Pay, Google Pay</b> – przez PayU S.A.</li>}
+    <li><b>Karta płatnicza (Visa, Mastercard), Apple Pay, Google Pay</b> – przez Stripe.</li>
+  </ul>
+  <p>Dane karty i logowania do banku nie trafiają do nas – przetwarzają je wyłącznie operatorzy płatności{PAYU_LIVE ? ' (PayU S.A., Stripe)' : ' (Stripe)'}. Zamówienie realizujemy po zaksięgowaniu płatności.</p>
 </Page>

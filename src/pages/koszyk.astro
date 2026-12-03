@@ -22,8 +22,28 @@ import { formatPrice } from '../data/products.js';
             <div id="pmBox" class="pm">
               <label for="pm">Kod paczkomatu</label>
               <input id="pm" placeholder="np. KRA01M" autocomplete="off" maxlength="12" />
-              <small class="muted">Nie znasz kodu? <a href="https://inpost.pl/znajdz-paczkomat" target="_blank" rel="noopener">Znajdź paczkomat na mapie InPost</a>. Adres i telefon podasz w następnym kroku.</small>
+              <small class="muted">Nie znasz kodu? <a href="https://inpost.pl/znajdz-paczkomat" target="_blank" rel="noopener">Znajdź paczkomat na mapie InPost</a>.</small>
             </div>
+          </div>
+          <div class="card ship" id="payBox">
+            <h3>Płatność</h3>
+            <label class="opt" id="optPayu" hidden><input type="radio" name="method" value="payu" /><span><b>BLIK, szybki przelew, karta</b><em>PayU · Apple Pay i Google Pay też</em></span></label>
+            <label class="opt"><input type="radio" name="method" value="stripe" checked /><span><b>Karta, Apple Pay, Google Pay</b><em>Stripe</em></span></label>
+            <p class="muted small" id="stripeHint">Adres i telefon podasz w następnym kroku.</p>
+          </div>
+          <div class="card ship" id="buyerBox" hidden>
+            <h3>Twoje dane</h3>
+            <div class="grid2">
+              <label class="f full">Imię i nazwisko<input id="b-name" autocomplete="name" maxlength="100" /></label>
+              <label class="f">E-mail<input id="b-email" type="email" autocomplete="email" maxlength="120" /></label>
+              <label class="f">Telefon<input id="b-phone" type="tel" autocomplete="tel" maxlength="20" placeholder="np. 600 100 200" /></label>
+              <label class="f full">Ulica i numer<input id="b-street" autocomplete="street-address" maxlength="120" /></label>
+              <label class="f">Kod pocztowy<input id="b-postal" autocomplete="postal-code" maxlength="6" placeholder="00-000" /></label>
+              <label class="f">Miasto<input id="b-city" autocomplete="address-level2" maxlength="60" /></label>
+              <label class="f">Firma do faktury (opcjonalnie)<input id="b-company" autocomplete="organization" maxlength="120" /></label>
+              <label class="f">NIP (opcjonalnie)<input id="b-nip" inputmode="numeric" maxlength="20" /></label>
+            </div>
+            <small class="muted" id="addrHint">Przy paczkomacie adres jest potrzebny do dowodu zakupu. Telefon – do SMS od InPost.</small>
           </div>
         </div>
         <aside class="card sum">
@@ -32,9 +52,9 @@ import { formatPrice } from '../data/products.js';
           <div class="row"><span>Dostawa</span><span id="shipc"></span></div>
           <div class="row total"><span>Razem</span><span id="tot"></span></div>
           <label class="terms"><input type="checkbox" id="terms" /> <span>Akceptuję <a href="/regulamin" target="_blank">regulamin</a> i <a href="/polityka-prywatnosci" target="_blank">politykę prywatności</a>.</span></label>
-          <button class="btn big" id="go" style="width:100%">Przejdź do płatności</button>
+          <button class="btn big" id="go" style="width:100%">Zamawiam i płacę</button>
           <p id="err" class="err" hidden></p>
-          <p class="muted small">Płatność obsługuje Stripe: karta, Apple Pay, Google Pay. Cena całkowita. Wystawiam fakturę (zwolnienie z VAT).</p>
+          <p class="muted small"><span id="payNote">Płatność obsługuje Stripe: karta, Apple Pay, Google Pay.</span> Cena całkowita. Wystawiam fakturę (zwolnienie z VAT).</p>
         </aside>
       </div>
     </div>
@@ -50,6 +70,24 @@ import { formatPrice } from '../data/products.js';
   const $ = (id: string) => document.getElementById(id)!;
   const pmInput = $('pm') as HTMLInputElement;
   const delivery = () => (document.querySelector('input[name=delivery]:checked') as HTMLInputElement).value as keyof typeof SHIPPING;
+  const method = () => (document.querySelector('input[name=method]:checked') as HTMLInputElement).value;
+  const BUYER = ['name', 'email', 'phone', 'street', 'postal', 'city', 'company', 'nip'];
+  const bVal = (k: string) => ($('b-' + k) as HTMLInputElement).value.trim();
+  function renderPay() {
+    const payu = method() === 'payu';
+    $('buyerBox').hidden = !payu;
+    $('stripeHint').hidden = payu;
+    $('addrHint').hidden = delivery() !== 'paczkomat';
+    $('payNote').textContent = payu ? 'Płatność obsługuje PayU S.A.: BLIK, szybki przelew, karta, Apple Pay, Google Pay.' : 'Płatność obsługuje Stripe: karta, Apple Pay, Google Pay.';
+  }
+  // PayU pokazujemy tylko, gdy serwer ma skonfigurowane klucze.
+  fetch('/api/payment-methods').then((r) => r.json()).then((m) => {
+    if (!m.payu) return;
+    $('optPayu').hidden = false;
+    (document.querySelector('input[name=method][value=payu]') as HTMLInputElement).checked = true;
+    renderPay();
+  }).catch(() => {});
+  document.querySelectorAll('input[name=method]').forEach((r) => r.addEventListener('change', renderPay));
 
   function render() {
     const cart = getCart().filter((l: any) => Number.isInteger(findVariant(findProduct(l.id), l.variant)?.price));
@@ -78,9 +116,10 @@ import { formatPrice } from '../data/products.js';
       render();
     });
   }
-  document.querySelectorAll('input[name=delivery]').forEach((r) => r.addEventListener('change', render));
+  document.querySelectorAll('input[name=delivery]').forEach((r) => r.addEventListener('change', () => { render(); renderPay(); }));
   try { pmInput.value = localStorage.getItem('darthub-pm') || ''; } catch {}
   render();
+  renderPay();
   { const it = gaItems(getCart()); if (it.length) track('view_cart', { currency: 'PLN', value: gaValue(it), items: it }); }
 
   const err = (m: string) => { const e = $('err'); e.textContent = m; e.hidden = !m; };
@@ -89,7 +128,17 @@ import { formatPrice } from '../data/products.js';
     const d = delivery();
     const pm = pmInput.value.trim().toUpperCase();
     if (d === 'paczkomat' && !/^[A-Z]{3}[0-9]{1,4}[A-Z]{0,3}$/.test(pm)) return err('Wpisz poprawny kod paczkomatu, np. KRA01M.');
-    if (!($('terms') as HTMLInputElement).checked) return err('Zaakceptuj regulamin, aby przejść do płatności.');
+    const m = method();
+    const buyer: Record<string, string> = {};
+    if (m === 'payu') {
+      BUYER.forEach((k) => buyer[k] = bVal(k));
+      if (buyer.name.split(/\s+/).length < 2) return err('Podaj imię i nazwisko.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(buyer.email)) return err('Podaj poprawny adres e-mail.');
+      if (!/^\+?\d{9,15}$/.test(buyer.phone.replace(/[^\d+]/g, ''))) return err('Podaj poprawny numer telefonu.');
+      if (!buyer.street || !buyer.city) return err('Podaj ulicę i miasto.');
+      if (!/^\d{2}-\d{3}$/.test(buyer.postal)) return err('Podaj kod pocztowy w formacie 00-000.');
+    }
+    if (!($('terms') as HTMLInputElement).checked) return err('Zaakceptuj regulamin, aby złożyć zamówienie.');
     try { localStorage.setItem('darthub-pm', pm); } catch {}
     const btn = $('go') as HTMLButtonElement;
     btn.disabled = true; btn.textContent = 'Przekierowuję do płatności…';
@@ -100,14 +149,14 @@ import { formatPrice } from '../data/products.js';
     try {
       const ga = await gaIds();
       const r = await fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ items: getCart(), delivery: d, paczkomat: d === 'paczkomat' ? pm : '', ga }) });
+        body: JSON.stringify({ items: getCart(), delivery: d, paczkomat: d === 'paczkomat' ? pm : '', ga, method: m, buyer: m === 'payu' ? buyer : undefined }) });
       const j = await r.json();
       if (!r.ok || !j.url) throw new Error(j.error || 'Błąd płatności');
       try { sessionStorage.setItem('darthub-checkout', JSON.stringify({ items, value, shipping, mode: j.track })); } catch {}
       location.href = j.url;
     } catch (e: any) {
       err(e.message || 'Coś poszło nie tak. Spróbuj ponownie.');
-      btn.disabled = false; btn.textContent = 'Przejdź do płatności';
+      btn.disabled = false; btn.textContent = 'Zamawiam i płacę';
     }
   });
 </script>
@@ -137,6 +186,10 @@ import { formatPrice } from '../data/products.js';
 .opt em{font-style:normal;color:var(--muted);font-size:.92rem}
 .opt input:checked + span{border-color:var(--blue);background:rgba(63,130,220,.1)}
 .pm{display:grid;gap:6px;margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f{display:grid;gap:6px;font-size:.92rem}
+.f.full{grid-column:1/-1}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
 .sum{padding:24px;position:sticky;top:88px;display:grid;gap:12px}
 .sum h3{margin:0}
 .row{display:flex;justify-content:space-between}

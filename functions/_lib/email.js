@@ -26,14 +26,48 @@ export function orderFromSession(s) {
     total: s.amount_total,
     paymentIntent: typeof s.payment_intent === 'string' ? s.payment_intent : s.payment_intent?.id,
     livemode: s.livemode,
+    panelUrl: `https://dashboard.stripe.com/${s.livemode ? '' : 'test/'}payments/${typeof s.payment_intent === 'string' ? s.payment_intent : s.payment_intent?.id}`,
+    panelLabel: 'Otwórz płatność w Stripe',
+    paidWith: 'Stripe',
     created: new Date(s.created * 1000).toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw' }),
+  };
+}
+
+// Zamówienie z powiadomienia PayU (order z notyfikacji) – ten sam kształt co z sesji Stripe.
+export function orderFromPayu(po, meta, { sandbox, paymentId } = {}) {
+  const b = po.buyer || {};
+  const d = b.delivery || {};
+  const products = po.products || [];
+  const k = Number.isInteger(meta.k) ? meta.k : Math.max(products.length - 1, 0);
+  const items = products.slice(0, k).map((p) => ({ name: p.name, qty: Number(p.quantity) || 1, total: (Number(p.unitPrice) || 0) * (Number(p.quantity) || 1) }));
+  const subtotal = items.reduce((s, i) => s + i.total, 0);
+  const total = Number(po.totalAmount) || 0;
+  const method = po.payMethod?.type ? ` (${po.payMethod.type})` : '';
+  return {
+    nr: po.extOrderId || po.orderId,
+    delivery: meta.d || 'paczkomat',
+    paczkomat: meta.pm || '',
+    name: d.recipientName || [b.firstName, b.lastName].filter(Boolean).join(' '),
+    email: b.email || '',
+    phone: b.phone || '',
+    address: [d.street, [d.postalCode, d.city].filter(Boolean).join(' ')].filter(Boolean).join(', '),
+    taxId: meta.n || '',
+    company: meta.f || '',
+    items,
+    subtotal,
+    shipping: Number.isInteger(meta.s) ? meta.s : total - subtotal,
+    total,
+    livemode: !sandbox,
+    panelUrl: '',
+    panelLabel: '',
+    paidWith: `PayU${method}, ID zamówienia PayU: ${po.orderId}${paymentId ? ', ID płatności: ' + paymentId : ''}`,
+    created: new Date(po.orderCreateDate || Date.now()).toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw' }),
   };
 }
 
 export function ownerEmail(o) {
   const where = o.delivery === 'paczkomat' ? `📦 PACZKOMAT ${o.paczkomat}` : `🚚 KURIER – ${o.address}`;
   const subject = `🎯 Nowe zamówienie ${o.nr} – ${zl(o.total)} – ${o.delivery === 'paczkomat' ? 'Paczkomat ' + o.paczkomat : 'Kurier'}${o.livemode ? '' : ' [TEST]'}`;
-  const dash = `https://dashboard.stripe.com/${o.livemode ? '' : 'test/'}payments/${o.paymentIntent}`;
   const text = [
     `NOWE ZAMÓWIENIE ${o.nr}${o.livemode ? '' : ' (TRYB TESTOWY)'}`,
     `Data: ${o.created}`,
@@ -52,7 +86,8 @@ export function ownerEmail(o) {
     '',
     `Produkty: ${zl(o.subtotal)}   Dostawa: ${zl(o.shipping)}   ZAPŁACONO: ${zl(o.total)}`,
     '',
-    `Stripe: ${dash}`,
+    `Płatność: ${o.paidWith}`,
+    o.panelUrl ? `Panel: ${o.panelUrl}` : null,
   ].filter((l) => l !== null).join('\n');
 
   const row = (k, v) => v ? `<tr><td style="padding:4px 12px 4px 0;color:#666">${k}</td><td style="padding:4px 0;font-weight:600">${esc(v)}</td></tr>` : '';
@@ -67,7 +102,8 @@ export function ownerEmail(o) {
   <tr><td style="padding:6px 0;font-weight:700">Razem</td><td style="text-align:right;font-weight:700">${zl(o.total)}</td></tr></table>
   <h3 style="margin:22px 0 8px">Odbiorca</h3>
   <table>${row('Imię i nazwisko', o.name)}${row('Telefon', o.phone)}${row('E-mail', o.email)}${row(o.delivery === 'paczkomat' ? 'Paczkomat' : 'Adres', o.delivery === 'paczkomat' ? o.paczkomat : o.address)}${o.delivery === 'paczkomat' ? row('Adres (faktura)', o.address) : ''}${row('Firma (faktura)', o.company)}${row('NIP', o.taxId)}</table>
-  <p style="margin-top:24px"><a href="${dash}" style="background:#3f82dc;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none">Otwórz płatność w Stripe</a></p>
+  <p style="margin-top:24px;color:#666">Płatność: ${esc(o.paidWith)}</p>
+  ${o.panelUrl ? `<p><a href="${o.panelUrl}" style="background:#3f82dc;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none">${esc(o.panelLabel)}</a></p>` : ''}
   <pre style="background:#f6f6f6;padding:12px;border-radius:6px;font-size:13px;white-space:pre-wrap">${esc(text)}</pre>
 </div>`;
   return { subject, text, html };
