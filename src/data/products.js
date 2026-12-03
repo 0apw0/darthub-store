@@ -130,7 +130,7 @@ export const HIDDEN_PRODUCTS = [
     badge: '',
     images: ['/img/logo.jpg'],
     variants: [{ id: 'standard', name: '', price: 200 }],
-    features: ['Produkt techniczny do sprawdzenia płatności (np. BLIK)'],
+    features: ['Produkt techniczny do sprawdzenia płatności'],
     inBox: ['Nic – to tylko test płatności'],
     description: 'Produkt techniczny do sprawdzenia płatności. Zamówienie zostanie zwrócone.',
   },
