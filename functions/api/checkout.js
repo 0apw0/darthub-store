@@ -1,7 +1,7 @@
 import { stripe } from '../_lib/stripe.js';
 import { gaServerMode } from '../_lib/ga.js';
 import { json, orderNumber, parseCheckout } from '../_lib/order.js';
-import { payuEnabled, createPayuOrder, parseBuyer } from '../_lib/payu.js';
+import { payuAllowed, createPayuOrder, parseBuyer } from '../_lib/payu.js';
 
 // Jeden endpoint, dwie bramki: body.method === 'payu' → PayU (BLIK, przelewy, karty, Apple/Google Pay),
 // w przeciwnym razie Stripe Checkout (karta, Apple Pay, Google Pay; BLIK wyłączony w panelu Stripe).
@@ -17,7 +17,7 @@ export async function onRequestPost({ request, env }) {
   const track = gaServerMode(env) ? 'server' : 'client';
 
   if (body.method === 'payu') {
-    if (!payuEnabled(env)) return json({ error: 'Płatności PayU nie są jeszcze dostępne. Wybierz inną metodę.' }, 400);
+    if (!payuAllowed(env, body.payuTest === true)) return json({ error: 'Płatności PayU nie są jeszcze dostępne. Wybierz inną metodę.' }, 400);
     const b = parseBuyer(body.buyer, c.delivery);
     if (b.error) return json({ error: b.error }, 400);
     try {
