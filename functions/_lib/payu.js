@@ -4,14 +4,14 @@
 //   PAYU_SANDBOX=1 → sandbox (secure.snd.payu.com), brak/0 → produkcja (secure.payu.com)
 // Metod płatności nie wpisujemy w kodzie: PayU pokazuje to, co jest włączone w panelu (BLIK, karty, przelewy, Apple/Google Pay).
 
-import { PAYU_LIVE } from '../../src/data/site.js';
+import { PAYU_LIVE, PAYU_TEST } from '../../src/data/site.js';
 
 export const payuSandbox = (env) => ['1', 'true', 'yes'].includes(String(env.PAYU_SANDBOX || '').toLowerCase());
 export const payuConfigured = (env) => Boolean(env.PAYU_POS_ID && env.PAYU_CLIENT_SECRET && env.PAYU_SECOND_KEY);
 // Czy pokazywać PayU w koszyku i przyjmować nowe zamówienia (powiadomienia obsługujemy zawsze, gdy są klucze).
 export const payuEnabled = (env) => payuConfigured(env) && (PAYU_LIVE || payuSandbox(env));
 // Test przed włączeniem dla klientów: koszyk otwarty jako /koszyk?payu=test pokazuje PayU mimo PAYU_LIVE = false.
-export const payuAllowed = (env, test) => payuConfigured(env) && (PAYU_LIVE || payuSandbox(env) || test === true);
+export const payuAllowed = (env, test) => payuConfigured(env) && (PAYU_LIVE || payuSandbox(env) || (PAYU_TEST && test === true));
 const base = (env) => env.PAYU_API_URL || (payuSandbox(env) ? 'https://secure.snd.payu.com' : 'https://secure.payu.com'); // PAYU_API_URL tylko do testów lokalnych
 
 export async function payuToken(env) {

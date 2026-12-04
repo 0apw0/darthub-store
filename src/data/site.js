@@ -70,3 +70,8 @@ export const GA_ID = 'G-EHLB6G04P2';
 // nawet jeśli klucze są już w Cloudflare (konto PayU czeka na aktywację). Sandbox (PAYU_SANDBOX=1) działa zawsze.
 // Po aktywacji konta zmień na true – pokażą się opcja w koszyku i teksty o BLIK.
 export const PAYU_LIVE = false;
+// Link testowy /koszyk?payu=test (PayU tylko dla właściciela). false = PayU całkowicie wyłączone na stronie produkcyjnej,
+// także w regulaminie i polityce prywatności. Włącz na czas testu po zakończeniu weryfikacji konta w PayU.
+export const PAYU_TEST = false;
+// Czy wspominać PayU na stronach prawnych (regulamin, polityka prywatności).
+export const PAYU_ON_SITE = PAYU_LIVE || PAYU_TEST;

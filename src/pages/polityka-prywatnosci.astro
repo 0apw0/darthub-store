@@ -1,6 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
-import { SITE, GA_ID } from '../data/site.js';
+import { SITE, GA_ID, PAYU_ON_SITE } from '../data/site.js';
 ---
 <Page title="Polityka prywatności">
   <h2>Administrator danych</h2>
@@ -22,7 +22,7 @@ import { SITE, GA_ID } from '../data/site.js';
   <h2>Odbiorcy danych</h2>
   <p>Twoje dane przekazujemy tylko w zakresie potrzebnym do danego celu:</p>
   <ul>
-    <li><b>PayU S.A.</b> z siedzibą w Poznaniu, ul. Grunwaldzka 186, 60-166 Poznań (KRS 0000274399, NIP 7792308495) – jeśli płacisz przez PayU, przekazujemy PayU dane potrzebne do obsługi płatności (imię i nazwisko, e-mail, telefon, adres, numer i kwota zamówienia). PayU jest odrębnym administratorem danych w zakresie realizacji płatności; zasady opisuje polityka prywatności na stronie <a href="https://poland.payu.com/" target="_blank" rel="noopener">poland.payu.com</a>.</li>
+    {PAYU_ON_SITE && <li><b>PayU S.A.</b> z siedzibą w Poznaniu, ul. Grunwaldzka 186, 60-166 Poznań (KRS 0000274399, NIP 7792308495) – jeśli płacisz przez PayU, przekazujemy PayU dane potrzebne do obsługi płatności (imię i nazwisko, e-mail, telefon, adres, numer i kwota zamówienia). PayU jest odrębnym administratorem danych w zakresie realizacji płatności; zasady opisuje polityka prywatności na stronie <a href="https://poland.payu.com/" target="_blank" rel="noopener">poland.payu.com</a>.</li>}
     <li><b>Stripe Payments Europe Ltd.</b> (Dublin, Irlandia) – jeśli płacisz kartą, Apple Pay lub Google Pay przez Stripe; Stripe jest odrębnym administratorem danych w zakresie płatności.</li>
     <li><b>InPost sp. z o.o.</b> (Kraków) – dostawa paczki (imię i nazwisko, telefon, e-mail, adres lub kod paczkomatu).</li>
     <li><b>Cloudflare, Inc.</b> (hosting strony i anonimowe statystyki odwiedzin) oraz <b>Resend</b> i <b>Google</b> (dostawcy poczty e-mail używani do wysyłki potwierdzeń i korespondencji) – jako podmioty przetwarzające dane na nasze zlecenie.</li>
@@ -46,7 +46,7 @@ import { SITE, GA_ID } from '../data/site.js';
   <p><b>Jak skorzystać z praw:</b> napisz na <a href={`mailto:${SITE.email}`}>{SITE.email}</a> lub na adres {SITE.address}. Odpowiemy w ciągu miesiąca. Możemy poprosić o informacje potrzebne do potwierdzenia, że wniosek składasz Ty (np. numer zamówienia).</p>
 
   <h2 id="cookies">Pliki cookies i statystyki</h2>
-  <p>Zawartość koszyka zapisujemy w pamięci Twojej przeglądarki (localStorage). Podczas płatności PayU i Stripe mogą używać własnych plików niezbędnych do bezpieczeństwa transakcji. Nie używamy cookies reklamowych.</p>
+  <p>Zawartość koszyka zapisujemy w pamięci Twojej przeglądarki (localStorage). Podczas płatności {PAYU_ON_SITE ? 'PayU i Stripe mogą' : 'Stripe może'} używać własnych plików niezbędnych do bezpieczeństwa transakcji. Nie używamy cookies reklamowych.</p>
   <p><b>Statystyki bez cookies.</b> Cloudflare Web Analytics liczy odwiedziny w sposób zbiorczy, bez plików cookies i bez identyfikowania Cię jako osoby (np. liczba odsłon, kraj, źródło wejścia).</p>
   {GA_ID && <>
     <p><b>Google Analytics (tylko po zgodzie).</b> Jeśli klikniesz „Akceptuję” w banerze, używamy Google Analytics 4, żeby wiedzieć, skąd przychodzą odwiedzający, które produkty oglądają, ile osób dodaje produkty do koszyka i kończy zakup. Google zapisuje wtedy pliki cookies <code>_ga</code> i <code>_ga_*</code> (do 14 miesięcy). Podstawa prawna: Twoja zgoda (art. 6 ust. 1 lit. a RODO). Funkcje reklamowe i Google Signals są wyłączone. Dane mogą trafiać do USA na podstawie EU-U.S. Data Privacy Framework. Po zakupie przekazujemy Google numer zamówienia, wartość i listę produktów, bez Twojego imienia, adresu ani e-maila.</p>
