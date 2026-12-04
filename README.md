@@ -50,6 +50,8 @@ Checkout lets the customer pick PayU or Stripe. BLIK is OFF in Stripe and only o
 
 The Preview values are PayU's public sandbox test POS, so branch previews pay in the sandbox.
 
+**Test link:** `PAYU_TEST = true` in `src/data/site.js` enables `/koszyk?payu=test` (owner-only test) and shows PayU on the legal pages. Both flags false = PayU fully off on the live site (keys can stay in Cloudflare).
+
 **Switching PayU on for customers:** keys alone don't show PayU on the live site. After PayU activates the account, set `PAYU_LIVE = true` in `src/data/site.js` and push. That shows the PayU option in the basket and the BLIK texts (footer, FAQ, delivery page). With `PAYU_SANDBOX=1` the basket shows PayU regardless (for testing).
 
 ## Before launch

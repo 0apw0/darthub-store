@@ -1,6 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
-import { SITE, SHIPPING } from '../data/site.js';
+import { SITE, SHIPPING, PAYU_ON_SITE } from '../data/site.js';
 import { formatPrice } from '../data/products.js';
 // UWAGA: wzór regulaminu – przed startem sprzedaży warto, żeby przejrzał go prawnik / księgowy.
 const PAYU = 'PayU S.A. z siedzibą w Poznaniu, ul. Grunwaldzka 186, 60-166 Poznań, KRS 0000274399, NIP 7792308495';
@@ -28,7 +28,7 @@ const PAYU = 'PayU S.A. z siedzibą w Poznaniu, ul. Grunwaldzka 186, 60-166 Pozn
   <ol>
     <li>Zamówienie opłacasz z góry, online. Dostępne metody płatności są widoczne w koszyku przed złożeniem zamówienia.</li>
     <li>Płatności kartą płatniczą, Apple Pay i Google Pay obsługuje Stripe Payments Europe Ltd. (Dublin, Irlandia).</li>
-    <li>Płatności BLIK, szybkimi przelewami (pay-by-link), kartami płatniczymi, Apple Pay i Google Pay obsługuje także {PAYU}, krajowa instytucja płatnicza nadzorowana przez Komisję Nadzoru Finansowego.</li>
+    {PAYU_ON_SITE && <li>Płatności BLIK, szybkimi przelewami (pay-by-link), kartami płatniczymi, Apple Pay i Google Pay obsługuje także {PAYU}, krajowa instytucja płatnicza nadzorowana przez Komisję Nadzoru Finansowego.</li>}
     <li>Zamówienie jest realizowane po zaksięgowaniu płatności. Nieopłacone zamówienie wygasa.</li>
     <li>Zwrot płatności (np. po odstąpieniu od umowy lub uznaniu reklamacji) następuje tą samą metodą, którą zapłacono, chyba że kupujący zgodzi się na inną, bez dodatkowych kosztów.</li>
   </ol>
@@ -73,7 +73,7 @@ const PAYU = 'PayU S.A. z siedzibą w Poznaniu, ul. Grunwaldzka 186, 60-166 Pozn
   </ol>
 
   <h2>§9. Dane osobowe</h2>
-  <p>Zasady przetwarzania danych osobowych, w tym przekazywania ich operatorom płatności (Stripe, PayU S.A.), opisuje <a href="/polityka-prywatnosci">polityka prywatności</a>.</p>
+  <p>Zasady przetwarzania danych osobowych, w tym przekazywania ich operatorom płatności ({PAYU_ON_SITE ? 'Stripe, PayU S.A.' : 'Stripe'}), opisuje <a href="/polityka-prywatnosci">polityka prywatności</a>.</p>
 
   <h2>§10. Postanowienia końcowe</h2>
   <p>W sprawach nieuregulowanych stosuje się przepisy prawa polskiego, w szczególności Kodeksu cywilnego, ustawy o prawach konsumenta i ustawy o świadczeniu usług drogą elektroniczną. Regulamin obowiązuje od dnia publikacji.</p>
