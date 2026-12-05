@@ -41,7 +41,7 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
     </div>
   </section>
 
-  <section class="reviews-top" id="opinie">
+  <section class="section tight" id="opinie">
     <div class="wrap">
       <h2>Co mówią klienci</h2>
       <p class="rsum"><span class="stars">★★★★★</span> <b>{REVIEWS_RATING.average}</b> w Google</p>
@@ -53,11 +53,11 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
           </figure>
         ))}
       </div>
-      <p style="margin-top:12px"><a href={SITE.googleReviewsUrl} target="_blank" rel="noopener">Wszystkie opinie w Google →</a></p>
+      <p class="more"><a href={SITE.googleReviewsUrl} target="_blank" rel="noopener">Wszystkie opinie w Google →</a></p>
     </div>
   </section>
 
-  <section class="section" id="jak-to-dziala">
+  <section class="section alt" id="jak-to-dziala">
     <div class="wrap">
       <h2>Jak to działa</h2>
       <div class="grid3 steps">
@@ -68,7 +68,7 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
     </div>
   </section>
 
-  <section class="section alt" id="porownanie">
+  <section class="section" id="porownanie">
     <div class="wrap">
       <h2>Darthub vs. drogie systemy premium</h2>
       <p class="muted">Gotowe systemy automatycznego liczenia punktów kosztują zwykle 3500–4500 zł. Zobacz, co dostajesz u nas.</p>
@@ -88,10 +88,10 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section alt" id="produkty">
     <div class="wrap">
       <h2>Produkty</h2>
-      <div class="grid3">{PRODUCTS.map((p) => <ProductCard p={p} />)}</div>
+      <div class="grid4">{PRODUCTS.map((p) => <ProductCard p={p} />)}</div>
     </div>
   </section>
 
@@ -99,11 +99,11 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
     <div class="wrap">
       <h2>Darthub u naszych klientów</h2>
       <p class="muted">Zestawy, które już grają w domach, klubach i pubach.</p>
-      <div class="gallery">{gallery.map((src) => <img src={src} alt="Zestaw Darthub u klienta" loading="lazy" />)}</div>
+      <div class="photo-grid">{gallery.map((src) => <img src={src} alt="Zestaw Darthub u klienta" loading="lazy" />)}</div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section flush-top">
     <div class="wrap">
       <div class="card b2b-teaser">
         <div>
@@ -126,44 +126,40 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
 </Base>
 
 <style>
-.hero{padding:56px 0 40px;background:radial-gradient(900px 500px at 80% 20%,rgba(63,130,220,.22),transparent 60%)}
-.hero-in{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
-.hero-img{width:100%;aspect-ratio:1206/1031;object-fit:cover;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.blue{color:var(--blue2)}
-.lead{font-size:1.15rem;color:var(--muted);max-width:34em}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 20px}
+.hero{padding:var(--s8) 0 var(--s7);background:radial-gradient(900px 500px at 80% 20%,rgba(63,130,220,.22),transparent 60%)}
+.hero-in{display:grid;grid-template-columns:1.05fr 1fr;gap:var(--s7);align-items:center}
+.hero h1{margin-top:var(--s4)}
+.hero-img{width:100%;aspect-ratio:1206/1031;object-fit:cover;border-radius:var(--r-lg);box-shadow:var(--sh-2)}
 .cta .btn.big{padding:.95em 1.4em;font-size:1rem}
-@media(max-width:520px){.cta .btn{flex:1 1 100%}}
-.trust{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted);font-size:.95rem}
+.trust{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);color:var(--muted);font-size:var(--fs-sm)}
 @media(max-width:860px){.hero-in{grid-template-columns:1fr;gap:28px}.hero-img{order:-1}}
-.alt{background:var(--bg2)}
-.steps .card{padding:26px}
-.num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);font-weight:700;margin-bottom:14px}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
-.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
-@media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}}
-.review{padding:22px;margin:0}.stars{color:#ffc542;letter-spacing:2px}
+.steps .card{padding:var(--s6) var(--s5)}
+.steps .card p{margin:0}
+.num{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--blue);font-weight:700;margin-bottom:var(--s4);box-shadow:0 0 0 6px var(--blue-a)}
+.review{padding:22px;margin:0}
 .review blockquote{margin:10px 0}
 .final{text-align:center}
-.cmp-wrap{overflow-x:auto;margin-top:24px;border-radius:16px;border:1px solid var(--line)}
+.final p{margin-inline:auto}
+.cmp-wrap{overflow-x:auto;margin-top:var(--s5);border-radius:var(--r);border:1px solid var(--line)}
 .cmp{width:100%;border-collapse:collapse;min-width:560px;background:var(--card)}
-.cmp th,.cmp td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:.95rem}
+.cmp th,.cmp td{padding:var(--s4) var(--s5);text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:var(--fs-sm)}
 .cmp thead th{font-size:1rem}
 .cmp tbody th{color:var(--muted);font-weight:500;width:26%}
-.cmp .us{background:rgba(63,130,220,.1)}
+.cmp .us{background:var(--blue-a)}
 .cmp thead .us{color:var(--blue2)}
 .cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
-.small-note{font-size:.85rem;margin-top:10px}
-.b2b-teaser{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:32px;background:linear-gradient(135deg,rgba(63,130,220,.18),var(--card))}
+.b2b-teaser{display:flex;gap:var(--s6);align-items:center;justify-content:space-between;padding:var(--s7);background:radial-gradient(600px 300px at 0% 0%,var(--blue-a2),transparent 70%),var(--card);border-color:var(--blue-a2)}
+.b2b-teaser p{margin:0;max-width:40em}
+.b2b-teaser .btn{flex:none}
 .b2b-teaser h2{margin-top:10px}
-@media(max-width:760px){.b2b-teaser{flex-direction:column;align-items:flex-start;padding:24px}}
-.reviews-top{padding:24px 0 8px}
-.rsum{color:var(--muted);margin:0 0 16px}
-.stars{color:#ffc542;letter-spacing:2px}.stars.sm{font-size:.85rem}
-.rslider{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;-webkit-overflow-scrolling:touch}
-.rcard{flex:0 0 300px;scroll-snap-align:start;margin:0;background:#fff;color:#222;border-radius:16px;padding:18px}
+@media(max-width:760px){.b2b-teaser{flex-direction:column;align-items:flex-start;padding:var(--s5)}}
+.rsum{color:var(--muted);margin:0 0 var(--s5)}
+.more{margin:var(--s4) 0 0}
+.stars.sm{font-size:var(--fs-xs)}
+.rslider{display:flex;gap:var(--s4);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;-webkit-overflow-scrolling:touch}
+.rcard{flex:0 0 300px;scroll-snap-align:start;margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s5);box-shadow:var(--sh-1)}
 .rhead{display:flex;gap:10px;align-items:center}.rhead .g{margin-left:auto;flex:none}
 .av{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
-.rcard blockquote{margin:12px 0 0;font-size:.95rem;line-height:1.5}
+.rcard blockquote{margin:var(--s3) 0 0;font-size:var(--fs-sm);line-height:1.55;color:#d7dae0}
 @media(max-width:600px){.rcard{flex-basis:82%}}
 </style>
