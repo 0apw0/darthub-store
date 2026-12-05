@@ -82,7 +82,7 @@ const perks = [
           <a href={`mailto:${SITE.email}?subject=Darthub%20dla%20firm`}>✉️ {SITE.email}</a>
         </div>
       </div>
-      <form class="card lead" id="leadForm" novalidate>
+      <form class="card leadform" id="leadForm" novalidate>
         <h3>Zamów test lub wycenę</h3>
         <label>Nazwa firmy / lokalu<input name="firma" required maxlength="120" autocomplete="organization" /></label>
         <label>Miasto<input name="miasto" required maxlength="80" autocomplete="address-level2" /></label>
@@ -102,7 +102,7 @@ const perks = [
   <section class="section alt">
     <div class="wrap">
       <h2>Jak to wygląda w praktyce</h2>
-      <div class="gal">{[2, 6, 7, 8].map((n) => <img src={`/img/klienci/${n}.jpg`} alt="Stanowisko Darthub u klienta" loading="lazy" />)}</div>
+      <div class="photo-grid">{[2, 6, 7, 8].map((n) => <img src={`/img/klienci/${n}.jpg`} alt="Stanowisko Darthub u klienta" loading="lazy" />)}</div>
       <p style="margin-top:20px"><a href="/instrukcja-montazu">▶ Zobacz film z montażu</a> · <a href="/#opinie">Opinie klientów (5,0 w Google)</a></p>
     </div>
   </section>
@@ -134,18 +134,16 @@ const perks = [
 </script>
 
 <style>
-.hero-b2b{position:relative;padding:56px 0;background:radial-gradient(900px 500px at 85% 10%,rgba(63,130,220,.25),transparent 60%);overflow:hidden}
+.hero-b2b{position:relative;padding:var(--s8) 0;background:radial-gradient(900px 500px at 85% 10%,rgba(63,130,220,.25),transparent 60%);overflow:hidden}
 .hero-b2b .wrap{position:relative;z-index:1;max-width:var(--max)}
 .hero-b2b h1{max-width:16em;margin-top:12px}
 .hero-b2b .lead{font-size:1.12rem;color:var(--muted);max-width:36em}
 .hero-b2b-img{display:none}
-@media(min-width:1000px){.hero-b2b .wrap>*{max-width:600px}.hero-b2b-img{display:block;position:absolute;right:max(16px,calc((100vw - var(--max))/2 + 16px));top:40px;bottom:40px;width:min(36vw,460px);height:calc(100% - 80px);object-fit:cover;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.5)}}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.alt{background:var(--bg2)}
+@media(min-width:1000px){.hero-b2b .wrap>*{max-width:600px}.hero-b2b-img{display:block;position:absolute;right:max(16px,calc((100vw - var(--max))/2 + 16px));top:40px;bottom:40px;width:min(36vw,460px);height:calc(100% - 80px);object-fit:cover;border-radius:var(--r-lg);box-shadow:var(--sh-2)}}
 .perks{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:24px}
-.perk{padding:24px}.perk svg{color:var(--blue2);margin-bottom:12px}.perk p{margin:0}
+.perk{padding:var(--s5)}.perk svg{color:var(--blue2);margin-bottom:12px}.perk p{margin:0}
 .pkgs{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:24px;align-items:stretch}
-.pkg{padding:26px;display:flex;flex-direction:column;gap:6px}
+.pkg{padding:var(--s6) var(--s5);display:flex;flex-direction:column;gap:6px}
 .pkg.featured{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
 .pkg .badge{align-self:flex-start}
 .pkg h3{margin:6px 0 0}
@@ -153,17 +151,11 @@ const perks = [
 .pprice{font-size:1.6rem;font-weight:700;margin:8px 0}
 .pkg ul{padding-left:20px;margin:0 0 18px;flex:1}
 .pkg li{margin:5px 0}
-.note-vat{margin-top:16px;color:var(--muted);font-size:.92rem}
+.note-vat{margin-top:16px;color:var(--muted);font-size:var(--fs-sm)}
 .test{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
 @media(max-width:860px){.test{grid-template-columns:1fr;gap:24px}}
 .direct{display:grid;gap:10px;margin-top:20px;font-size:1.1rem;font-weight:600}
-.lead{padding:24px;display:grid;gap:14px}
-.lead h3{margin:0}
-.lead label{display:grid;gap:6px;font-size:.92rem}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.formmsg{margin:0;min-height:1.4em}.formmsg.ok{color:var(--ok)}.formmsg.err{color:var(--err)}
-.tiny{font-size:.8rem;margin:0}
-.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
-.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
-@media(max-width:700px){.gal{grid-template-columns:repeat(2,1fr)}}
+.leadform{padding:var(--s5);display:grid;gap:var(--s4)}
+.leadform h3{margin:0}
+.leadform label{display:grid;gap:6px;font-size:var(--fs-sm)}
 </style>
