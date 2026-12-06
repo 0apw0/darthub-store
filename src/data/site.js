@@ -72,6 +72,6 @@ export const GA_ID = 'G-EHLB6G04P2';
 export const PAYU_LIVE = false;
 // Link testowy /koszyk?payu=test (PayU tylko dla właściciela). false = PayU całkowicie wyłączone na stronie produkcyjnej,
 // także w regulaminie i polityce prywatności. Włącz na czas testu po zakończeniu weryfikacji konta w PayU.
-export const PAYU_TEST = false;
+export const PAYU_TEST = true;
 // Czy wspominać PayU na stronach prawnych (regulamin, polityka prywatności).
 export const PAYU_ON_SITE = PAYU_LIVE || PAYU_TEST;
