@@ -67,6 +67,7 @@ const jsonLd = {
             <div class="qty"><button type="button" data-q="-1" aria-label="Mniej">−</button><input id="qty" type="number" min="1" max="10" value="1" aria-label="Ilość" /><button type="button" data-q="1" aria-label="Więcej">+</button></div>
             <button class="btn big" id="add" data-default-variant={v0.id}>Dodaj do koszyka</button>
           </div>
+          {SITE.phone && <p class="askbuy">Pytanie przed zakupem? Zadzwoń: <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a></p>}
           <div class="added" id="added" hidden>✓ Dodano do koszyka. <a href="/koszyk">Przejdź do koszyka →</a></div>
           <ul class="trustbox">
             {p.brand
@@ -183,6 +184,7 @@ const jsonLd = {
 .qty input{width:48px;text-align:center;border:0;background:none;padding:0;-moz-appearance:textfield}
 .qty input::-webkit-inner-spin-button{-webkit-appearance:none}
 .buy .btn{flex:1;min-width:0;white-space:nowrap}
+.askbuy{margin:10px 0 0;font-size:.92rem;color:var(--muted)}.askbuy a{font-weight:600;white-space:nowrap}
 .added{margin-top:14px;color:var(--ok)}
 .vatline{color:var(--muted);font-size:.88rem;margin:-10px 0 16px}
 .trustbox{list-style:none;padding:16px;margin:20px 0 0;display:grid;gap:12px;font-size:.9rem;background:var(--bg2);border:1px solid var(--line);border-radius:14px;color:var(--muted)}
