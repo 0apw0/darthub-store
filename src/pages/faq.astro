@@ -1,6 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import { SITE, PAYU_LIVE } from '../data/site.js';
+import { UPDATE_PUBLISHED } from '../data/aktualizacja.js';
 const qa = [
   ['Na jakim oprogramowaniu to działa?', 'Na własnym oprogramowaniu Darthub. Konsola pracuje w trybie kiosk: włączasz ją do gniazdka i od razu wybierasz grę na ekranie, bez instalowania czegokolwiek.'],
   ['Czym różni się konsola standardowa od dotykowej?', 'Obie mają ten sam pionowy ekran i głośnik, działają w trybie kiosk (podłączasz i grasz) i nie mają wentylatorów. Wersję dotykową obsługujesz palcem bezpośrednio na ekranie.'],
@@ -16,6 +17,7 @@ const qa = [
 <Page title="Najczęstsze pytania">
   {qa.map(([q, a]) => <details class="card qa"><summary>{q}</summary><p class="muted">{a}</p></details>)}
   {SITE.installVideo && <p style="margin-top:28px"><a href="/instrukcja-montazu">▶ Film: jak zamontować ring i uruchomić stanowisko</a></p>}
+  {UPDATE_PUBLISHED && <p style="margin-top:12px"><a href="/aktualizacja">⬇ Aktualizacja konsoli: pobierz i zainstaluj z pendrive’a</a></p>}
   <p style="margin-top:28px">Nie ma tu odpowiedzi? <a href="/kontakt">Napisz do nas</a>.</p>
 </Page>
 <style>
