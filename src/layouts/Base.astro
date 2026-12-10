@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE, VAT_NOTE, GA_ID, SOCIAL, PAYU_LIVE } from '../data/site.js';
+import { UPDATE_PUBLISHED } from '../data/aktualizacja.js';
 const { title, jsonLd, noindex = false, image = '/img/zestaw.jpg', description = 'Elektroniczna tarcza do darta od polskiego producenta: ring detekcyjny z oświetleniem LED i konsola z pionowym ekranem na własnym oprogramowaniu Darthub. Do domu i do pubu. Od 1399 zł, bez abonamentu, faktura (zwolnienie z VAT).' } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site).href;
 const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie punktów w darta | Ring z LED i konsola';
@@ -71,6 +72,7 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
           <a href="/sklep">Sklep</a>
           <a href="/dla-firm">Dla firm (Puby / Hotele)</a>
           <a href="/instrukcja-montazu">Instrukcja montażu</a>
+          {UPDATE_PUBLISHED && <a href="/aktualizacja">Aktualizacja konsoli</a>}
           <a href="/#opinie">Opinie</a>
           <a href="/faq">FAQ</a>
           <a href="/kontakt">Kontakt</a>
@@ -95,14 +97,14 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
         </ul></div>
         <div><h4>Informacje</h4><ul>
           {SITE.installVideo && <li><a href="/instrukcja-montazu">Instrukcja montażu</a></li>}
+          {UPDATE_PUBLISHED && <li><a href="/aktualizacja">Aktualizacja konsoli</a></li>}
           <li><a href="/dostawa-i-platnosci">Dostawa i płatności</a></li>
           <li><a href="/zwroty">Zwroty, reklamacje i gwarancja</a></li>
           <li><a href="/regulamin">Regulamin</a></li>
           <li><a href="/polityka-prywatnosci">Polityka prywatności</a></li>
         </ul></div>
         <div><h4>Kontakt</h4><ul>
-          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-          {SITE.phone && <li><a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a></li>}
+          <li><a href="/kontakt">Napisz do nas</a></li>
           <li><a href="/kontakt">Dane firmy</a></li>
         </ul>
         <h4 style="margin-top:18px">Obserwuj nas</h4>
