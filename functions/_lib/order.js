@@ -1,5 +1,5 @@
 // Wspólna część dla Stripe i PayU: koszyk liczony na serwerze, numer zamówienia, dostawa.
-import { findProduct } from '../../src/data/products.js';
+import { findProduct, UNAVAILABLE_MSG } from '../../src/data/products.js';
 import { SHIPPING } from '../../src/data/site.js';
 
 export const json = (data, status = 200) =>
@@ -23,6 +23,7 @@ export function parseCheckout(body) {
     const v = p?.variants.find((x) => x.id === it?.variant);
     const qty = Math.floor(Number(it?.qty));
     if (!p || !v || !Number.isInteger(v.price) || !(qty >= 1 && qty <= 10)) continue;
+    if (v.unavailable) return { error: UNAVAILABLE_MSG };
     lines.push({ p, v, qty, name: v.name ? `${p.name} – ${v.name}` : p.name });
   }
   if (!lines.length) return { error: 'Koszyk jest pusty.' };

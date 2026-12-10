@@ -63,7 +63,7 @@ import { formatPrice } from '../data/products.js';
 
 <script>
   import { getCart, setQty } from '../scripts/cart.js';
-  import { findProduct, findVariant, formatPrice } from '../data/products.js';
+  import { findProduct, findVariant, formatPrice, UNAVAILABLE_MSG } from '../data/products.js';
   import { SHIPPING } from '../data/site.js';
   import { track, gaItems, gaValue, gaIds } from '../scripts/analytics.js';
 
@@ -100,7 +100,7 @@ import { formatPrice } from '../data/products.js';
       sub += v.price * l.qty;
       return `<div class="card line">
         <img src="${p.images[0] || '/favicon.png'}" alt="">
-        <div class="ln"><a href="/produkt/${p.id}"><b>${p.name}</b></a>${v.name ? `<div class="muted">${v.name}</div>` : ''}<div class="muted">${formatPrice(v.price)} / szt.</div></div>
+        <div class="ln"><a href="/produkt/${p.id}"><b>${p.name}</b></a>${v.name ? `<div class="muted">${v.name}</div>` : ''}<div class="muted">${formatPrice(v.price)} / szt.</div>${v.unavailable ? `<div class="off">Chwilowo niedostępna – usuń z koszyka albo <a href="/kontakt?produkt=${encodeURIComponent(p.name + ' – ' + v.name)}">zapytaj o termin</a>.</div>` : ''}</div>
         <div class="qty"><button data-id="${p.id}" data-v="${v.id}" data-d="-1" aria-label="Mniej">−</button><span>${l.qty}</span><button data-id="${p.id}" data-v="${v.id}" data-d="1" aria-label="Więcej">+</button></div>
         <div class="lp">${formatPrice(v.price * l.qty)}</div>
         <button class="rm" data-id="${p.id}" data-v="${v.id}" data-d="-99" aria-label="Usuń">✕</button>
@@ -139,6 +139,7 @@ import { formatPrice } from '../data/products.js';
       if (!buyer.street || !buyer.city) return err('Podaj ulicę i miasto.');
       if (!/^\d{2}-\d{3}$/.test(buyer.postal)) return err('Podaj kod pocztowy w formacie 00-000.');
     }
+    if (getCart().some((l: any) => findVariant(findProduct(l.id), l.variant)?.unavailable)) return err(UNAVAILABLE_MSG + ' Usuń ją z koszyka, aby zamówić resztę.');
     if (!($('terms') as HTMLInputElement).checked) return err('Zaakceptuj regulamin, aby złożyć zamówienie.');
     try { localStorage.setItem('darthub-pm', pm); } catch {}
     const btn = $('go') as HTMLButtonElement;
@@ -198,5 +199,6 @@ import { formatPrice } from '../data/products.js';
 .terms{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.92rem;cursor:pointer}
 .terms input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--blue)}
 .err{color:var(--err);margin:0}
+.off{margin-top:6px;font-size:.88rem;color:#ffb347}
 .small{font-size:.82rem;margin:0}
 </style>
