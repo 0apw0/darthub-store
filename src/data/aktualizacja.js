@@ -7,11 +7,12 @@
 export const UPDATE = {
   label: '1.5', // oznaczenie dla klienta, np. '1.6'
   version: '', // numer, który widać na konsoli, np. '2026.12.10'
-  date: '', // data wydania, np. '10.12.2026'
-  fileName: '', // np. 'DartHub-aktualizacja-2026.12.10.zip'
-  size: '', // np. 'ok. 2 GB'
-  url: '', // bezpośredni link do pliku ZIP (serwer obsługujący ~2 GB, bez stron pośrednich)
-  sha256: '', // suma kontrolna SHA-256 pliku ZIP
+  date: '10.12.2026', // data wydania, np. '10.12.2026'
+  fileName: 'DartHub-aktualizacja-2026.12.10.2.zip', // np. 'DartHub-aktualizacja-2026.12.10.zip'
+  size: 'ok. 1,7 GB', // np. 'ok. 2 GB'
+  // Pliki wysyłasz na Cloudflare R2 (bucket darthub-pobierz) skryptem ~/darthub-aktualizacja/wyslij.sh.
+  url: 'https://pobierz.darthubpl.com/DartHub-aktualizacja-2026.12.10.2.zip', // bezpośredni link do pliku ZIP (serwer obsługujący ~2 GB, bez stron pośrednich)
+  sha256: 'f0ca6d0ee379b44311ab3544c473da3cf033e9d41d1f2ffefedb0f0fecb44b07', // suma kontrolna SHA-256 pliku ZIP
   pdf: '', // opcjonalnie: link do instrukcji w PDF
   // „Co nowego” – 3–6 krótkich punktów językiem klienta.
   changelog: [],
