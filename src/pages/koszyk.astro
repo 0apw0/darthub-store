@@ -53,6 +53,7 @@ import { formatPrice } from '../data/products.js';
           <div class="row total"><span>Razem</span><span id="tot"></span></div>
           <label class="terms"><input type="checkbox" id="terms" /> <span>Akceptuję <a href="/regulamin" target="_blank">regulamin</a> i <a href="/polityka-prywatnosci" target="_blank">politykę prywatności</a>.</span></label>
           <button class="btn big" id="go" style="width:100%">Zamawiam i płacę</button>
+          <p id="offNote" class="err" hidden>Konsola standardowa jest chwilowo niedostępna. Zamień ją na dotykową albo usuń z koszyka, żeby złożyć zamówienie.</p>
           <p id="err" class="err" hidden></p>
           <p class="muted small"><span id="payNote">Płatność obsługuje Stripe: karta, Apple Pay, Google Pay.</span> Cena całkowita. Wystawiam fakturę (zwolnienie z VAT).</p>
         </aside>
@@ -62,9 +63,9 @@ import { formatPrice } from '../data/products.js';
 </Base>
 
 <script>
-  import { getCart, setQty } from '../scripts/cart.js';
-  import { findProduct, findVariant, formatPrice } from '../data/products.js';
-  import { SHIPPING } from '../data/site.js';
+  import { getCart, setQty, addToCart } from '../scripts/cart.js';
+  import { findProduct, findVariant, formatPrice, UNAVAILABLE_MSG } from '../data/products.js';
+  import { SHIPPING, SITE } from '../data/site.js';
   import { track, gaItems, gaValue, gaIds } from '../scripts/analytics.js';
 
   const $ = (id: string) => document.getElementById(id)!;
@@ -90,6 +91,20 @@ import { formatPrice } from '../data/products.js';
   }).catch(() => {});
   document.querySelectorAll('input[name=method]').forEach((r) => r.addEventListener('change', renderPay));
 
+  // Wariant chwilowo niedostępny (konsola standardowa): komunikat, zamiana na dostępną wersję i kontakt.
+  const tel = SITE.phone ? SITE.phone.replace(/\s/g, '') : '';
+  function offBox(p: any, v: any) {
+    const sw = findVariant(p, v.swap);
+    const ask = encodeURIComponent(`${p.name} – ${v.name}`);
+    return `<div class="off">
+      <b>Konsola standardowa jest chwilowo niedostępna.</b>
+      ${sw ? `<span>Wersja dotykowa jest dostępna od ręki${v.name !== sw.name ? ` (${sw.name}, ${formatPrice(sw.price)})` : ''}.</span>` : ''}
+      <div class="offcta">
+        ${sw ? `<button class="btn swap" data-id="${p.id}" data-v="${v.id}" data-to="${sw.id}">Zamień na dotykową</button>` : ''}
+        <span>Chcesz jednak standardową? ${tel ? `<a href="tel:${tel}">Zadzwoń: ${SITE.phone}</a> albo ` : ''}<a href="/kontakt?produkt=${ask}">napisz</a>, ustalimy termin.</span>
+      </div>
+    </div>`;
+  }
   function render() {
     const cart = getCart().filter((l: any) => Number.isInteger(findVariant(findProduct(l.id), l.variant)?.price));
     $('empty').hidden = cart.length > 0;
@@ -104,6 +119,7 @@ import { formatPrice } from '../data/products.js';
         <div class="qty"><button data-id="${p.id}" data-v="${v.id}" data-d="-1" aria-label="Mniej">−</button><span>${l.qty}</span><button data-id="${p.id}" data-v="${v.id}" data-d="1" aria-label="Więcej">+</button></div>
         <div class="lp">${formatPrice(v.price * l.qty)}</div>
         <button class="rm" data-id="${p.id}" data-v="${v.id}" data-d="-99" aria-label="Usuń">✕</button>
+        ${v.unavailable ? offBox(p, v) : ''}
       </div>`;
     }).join('');
     const ship = SHIPPING[delivery()].price;
@@ -111,6 +127,16 @@ import { formatPrice } from '../data/products.js';
     $('shipc').textContent = formatPrice(ship);
     $('tot').textContent = formatPrice(sub + ship);
     $('pmBox').hidden = delivery() !== 'paczkomat';
+    const blocked = cart.some((l: any) => findVariant(findProduct(l.id), l.variant)?.unavailable);
+    ($('go') as HTMLButtonElement).disabled = blocked;
+    $('offNote').hidden = !blocked;
+    $('lines').querySelectorAll<HTMLButtonElement>('button.swap').forEach((b) => b.onclick = () => {
+      const l = getCart().find((x: any) => x.id === b.dataset.id && x.variant === b.dataset.v);
+      if (!l) return;
+      setQty(l.id, l.variant, 0);
+      addToCart(l.id, b.dataset.to!, l.qty);
+      render();
+    });
     $('lines').querySelectorAll<HTMLButtonElement>('button[data-d]').forEach((b) => b.onclick = () => {
       const l = getCart().find((x: any) => x.id === b.dataset.id && x.variant === b.dataset.v);
       if (l) setQty(l.id, l.variant, l.qty + +b.dataset.d!);
@@ -139,6 +165,7 @@ import { formatPrice } from '../data/products.js';
       if (!buyer.street || !buyer.city) return err('Podaj ulicę i miasto.');
       if (!/^\d{2}-\d{3}$/.test(buyer.postal)) return err('Podaj kod pocztowy w formacie 00-000.');
     }
+    if (getCart().some((l: any) => findVariant(findProduct(l.id), l.variant)?.unavailable)) return err(UNAVAILABLE_MSG);
     if (!($('terms') as HTMLInputElement).checked) return err('Zaakceptuj regulamin, aby złożyć zamówienie.');
     try { localStorage.setItem('darthub-pm', pm); } catch {}
     const btn = $('go') as HTMLButtonElement;
@@ -180,6 +207,7 @@ import { formatPrice } from '../data/products.js';
   :global(.line img){width:64px;height:64px;grid-area:i} :global(.line .ln){grid-area:n} :global(.line .qty){grid-area:q;justify-self:start}
   :global(.line .lp){grid-area:p} :global(.line .rm){grid-area:r}}
 .ship{padding:22px;margin-top:20px;display:grid;gap:10px}
+.ship[hidden]{display:none}
 .ship h3{margin:0 0 4px}
 .opt{cursor:pointer;position:relative}
 .opt input{position:absolute;opacity:0}
@@ -198,5 +226,11 @@ import { formatPrice } from '../data/products.js';
 .terms{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.92rem;cursor:pointer}
 .terms input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--blue)}
 .err{color:var(--err);margin:0}
+:global(.line .off){grid-column:1/-1;padding:12px 14px;border:1.5px solid rgba(255,170,60,.45);background:rgba(255,170,60,.08);border-radius:12px;font-size:.9rem;display:grid;gap:6px}
+:global(.line .off b){color:#ffb347}
+:global(.offcta){display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted)}
+:global(.offcta .btn){padding:.5em 1.1em;font-size:.9rem;color:#fff}
+:global(.offcta a){text-decoration:underline}
+#go:disabled{opacity:.5;cursor:not-allowed}
 .small{font-size:.82rem;margin:0}
 </style>

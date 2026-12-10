@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { PRODUCTS, SHOP_ONLY_PRODUCTS, HIDDEN_PRODUCTS, ACCESSORIES, formatPrice, findProduct } from '../../data/products.js';
+import { PRODUCTS, SHOP_ONLY_PRODUCTS, HIDDEN_PRODUCTS, ACCESSORIES, formatPrice, findProduct, isBuyable } from '../../data/products.js';
 import { SITE, VAT_NOTE } from '../../data/site.js';
 export function getStaticPaths() {
   return [
@@ -12,6 +12,8 @@ export function getStaticPaths() {
 const { p } = Astro.props;
 const XSELL = [...(p.id !== 'tarcza-blade-6' ? [findProduct('tarcza-blade-6')] : []), ...ACCESSORIES];
 const v0 = p.variants[0];
+// Do danych dla Google tylko warianty, które da się teraz kupić.
+const offerVariants = p.variants.filter(isBuyable).length ? p.variants.filter(isBuyable) : p.variants;
 const others = PRODUCTS.filter((x) => x.id !== p.id);
 const url = new URL(`/produkt/${p.id}`, Astro.site).href;
 const jsonLd = {
@@ -24,9 +26,9 @@ const jsonLd = {
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'PLN',
-    lowPrice: (Math.min(...p.variants.map((v) => v.price)) / 100).toFixed(2),
-    highPrice: (Math.max(...p.variants.map((v) => v.price)) / 100).toFixed(2),
-    offerCount: p.variants.length,
+    lowPrice: (Math.min(...offerVariants.map((v) => v.price)) / 100).toFixed(2),
+    highPrice: (Math.max(...offerVariants.map((v) => v.price)) / 100).toFixed(2),
+    offerCount: offerVariants.length,
     availability: 'https://schema.org/InStock',
     url,
     seller: { '@type': 'Organization', name: 'Darthub' },
