@@ -1,11 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE } from '../data/site.js';
 import { UPDATE, UPDATE_PUBLISHED } from '../data/aktualizacja.js';
 const U = UPDATE;
 const P = U.photos || {};
 const versionName = U.label && U.version ? `${U.label} (${U.version})` : U.label || U.version;
-const tel = SITE.phone ? SITE.phone.replace(/\s/g, '') : '';
 
 const faq = [
   ['Konsola nie reaguje po włożeniu pendrive’a.', `Odczekaj ok. 10 sekund. Jeśli nic się nie dzieje, wejdź w ${U.usbPath}. Gdy pojawi się „Nie znaleziono pendrive’a z aktualizacją DartHub”, sprawdź na komputerze, czy folder <b>DARTHUB</b> leży bezpośrednio na pendrivie (a nie np. w innym folderze) i czy pendrive jest w formacie exFAT lub FAT32. Spróbuj też innego portu USB.`],
@@ -48,7 +46,7 @@ const faq = [
         <div class="card dl" id="pobierz">
           <span class="badge">Najnowsza wersja</span>
           <h2>Aktualizacja pojawi się tu wkrótce</h2>
-          <p class="muted">Plik do pobrania jeszcze nie jest gotowy. Jeśli potrzebujesz aktualizacji teraz, <a href="#kontakt">napisz albo zadzwoń</a> – pomożemy.</p>
+          <p class="muted">Plik do pobrania jeszcze nie jest gotowy. Zajrzyj tu za jakiś czas.</p>
         </div>
       )}
 
@@ -154,15 +152,7 @@ const faq = [
         </details>
       )}
 
-      <div class="card contact" id="kontakt">
-        <h2>Nadal coś nie działa?</h2>
-        <p>Skontaktuj się z nami. Podaj numer wersji z ekranu konsoli i opisz komunikat – najlepiej wyślij zdjęcie ekranu.</p>
-        <div class="cbtn">
-          {tel && <a class="btn" href={`tel:${tel}`}>Zadzwoń: {SITE.phone}</a>}
-          <a class="btn ghost" href={`mailto:${SITE.email}?subject=${encodeURIComponent('Aktualizacja konsoli DartHub')}`}>{SITE.email}</a>
-          <a class="btn ghost" href="/kontakt">Formularz kontaktowy</a>
-        </div>
-      </div>
+      <p class="last muted">Żadna z powyższych wskazówek nie pomogła? <a href="/kontakt">Napisz do nas</a> i podaj numer wersji z ekranu konsoli.</p>
     </div>
   </section>
 </Base>
@@ -205,16 +195,14 @@ code{font-size:.9em;background:var(--bg2);padding:.1em .4em;border-radius:6px}
 .qa summary{cursor:pointer;font-weight:600}
 .qa p{margin:10px 0 0}
 .prev{margin-top:28px}
+.last{margin-top:28px;font-size:.92rem}
 .prev table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.92rem}
 .prev th,.prev td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
-.contact{padding:26px;margin-top:48px}
-.contact h2{margin-top:0}
-.cbtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 @media(max-width:560px){
   .steps>li{padding-left:56px}
   .steps>li::before{width:40px;height:40px;font-size:1.15rem}
   .steps>li:not(:last-child)::after{left:19px;top:48px}
   .dl{padding:22px}
-  .dl .btn,.cbtn .btn{width:100%}
+  .dl .btn{width:100%}
 }
 </style>
