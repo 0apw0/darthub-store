@@ -1,0 +1,220 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site.js';
+import { UPDATE, UPDATE_PUBLISHED } from '../data/aktualizacja.js';
+const U = UPDATE;
+const P = U.photos || {};
+const versionName = U.label && U.version ? `${U.label} (${U.version})` : U.label || U.version;
+const tel = SITE.phone ? SITE.phone.replace(/\s/g, '') : '';
+
+const faq = [
+  ['Konsola nie reaguje po włożeniu pendrive’a.', `Odczekaj ok. 10 sekund. Jeśli nic się nie dzieje, wejdź w ${U.usbPath}. Gdy pojawi się „Nie znaleziono pendrive’a z aktualizacją DartHub”, sprawdź na komputerze, czy folder <b>DARTHUB</b> leży bezpośrednio na pendrivie (a nie np. w innym folderze) i czy pendrive jest w formacie exFAT lub FAT32. Spróbuj też innego portu USB.`],
+  ['Komunikat: „Ten pendrive nie zawiera aktualizacji podpisanej przez DartHub”.', 'Konsola instaluje wyłącznie oficjalne aktualizacje. Pobierz plik ponownie tylko z tej strony i nie zmieniaj nazw ani zawartości plików w folderze DARTHUB.'],
+  ['Komunikat: „Aktualizacja na pendrive jest niekompletna” albo „Plik aktualizacji na pendrive jest uszkodzony”.', `Plik pobrał się lub skopiował niecałkowicie (np. pendrive wyjęty bez bezpiecznego usuwania). Sformatuj pendrive, pobierz plik jeszcze raz i powtórz kroki 3–5.${U.sha256 ? ' Możesz porównać sumę SHA-256 pobranego pliku z sumą podaną na tej stronie.' : ''} Jeśli błąd się powtarza, spróbuj innego pendrive’a.`],
+  ['Komunikat: „Wersja … jest już zainstalowana”.', 'Twoja konsola ma już tę wersję. Wyjmij pendrive – nic nie trzeba robić.'],
+  ['Komunikat: „Ta konsola nie ma jeszcze modułu aktualizacji z pendrive’a”.', 'Konsola pochodzi z bardzo wczesnej serii. Skontaktuj się z nami – zaktualizujemy ją zdalnie lub osobiście.'],
+  ['Zabrakło prądu albo ktoś wyjął pendrive w trakcie instalacji.', 'Bez paniki. Włóż pendrive z powrotem i włącz konsolę – instalacja wznowi się sama. Jeśli pendrive’a nie ma, konsola po ok. 2 minutach anuluje instalację i uruchomi poprzednią wersję. Po kilku nieudanych próbach konsola zawsze wraca do normalnego startu.'],
+  ['Czy stracę profile graczy i statystyki?', 'Nie. Profile graczy i ich statystyki zostają na konsoli. Usuwane są tylko ustawienia konsoli i zapisane sieci Wi‑Fi.'],
+  ['Dlaczego aktualizacja usuwa Wi‑Fi i ustawienia?', 'Dzięki temu każda konsola po aktualizacji działa dokładnie tak samo jak nowa, sprawdzona przez nas konfiguracja, a kreator na nowo dobiera ustawienia ekranu (np. dotyk) do Twojego sprzętu.'],
+  ['Mam pendrive większy niż 32 GB i Windows nie pozwala wybrać FAT32.', 'Wybierz exFAT – to zalecany format.'],
+  ['Czy muszę instalować każdą wersję po kolei?', 'Nie. Każda aktualizacja zawiera cały system – wystarczy zainstalować najnowszą.'],
+  ['Czy mogę użyć tego samego pendrive’a do kilku konsol (np. w pubie)?', 'Tak. Wkładasz go kolejno do każdej konsoli i na każdej dotykasz „Zainstaluj” (z PIN-em serwisowym).'],
+];
+---
+<Base title="Aktualizacja konsoli DartHub" description="Pobierz najnowszą aktualizację konsoli DartHub i zainstaluj ją sam z pendrive’a. Instrukcja krok po kroku i rozwiązywanie problemów." noindex={!UPDATE_PUBLISHED}>
+  <section class="section upd">
+    <div class="wrap col">
+      <h1>Aktualizacja konsoli DartHub</h1>
+      <p class="lead">Nowa wersja systemu poprawia działanie konsoli i dodaje nowe funkcje. Aktualizację instalujesz sam, z pendrive’a – zajmuje to około 30 minut, z czego większość konsola robi sama.</p>
+
+      {UPDATE_PUBLISHED ? (
+        <div class="card dl" id="pobierz">
+          <span class="badge">Najnowsza wersja</span>
+          {versionName && <h2>Wersja {versionName}</h2>}
+          {(U.date || U.size) && <p class="muted meta">{U.date && <>Data wydania: {U.date}</>}{U.date && U.size && ' · '}{U.size && <>plik ZIP, {U.size}</>}</p>}
+          <a class="btn big" href={U.url} download={U.fileName || true}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Pobierz aktualizację
+          </a>
+          {U.pdf && <p class="small"><a href={U.pdf} target="_blank" rel="noopener">Instrukcja w PDF</a></p>}
+          {U.sha256 && (
+            <details class="sha">
+              <summary>Suma kontrolna SHA-256 (dla zaawansowanych)</summary>
+              <code>{U.sha256}</code>
+            </details>
+          )}
+        </div>
+      ) : (
+        <div class="card dl" id="pobierz">
+          <span class="badge">Najnowsza wersja</span>
+          <h2>Aktualizacja pojawi się tu wkrótce</h2>
+          <p class="muted">Plik do pobrania jeszcze nie jest gotowy. Jeśli potrzebujesz aktualizacji teraz, <a href="#kontakt">napisz albo zadzwoń</a> – pomożemy.</p>
+        </div>
+      )}
+
+      {U.changelog && U.changelog.length > 0 && (
+        <>
+          <h2>Co nowego</h2>
+          <ul class="ticks">{U.changelog.map((c) => <li>{c}</li>)}</ul>
+        </>
+      )}
+
+      <h2>Zanim zaczniesz</h2>
+      <p>Potrzebujesz:</p>
+      <ul class="need">
+        <li><b>pendrive’a o pojemności co najmniej 8 GB</b> (najlepiej pustego),</li>
+        <li><b>komputera</b> (Windows lub Mac) do pobrania pliku i wgrania go na pendrive,</li>
+        <li>około <b>30 minut</b>, w czasie których konsola nie może być wyłączana.</li>
+      </ul>
+      <div class="warn" role="note">
+        <p class="wt">⚠️ Ważne: aktualizacja przywraca konsolę do ustawień fabrycznych.</p>
+        <p>Po instalacji konsola uruchomi się jak nowa i przeprowadzi Cię przez krótką konfigurację: wybór języka, sprawdzenie ekranu dotykowego, połączenie z Wi‑Fi i kalibrację tarczy.</p>
+        <p>Zapisane sieci Wi‑Fi i własne ustawienia zostaną usunięte – <b>przygotuj nazwę i hasło do swojej sieci Wi‑Fi.</b></p>
+        <p><b>Profile graczy i statystyki zostają</b> – nie trzeba ich dodawać od nowa.</p>
+      </div>
+
+      <h2>Krok po kroku</h2>
+      <h3 class="stage">Na komputerze</h3>
+      <ol class="steps">
+        <li>
+          <h4>Pobierz plik aktualizacji</h4>
+          <p>Użyj przycisku „Pobierz aktualizację” powyżej i poczekaj, aż pobieranie się skończy.</p>
+          {P.pobrany && <img src={P.pobrany} alt="Pobrany plik aktualizacji w folderze Pobrane" loading="lazy" />}
+        </li>
+        <li>
+          <h4>Włóż pendrive do komputera</h4>
+          <p>Jeśli jest na nim coś ważnego, skopiuj to wcześniej w bezpieczne miejsce.</p>
+        </li>
+        <li>
+          <h4>Sformatuj pendrive w systemie exFAT</h4>
+          <p class="os"><b>Windows:</b> Ten komputer → prawy przycisk na pendrivie → <i>Formatuj…</i> → System plików: <b>exFAT</b> → Etykieta woluminu: <b>DARTHUB</b> → <i>Rozpocznij</i>.</p>
+          <p class="os"><b>Mac:</b> Narzędzie dyskowe → wybierz pendrive → <i>Wymaż</i> → Nazwa: <b>DARTHUB</b>, Format: <b>ExFAT</b>, Schemat: <b>Master Boot Record</b> → <i>Wymaż</i>.</p>
+          <p class="muted">Formatowanie usuwa wszystkie pliki z pendrive’a.</p>
+          {P.format && <img src={P.format} alt="Okno formatowania pendrive’a z wybranym systemem exFAT" loading="lazy" />}
+        </li>
+        <li>
+          <h4>Rozpakuj pobrany plik ZIP na pendrive</h4>
+          <p>Po rozpakowaniu na pendrivie (w jego głównym katalogu, nie w podfolderze) ma być folder o nazwie <b>DARTHUB</b>, a w nim m.in. plik <code>system.squashfs</code>.</p>
+          <p class="os"><b>Windows:</b> prawy przycisk na pliku ZIP → <i>Wyodrębnij wszystkie…</i> → wskaż pendrive.</p>
+          <p class="os"><b>Mac:</b> kliknij dwa razy plik ZIP, a następnie przeciągnij powstały folder <b>DARTHUB</b> na pendrive.</p>
+          {P.pendrive && <img src={P.pendrive} alt="Zawartość pendrive’a: folder DARTHUB" loading="lazy" />}
+        </li>
+        <li>
+          <h4>Bezpiecznie usuń pendrive</h4>
+          <p>Windows: ikona „Bezpieczne usuwanie sprzętu”, Mac: przycisk wysuwania. Dopiero wtedy wyjmij pendrive z komputera.</p>
+        </li>
+      </ol>
+
+      <h3 class="stage">Na konsoli</h3>
+      <ol class="steps" start="6">
+        <li>
+          <h4>Włącz konsolę</h4>
+          <p>Poczekaj, aż pojawi się menu główne. Konsola musi być stale zasilana przez cały czas aktualizacji. W pubie upewnij się, że gniazdko z wyłącznikiem czasowym albo „smart” nie wyłączy prądu.</p>
+        </li>
+        <li>
+          <h4>Włóż pendrive do wolnego portu USB konsoli</h4>
+          <p>Po kilku sekundach konsola sama wyświetli okno <b>„Aktualizacja systemu z pendrive’a”</b> z numerem nowej wersji.</p>
+          <p class="muted">Jeśli okno się nie pojawi, wejdź w <b>{U.usbPath}</b>.</p>
+          {P.okno && <img src={P.okno} alt="Okno „Aktualizacja systemu z pendrive’a” na ekranie konsoli" loading="lazy" />}
+        </li>
+        <li>
+          <h4>Dotknij „Zainstaluj”</h4>
+          <p>W wersji dla pubów konsola poprosi wcześniej o <b>PIN serwisowy</b>. Konsola sprawdzi, czy aktualizacja pochodzi od DartHub i czy plik nie jest uszkodzony, a potem uruchomi się ponownie.</p>
+        </li>
+        <li>
+          <h4>Poczekaj – nie wyjmuj pendrive’a i nie wyłączaj zasilania</h4>
+          <p>Na ekranie pojawi się postęp instalacji. Instalacja trwa zwykle <b>10–20 minut</b>. Konsola może się w tym czasie kilka razy uruchomić ponownie.</p>
+          {P.postep && <img src={P.postep} alt="Ekran konsoli z postępem instalacji" loading="lazy" />}
+        </li>
+        <li>
+          <h4>Przejdź konfigurację</h4>
+          <p>Po instalacji konsola uruchomi kreator pierwszego uruchomienia: język → sprawdzenie ekranu dotykowego → Wi‑Fi (jeśli nie ma kabla sieciowego) → kalibracja tarczy. Postępuj zgodnie z poleceniami na ekranie.</p>
+        </li>
+        <li>
+          <h4>Wyjmij pendrive</h4>
+          <p>Gotowe – możesz grać. Pendrive możesz potem sformatować i używać do czegokolwiek.</p>
+        </li>
+      </ol>
+
+      <div class="card check">
+        <h3>Jak sprawdzić, czy się udało?</h3>
+        <p>Numer wersji znajdziesz w <b>{U.versionPath}</b>.{U.version && <> Powinien to być <b>{U.version}</b>.</>}</p>
+      </div>
+
+      <h2>Problemy i pytania</h2>
+      {faq.map(([q, a]) => <details class="card qa"><summary>{q}</summary><p class="muted" set:html={a} /></details>)}
+
+      {U.previous && U.previous.length > 0 && (
+        <details class="card qa prev">
+          <summary>Poprzednie wersje</summary>
+          <table>
+            <thead><tr><th>Wersja</th><th>Data</th><th></th></tr></thead>
+            <tbody>{U.previous.map((v) => <tr><td>{[v.label, v.version && `(${v.version})`].filter(Boolean).join(' ')}</td><td>{v.date}</td><td>{v.url && <a href={v.url}>Pobierz</a>}</td></tr>)}</tbody>
+          </table>
+        </details>
+      )}
+
+      <div class="card contact" id="kontakt">
+        <h2>Nadal coś nie działa?</h2>
+        <p>Skontaktuj się z nami. Podaj numer wersji z ekranu konsoli i opisz komunikat – najlepiej wyślij zdjęcie ekranu.</p>
+        <div class="cbtn">
+          {tel && <a class="btn" href={`tel:${tel}`}>Zadzwoń: {SITE.phone}</a>}
+          <a class="btn ghost" href={`mailto:${SITE.email}?subject=${encodeURIComponent('Aktualizacja konsoli DartHub')}`}>{SITE.email}</a>
+          <a class="btn ghost" href="/kontakt">Formularz kontaktowy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+.upd{padding-top:40px}
+.col{max-width:780px}
+.lead{font-size:1.08rem;color:var(--muted);margin:0 0 28px}
+.upd h2{margin-top:48px;font-size:clamp(1.4rem,3vw,1.8rem)}
+.dl{padding:28px;display:grid;gap:12px;justify-items:start;border-color:rgba(63,130,220,.45);background:linear-gradient(160deg,rgba(63,130,220,.12),var(--card) 60%)}
+.dl h2{margin:4px 0 0}
+.dl p{margin:0}
+.dl .meta{font-size:.95rem}
+.dl .btn{margin-top:8px}
+.small{font-size:.92rem}
+.sha{font-size:.85rem;color:var(--muted);max-width:100%}
+.sha summary{cursor:pointer}
+.sha code{display:block;margin-top:8px;padding:10px 12px;background:var(--bg2);border-radius:8px;word-break:break-all;font-size:.82rem;color:var(--text)}
+.ticks{list-style:none;padding:0;display:grid;gap:8px}
+.ticks li{padding-left:28px;position:relative}
+.ticks li::before{content:'✓';position:absolute;left:0;color:var(--blue2);font-weight:700}
+.need li{margin:.35em 0}
+.warn{margin:20px 0 0;padding:18px 20px;border-radius:14px;background:rgba(255,190,60,.1);border:1.5px solid rgba(255,190,60,.45);color:#ffe2a8}
+.warn p{margin:.5em 0}
+.warn .wt{margin-top:0;font-weight:700;color:#ffd27a;font-size:1.05rem}
+.stage{margin:32px 0 8px;color:var(--blue2);font-size:1rem;text-transform:uppercase;letter-spacing:.06em}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+.steps[start="6"]{counter-reset:s 5}
+.steps>li{counter-increment:s;position:relative;padding:4px 0 26px 66px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:1.3rem;display:grid;place-items:center}
+.steps>li:not(:last-child)::after{content:'';position:absolute;left:22px;top:54px;bottom:6px;width:2px;background:var(--line)}
+.steps h4{margin:8px 0 6px;font-size:1.12rem;line-height:1.3}
+.steps p{margin:.4em 0}
+.steps .os{background:var(--bg2);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.steps img{margin-top:12px;border-radius:12px;border:1px solid var(--line)}
+code{font-size:.9em;background:var(--bg2);padding:.1em .4em;border-radius:6px}
+.check{padding:20px 22px;margin-top:8px}
+.check h3{margin:0 0 6px}
+.check p{margin:0}
+.qa{padding:16px 20px;margin:10px 0}
+.qa summary{cursor:pointer;font-weight:600}
+.qa p{margin:10px 0 0}
+.prev{margin-top:28px}
+.prev table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.92rem}
+.prev th,.prev td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.contact{padding:26px;margin-top:48px}
+.contact h2{margin-top:0}
+.cbtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media(max-width:560px){
+  .steps>li{padding-left:56px}
+  .steps>li::before{width:40px;height:40px;font-size:1.15rem}
+  .steps>li:not(:last-child)::after{left:19px;top:48px}
+  .dl{padding:22px}
+  .dl .btn,.cbtn .btn{width:100%}
+}
+</style>
