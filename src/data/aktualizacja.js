@@ -5,7 +5,7 @@
 //  - strona ma noindex i nie ma jej w menu, stopce ani w sitemap.xml.
 // Puste pola (sha256, changelog, pdf, zdjęcia, poprzednie wersje) są po prostu ukryte.
 export const UPDATE = {
-  label: '', // oznaczenie dla klienta, np. '1.6'
+  label: '1.5', // oznaczenie dla klienta, np. '1.6'
   version: '', // numer, który widać na konsoli, np. '2026.12.10'
   date: '', // data wydania, np. '10.12.2026'
   fileName: '', // np. 'DartHub-aktualizacja-2026.12.10.zip'
