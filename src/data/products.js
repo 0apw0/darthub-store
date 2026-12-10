@@ -1,11 +1,13 @@
 // Ceny w groszach (49900 = 499,00 zł).
 
 // Konsola standardowa (bez dotyku): false = chwilowo nie da się jej kupić (brak monitorów).
-// Wersje z konsolą standardową (sama konsola i pełny zestaw) dalej widać na stronie z ceną,
-// ale zamiast przycisku „Dodaj do koszyka” jest kontakt, a koszyk i serwer blokują zamówienie.
+// Wersje z konsolą standardową (sama konsola i pełny zestaw) wyglądają na stronie normalnie i można je
+// dodać do koszyka. Dopiero w koszyku jest informacja, że są niedostępne, propozycja zamiany na wersję
+// dotykową i kontakt; zamówienie blokuje koszyk i serwer.
 // Gdy znów będą monitory, zmień na true – wszystko wróci do normalnej sprzedaży.
 export const STANDARD_CONSOLE_AVAILABLE = false;
-const STD = { unavailable: !STANDARD_CONSOLE_AVAILABLE };
+// swap = wariant dostępny, na który koszyk proponuje zamianę.
+const STD = (swap) => (STANDARD_CONSOLE_AVAILABLE ? {} : { unavailable: true, swap });
 
 // Ten plik czyta też serwer przy tworzeniu płatności, więc ceny z przeglądarki nie mają znaczenia.
 export const PRODUCTS = [
@@ -17,9 +19,9 @@ export const PRODUCTS = [
     badge: 'Najczęściej wybierany',
     images: ['/img/zestaw.jpg', '/img/konsola.jpg', '/img/ring-laptop.jpg'],
     variants: [
-      { id: 'zwykla', name: 'z konsolą standardową', price: 139900, ...STD },
+      { id: 'zwykla', name: 'z konsolą standardową', price: 139900, ...STD('dotykowa') },
       { id: 'dotykowa', name: 'z konsolą dotykową', price: 199900 },
-      { id: 'zwykla-tarcza', name: 'z konsolą standardową + tarcza Blade 6, lotki i opona', price: 209900, ...STD },
+      { id: 'zwykla-tarcza', name: 'z konsolą standardową + tarcza Blade 6, lotki i opona', price: 209900, ...STD('dotykowa-tarcza') },
       { id: 'dotykowa-tarcza', name: 'z konsolą dotykową + tarcza Blade 6, lotki i opona', price: 269900 },
     ],
     features: [
@@ -62,7 +64,7 @@ export const PRODUCTS = [
     badge: '',
     images: ['/img/konsola.jpg', '/img/konsola-zwykla.jpg'],
     variants: [
-      { id: 'zwykla', name: 'standardowa', price: 89900, ...STD },
+      { id: 'zwykla', name: 'standardowa', price: 89900, ...STD('dotykowa') },
       { id: 'dotykowa', name: 'dotykowa', price: 150000 },
     ],
     features: [
@@ -149,6 +151,6 @@ export const findProduct = (id) => ALL.find((p) => p.id === id);
 export const findVariant = (p, v) => p?.variants.find((x) => x.id === v);
 // Czy wariant można teraz kupić (ma cenę i nie jest chwilowo niedostępny).
 export const isBuyable = (v) => Number.isInteger(v?.price) && !v.unavailable;
-export const UNAVAILABLE_MSG = 'Konsola standardowa jest chwilowo niedostępna. Chcesz ją zamówić? Zadzwoń lub napisz – ustalimy termin.';
+export const UNAVAILABLE_MSG = 'Konsola standardowa jest chwilowo niedostępna. Wersja dotykowa jest dostępna od ręki – zamień ją w koszyku albo zadzwoń lub napisz, a ustalimy termin.';
 export const formatPrice = (grosze) =>
   (grosze / 100).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/,00$/, '') + ' zł';
