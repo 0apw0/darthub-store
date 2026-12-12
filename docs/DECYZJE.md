@@ -1,0 +1,69 @@
+# Decyzje i zasady biznesowe (Darthub)
+
+Źródło prawdy dla wszystkich projektów Claude. Gdy właściciel zmieni zdanie, popraw ten plik i dopisz datę.
+Ostatnia aktualizacja: 2026-12-12.
+
+## Produkt i oprogramowanie
+- Produkty Darthub działają na **własnym oprogramowaniu Darthub**. Autodarts to przeszłość: nigdy nie pisz, że produkt działa na Autodarts albo od niego zależy.
+- Ring łączy się z komputerem klienta i działa z oprogramowaniem Darthub.
+- Jedyna dozwolona wzmianka: ring jest **„kompatybilny z programami takimi jak Autodarts”** (tylko zgodność, nie zależność).
+- Konsola działa w trybie kiosk na oprogramowaniu Darthub.
+- Nie obiecuj gry online, dopóki właściciel nie potwierdzi, że oprogramowanie to ma.
+- Nazwa produktu to tylko **DartHub / Darthub**. Nigdy nie używaj nazwy „DartPilot”.
+- Klientom nie podajemy szczegółów technicznych (Linux, squashfs, klucze itp.).
+
+## Sklep
+- Strona tylko **po polsku**.
+- Hosting: **Cloudflare Pages**, domena darthubpl.com.
+- Firma to JDG zwolniona z VAT: nie używamy „netto” ani „+23% VAT” (tekst w `VAT_NOTE`).
+
+## Ceny (zł, brutto)
+| Produkt | Cena |
+|---|---|
+| Ring detekcyjny | 499 |
+| Konsola standardowa / dotykowa | 899 / 1500 |
+| Pełny zestaw z konsolą standardową / dotykową | 1399 / 1999 |
+| Pełny zestaw + tarcza Blade 6, lotki i opona (standardowa / dotykowa) | 2099 / 2699 |
+| Tarcza Blade 6 | 800 |
+| Wersja DIY (stelaż + śruby + inserty, bez elektroniki) | 219 |
+
+Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
+- **Wersja DIY** jest widoczna **tylko na liście /sklep** (`SHOP_ONLY_PRODUCTS`). Nie dodawaj jej na stronę główną, do FAQ ani do linków krzyżowych.
+
+## Konsola standardowa chwilowo niedostępna (od 2026-12-10)
+- Brak monitorów: `STANDARD_CONSOLE_AVAILABLE = false` w `src/data/products.js` (PR 14).
+- Na stronie produktu wersje ze standardową konsolą wyglądają normalnie i można je dodać do koszyka (tak chce właściciel).
+- Dopiero koszyk mówi, że są niedostępne, proponuje „Zamień na dotykową” i kontakt, a zamówienie blokuje koszyk i serwer.
+- Zmień na `true` **dopiero, gdy właściciel powie**, że monitory wróciły.
+
+## Dostawa
+- Tylko Polska. InPost Paczkomat albo kurier InPost, **20 zł**.
+
+## Płatności
+- Na żywo: **tylko Stripe** (karta, Apple Pay, Google Pay). **BLIK wyłączony** w Stripe.
+- **PayU ukryte** dla klientów (`PAYU_LIVE = false`, PR 9). Kod i klucze zostają. Weryfikacja PayU czeka na właściciela.
+- `PAYU_TEST = true` (PR 11): działa tylko link testowy właściciela `/koszyk?payu=test`.
+- PayU dla klientów włączamy **tylko, gdy właściciel o to poprosi**.
+
+## Okres próbny
+- 14 dni na próbę **tylko w Katowicach + 20 km** (nie cały Śląsk).
+
+## Kontakt (telefon i e-mail), PR 13
+- Telefon i e-mail pokazujemy tylko tam, gdzie pomagają sprzedać: strona produktu („Pytanie przed zakupem? Zadzwoń”), `/dla-firm`, `/kontakt`.
+- **Nie** w nagłówku, stopce, na stronach pomocy (najwyżej link do `/kontakt`) ani w danych strukturalnych Google.
+- Strony prawne: regulamin ma telefon zwykłym tekstem (prawo konsumenckie); polityka prywatności i zwroty tylko e-mail + adres.
+- Na stronach wsparcia kontakt to ostateczność: najwyżej jedna cicha linijka z linkiem do `/kontakt` na końcu.
+
+## Opinie
+- Opinie Google przez widżet Trustindex na stronie głównej w sekcji `#opinie`.
+
+## Aktualizacja konsoli `/aktualizacja` (PR 12)
+- Wszystkie dane w `src/data/aktualizacja.js`. Pusty `url` = strona noindex, bez menu/stopki/sitemap, napis „pojawi się wkrótce”.
+- Pliki aktualizacji leżą na Cloudflare R2 (bucket `darthub-pobierz`, domena pobierz.darthubpl.com). Właściciel wysyła je skryptem na swoim komputerze.
+
+## Analityka
+- GA4 w trybie zgody (baner cookies), identyfikator w `GA_ID` w `src/data/site.js`. Zakup liczy serwer po webhooku Stripe.
+- Cloudflare Web Analytics włączone.
+
+## Marketing
+- Nic nie publikujemy i nie wydajemy pieniędzy bez wyraźnej zgody właściciela.
