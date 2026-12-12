@@ -65,5 +65,10 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 - GA4 w trybie zgody (baner cookies), identyfikator w `GA_ID` w `src/data/site.js`. Zakup liczy serwer po webhooku Stripe.
 - Cloudflare Web Analytics włączone.
 
+## Dane z konsol i panel `/panel` (2026-12-12)
+- Konsole wysyłają do chmury Darthub wszystko, co się da (gry, **imiona graczy**, czas gry, włączenia, problemy, poprawione lotki), za **jednym przełącznikiem zgody** (kreator, domyślnie TAK, oraz Ustawienia) z linkiem do polityki prywatności. Bez osobnych pytań o imiona.
+- Polityka prywatności dostaje sekcję `#konsola` (szczegóły w KOMUNIKACJA #003; czeka na prawnika i zgodę właściciela).
+- Panel statystyk właściciela pod `darthubpl.com/panel`, obsługuje go Worker projektu konsoli, nie kod sklepu (KOMUNIKACJA #002).
+
 ## Marketing
 - Nic nie publikujemy i nie wydajemy pieniędzy bez wyraźnej zgody właściciela.
