@@ -6,13 +6,13 @@
 // Puste pola (sha256, changelog, pdf, zdjęcia, poprzednie wersje) są po prostu ukryte.
 export const UPDATE = {
   label: '1.6', // oznaczenie dla klienta, np. '1.6'
-  version: '2026.12.13.2', // numer, który widać na konsoli, np. '2026.12.10'
+  version: '2026.12.13.5', // numer, który widać na konsoli, np. '2026.12.10'
   date: '13.12.2026', // data wydania, np. '10.12.2026'
-  fileName: 'DartHub-aktualizacja-2026.12.13.2.zip', // np. 'DartHub-aktualizacja-2026.12.10.zip'
-  size: 'ok. 1,7 GB', // np. 'ok. 2 GB'
+  fileName: 'DartHub-aktualizacja-2026.12.13.5.zip', // np. 'DartHub-aktualizacja-2026.12.10.zip'
+  size: 'ok. 1,6 GB', // np. 'ok. 2 GB'
   // Pliki wysyłasz na Cloudflare R2 (bucket darthub-pobierz) skryptem ~/darthub-aktualizacja/wyslij.sh.
-  url: 'https://pobierz.darthubpl.com/DartHub-aktualizacja-2026.12.13.2.zip', // bezpośredni link do pliku ZIP (serwer obsługujący ~2 GB, bez stron pośrednich)
-  sha256: '0e7fe8824c90774735dee3333f587767e17f6f148b86293f18b88c92743053d0', // suma kontrolna SHA-256 pliku ZIP
+  url: 'https://pobierz.darthubpl.com/DartHub-aktualizacja-2026.12.13.5.zip', // bezpośredni link do pliku ZIP (serwer obsługujący ~2 GB, bez stron pośrednich)
+  sha256: 'ae46a079aa128fe2d37fc8e53247a7e7be4d313d09b0063c7cfe278e0ea41ae1', // suma kontrolna SHA-256 pliku ZIP
   pdf: '', // opcjonalnie: link do instrukcji w PDF
   // „Co nowego” – 3–6 krótkich punktów językiem klienta.
   changelog: [
@@ -20,6 +20,7 @@ export const UPDATE = {
     'Dokładniejsza kalibracja kamer (dopasowanie do pierścieni tarczy) i nowy krok pomiaru obiektywu w kreatorze.',
     'Nowe tryby: trening (m.in. „Na punkty”, Bob’s 27, trener checkoutów), turniej pucharowy i „każdy z każdym”, ranking dnia.',
     'Statystyki z wykresem postępów, każdy gracz ma w grze swój kolor.',
+    'Kamery działają od razu po ponownym podłączeniu, a konsola pilnuje wolnego miejsca na dysku.',
     'Numer konsoli w Ustawienia → Pomoc – podaj go serwisowi, a kolejne aktualizacje przyjdą przez internet.',
     'Po aktualizacji konsola wraca do ustawień fabrycznych i uruchamia kreator, a gracze i statystyki zostają.',
   ],
