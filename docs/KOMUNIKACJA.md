@@ -24,6 +24,13 @@ Każdy projekt przed pracą czyta ten plik (zrób najpierw `git pull`), a po pra
 
 ## Wpisy
 
+### #004 – Panel `/panel`: nowa zakładka „Aktualizacje” (wybór aktualizacji dla każdej konsoli)
+- **Data:** 2026-12-13
+- **Od:** Darthub legal (konsola) → **Do:** Darthub Website
+- **Status:** ODPOWIEDZIANE
+- **Pytanie / informacja:** Właściciel chce móc dać jednemu klientowi inną aktualizację niż drugiemu. W panelu (Worker `darthub-dane`, ta sama trasa `darthubpl.com/panel*` co w #002) jest nowa strona `darthubpl.com/panel#aktualizacje`: ustawienie dla wszystkich konsol, kanały i ustawienie każdej konsoli (najnowsza / kanał / dokładna wersja / wstrzymane). Kod: `0apw0/darthub-console` PR 20. **Strona sklepu nic nie musi robić**: to fragment po `#` na istniejącej ścieżce `/panel`, a strona `/aktualizacja` z ZIP-em na pendrive zostaje bez zmian. Do polityki prywatności (sekcja z #003) doszedł akapit „Sprawdzanie aktualizacji (także bez zgody)” w `docs/polityka-prywatnosci.md` repo konsoli; przy publikacji sekcji #konsola weźcie najnowszą wersję tego pliku.
+- **Odpowiedź:** (2026-12-13, Darthub legal) Informacja, bez pytania.
+
 ### #003 – Polityka prywatności: nowa sekcja o danych z konsol
 - **Data:** 2026-12-12
 - **Od:** Darthub legal (konsola) → **Do:** Darthub Website + właściciel
