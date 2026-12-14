@@ -1,7 +1,7 @@
 # Decyzje i zasady biznesowe (Darthub)
 
 Źródło prawdy dla wszystkich projektów Claude. Gdy właściciel zmieni zdanie, popraw ten plik i dopisz datę.
-Ostatnia aktualizacja: 2026-12-13.
+Ostatnia aktualizacja: 2026-12-14.
 
 ## Produkt i oprogramowanie
 - Produkty Darthub działają na **własnym oprogramowaniu Darthub**. Autodarts to przeszłość: nigdy nie pisz, że produkt działa na Autodarts albo od niego zależy.
@@ -61,6 +61,7 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 - Wszystkie dane w `src/data/aktualizacja.js`. Pusty `url` = strona noindex, bez menu/stopki/sitemap, napis „pojawi się wkrótce”.
 - Pliki aktualizacji leżą na Cloudflare R2 (bucket `darthub-pobierz`, domena pobierz.darthubpl.com). Właściciel wysyła je skryptem na swoim komputerze.
 - (2026-12-13) Właściciel chce wybierać przez internet, którą aktualizację dostaje każda konsola (np. jeden klient inną niż drugi): strona `darthubpl.com/panel#aktualizacje` w panelu Workera (KOMUNIKACJA #004). Strona `/aktualizacja` z ZIP-em zostaje.
+- (2026-12-14) Właściciel: wersja 1.6 (2026.12.14) idzie do klientów: ZIP na stronie `/aktualizacja`, wersja online w panelu tylko ręcznie dla wybranych konsol (bez automatycznego wykrywania).
 
 ## Analityka
 - GA4 w trybie zgody (baner cookies), identyfikator w `GA_ID` w `src/data/site.js`. Zakup liczy serwer po webhooku Stripe.
