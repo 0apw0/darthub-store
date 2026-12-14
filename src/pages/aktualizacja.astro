@@ -112,7 +112,7 @@ const faq = [
         <li>
           <h4>Włóż pendrive do wolnego portu USB konsoli</h4>
           <p>Po kilku sekundach konsola sama wyświetli okno <b>„Aktualizacja systemu z pendrive’a”</b> z numerem nowej wersji.</p>
-          <p class="muted">Jeśli okno się nie pojawi, wejdź w <b>{U.usbPath}</b>.</p>
+          <p class="muted">Jeśli okno się nie pojawi, wejdź w <b>{U.usbPath}</b>. Jeśli konsola napisze „Nie znaleziono pendrive’a z aktualizacją”, wyjmij pendrive, odczekaj chwilę, włóż go ponownie i spróbuj jeszcze raz. Gdy to nie pomoże, włóż pendrive do komputera, bezpiecznie go usuń (krok 5) i dopiero wtedy przełóż do konsoli.</p>
           {P.okno && <img src={P.okno} alt="Okno „Aktualizacja systemu z pendrive’a” na ekranie konsoli" loading="lazy" />}
         </li>
         <li>
