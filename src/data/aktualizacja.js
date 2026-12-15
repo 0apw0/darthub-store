@@ -6,18 +6,18 @@
 // Puste pola (sha256, changelog, pdf, zdjęcia, poprzednie wersje) są po prostu ukryte.
 export const UPDATE = {
   label: '1.6', // oznaczenie dla klienta, np. '1.6'
-  version: '2026.12.14.3', // numer, który widać na konsoli, np. '2026.12.10'
-  date: '14.12.2026', // data wydania, np. '10.12.2026'
-  fileName: 'DartHub-aktualizacja-2026.12.14.3.zip', // np. 'DartHub-aktualizacja-2026.12.10.zip'
+  version: '2026.12.15', // numer, który widać na konsoli, np. '2026.12.10'
+  date: '15.12.2026', // data wydania, np. '10.12.2026'
+  fileName: 'DartHub-aktualizacja-2026.12.15.zip', // np. 'DartHub-aktualizacja-2026.12.10.zip'
   size: 'ok. 1,5 GB', // np. 'ok. 2 GB'
   // Pliki wysyłasz na Cloudflare R2 (bucket darthub-pobierz) skryptem ~/darthub-aktualizacja/wyslij.sh.
-  url: 'https://pobierz.darthubpl.com/DartHub-aktualizacja-2026.12.14.3.zip', // bezpośredni link do pliku ZIP (serwer obsługujący ~2 GB, bez stron pośrednich)
-  sha256: 'db027e096d36249dc9deaa3df095e3c7f5971ebbd69aaf43eb812b499dcf1f45', // suma kontrolna SHA-256 pliku ZIP
+  url: 'https://pobierz.darthubpl.com/DartHub-aktualizacja-2026.12.15.zip', // bezpośredni link do pliku ZIP (serwer obsługujący ~2 GB, bez stron pośrednich)
+  sha256: '6c1c6a7ae977b51c3e7473353930190af269c29b6219a01998bd7a893fe1ccda', // suma kontrolna SHA-256 pliku ZIP
   pdf: '', // opcjonalnie: link do instrukcji w PDF
   // „Co nowego” – 3–6 krótkich punktów językiem klienta.
   changelog: [
-    'Siatka kalibracji dopasowuje się do obręczy tarczy, więc lotki liczą się dokładniej.',
-    'Po kalibracji konsola prosi o wbicie lotki w 20 i sama sprawdza, czy wszystko się zgadza.',
+    'Nowy krok „Pole 20” w kalibracji: wskazujesz 20 na podglądzie kamery i potwierdzasz siatkę.',
+    'Siatka kalibracji dopasowuje się do obręczy tarczy, a lotki liczą się dokładniej.',
     'Kamery pokazują obraz od razu, a odłączona i podłączona kamera wraca sama.',
     'Przy poprawianiu lotki tarcza powiększa się na miejsce, gdzie są lotki.',
     'Konsola pilnuje miejsca na dysku i ma stały numer, który podajesz przy kontakcie z nami.',
