@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { PRODUCTS, SHOP_ONLY_PRODUCTS, HIDDEN_PRODUCTS, ACCESSORIES, formatPrice, findProduct, isBuyable } from '../../data/products.js';
+import { PRODUCTS, SHOP_ONLY_PRODUCTS, HIDDEN_PRODUCTS, ACCESSORIES, formatPrice, findProduct, isBuyable, RING_SPECS, USB_HUB_NOTE } from '../../data/products.js';
 import { SITE, VAT_NOTE } from '../../data/site.js';
 export function getStaticPaths() {
   return [
@@ -86,8 +86,12 @@ const jsonLd = {
       <div class="details">
         <div><h2>Opis</h2><p>{p.description}</p>
           <ul class="feat">{p.features.map((f) => <li>{f}</li>)}</ul>
-          {SITE.installVideo && !['konsola', 'tarcza-blade-6'].includes(p.id) && <p><a class="btn ghost" href="/instrukcja-montazu">▶ Zobacz instrukcję montażu</a></p>}</div>
-        <div class="card box"><h3>W zestawie</h3><ul>{p.inBox.map((f) => <li>{f}</li>)}</ul></div>
+          {SITE.installVideo && !['konsola', 'tarcza-blade-6'].includes(p.id) && <p><a class="btn ghost" href="/instrukcja-montazu">▶ Zobacz instrukcję montażu</a></p>}
+          {SITE.installVideo && ['pelny-zestaw', 'ring-detekcyjny'].includes(p.id) && <p class="note">{USB_HUB_NOTE}</p>}</div>
+        <div class="side">
+          <div class="card box"><h3>W zestawie</h3><ul>{p.inBox.map((f) => <li>{f}</li>)}</ul></div>
+          {p.specs === 'ring' && <div class="card box"><h3>Wymiary ringu</h3><dl class="specs">{RING_SPECS.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl></div>}
+        </div>
       </div>
 
       {SITE.proofVideo && !p.brand && (
@@ -202,6 +206,8 @@ const jsonLd = {
 .details{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;margin-top:64px}
 @media(max-width:860px){.details{grid-template-columns:1fr}}
 .feat li{margin:6px 0}
+.side{display:flex;flex-direction:column;gap:16px;align-self:start}.side .box{align-self:stretch}
+.specs{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}.specs dd{margin:0;font-weight:700;text-align:right}
 .box{padding:24px;align-self:start}.box ul{padding-left:20px;margin:0}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .mini{display:flex;gap:16px;align-items:center;padding:12px;color:var(--text)!important;text-decoration:none!important}
