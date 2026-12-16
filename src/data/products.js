@@ -9,10 +9,19 @@ export const STANDARD_CONSOLE_AVAILABLE = false;
 // swap = wariant dostępny, na który koszyk proponuje zamianę.
 const STD = (swap) => (STANDARD_CONSOLE_AVAILABLE ? {} : { unavailable: true, swap });
 
+// Wymiary ringu (pokazywane na stronach produktów z ringiem i w FAQ).
+export const RING_SPECS = [
+  ['Średnica', '70 cm'],
+  ['Głębokość (mierzona z kamerami)', '30 cm'],
+];
+// Hub USB z filmu montażowego nie jest w zestawie (klienci pytali).
+export const USB_HUB_NOTE = 'Hub USB widoczny na filmie nie wchodzi w skład zestawu. W pełnym zestawie kamery podłączasz do konsoli. Sam ring podłączasz do komputera z 3 wolnymi portami USB albo przez własny hub USB.';
+
 // Ten plik czyta też serwer przy tworzeniu płatności, więc ceny z przeglądarki nie mają znaczenia.
 export const PRODUCTS = [
   {
     id: 'pelny-zestaw',
+    specs: 'ring',
     name: 'Pełny zestaw Darthub',
     seoTitle: 'Zestaw do automatycznego liczenia punktów – ring z LED i konsola z ekranem',
     short: 'Ring detekcyjny + konsola. Wszystko, czego potrzebujesz do automatycznego liczenia punktów.',
@@ -38,6 +47,7 @@ export const PRODUCTS = [
   },
   {
     id: 'ring-detekcyjny',
+    specs: 'ring',
     name: 'Ring detekcyjny',
     seoTitle: 'Ring detekcyjny z oświetleniem LED do darta',
     short: 'Ring z 3 kamerami i oświetleniem LED – serce systemu automatycznego liczenia punktów Darthub.',
@@ -46,7 +56,7 @@ export const PRODUCTS = [
     variants: [{ id: 'standard', name: '', price: 49900 }],
     features: [
       '3 kamery – rozpoznawanie rzutów z każdej strony tarczy',
-      'Podłączasz do własnego komputera',
+      'Podłączasz do własnego komputera (3 wolne porty USB; hub USB nie jest w zestawie)',
       'Działa z oprogramowaniem Darthub',
       'Kompatybilny z programami takimi jak Autodarts',
       'Oświetlenie LED z niezależnym zasilaniem',
@@ -112,6 +122,7 @@ export const ACCESSORIES = [
 export const SHOP_ONLY_PRODUCTS = [
   {
     id: 'wersja-diy',
+    specs: 'ring',
     name: 'Wersja DIY – stelaż ringu',
     seoTitle: 'Wersja DIY – stelaż ringu ze śrubami i insertami',
     short: 'Sam stelaż ringu ze śrubami i insertami gwintowanymi – dla tych, którzy chcą zbudować resztę po swojemu.',

@@ -1,7 +1,7 @@
 # Decyzje i zasady biznesowe (Darthub)
 
 Źródło prawdy dla wszystkich projektów Claude. Gdy właściciel zmieni zdanie, popraw ten plik i dopisz datę.
-Ostatnia aktualizacja: 2026-12-14.
+Ostatnia aktualizacja: 2026-12-16.
 
 ## Produkt i oprogramowanie
 - Produkty Darthub działają na **własnym oprogramowaniu Darthub**. Autodarts to przeszłość: nigdy nie pisz, że produkt działa na Autodarts albo od niego zależy.
@@ -11,6 +11,10 @@ Ostatnia aktualizacja: 2026-12-14.
 - Nie obiecuj gry online, dopóki właściciel nie potwierdzi, że oprogramowanie to ma.
 - Nazwa produktu to tylko **DartHub / Darthub**. Nigdy nie używaj nazwy „DartPilot”.
 - Klientom nie podajemy szczegółów technicznych (Linux, squashfs, klucze itp.).
+
+## Wymiary ringu i hub USB (2026-12-16)
+- Ring: **70 cm średnicy, 30 cm głębokości** (mierząc z kamerami). Dane w `RING_SPECS` w `src/data/products.js`, pokazane na stronach produktów z ringiem i w FAQ.
+- Hub USB widoczny na filmie montażowym **nie jest w zestawie**. Uwaga (`USB_HUB_NOTE`) stoi przy filmie, na stronie produktu i w FAQ: w pełnym zestawie kamery idą do konsoli, sam ring do komputera z 3 wolnymi portami USB albo przez własny hub.
 
 ## Sklep
 - Strona tylko **po polsku**.
