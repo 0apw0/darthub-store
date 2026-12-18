@@ -41,7 +41,7 @@ export const SECTIONS = [
       ['Cofnij', 'każdy rzut i każdą kolejkę można cofnąć.'],
       ['Tarcza albo klawiatura', 'wynik wpiszesz też ręcznie, kiedy chcesz.'],
     ],
-    shots: [['gra-ciemna', 'Gra 501 na konsoli Darthub: tarcza z lotkami i wyniki trzech graczy w różnych kolorach'], ['popraw-lotke', 'Poprawianie lotki: przybliżona tarcza i wybór właściwego pola']],
+    shots: [['gra-jasna', 'Gra 501 na konsoli Darthub: tarcza z lotkami i wyniki trzech graczy w różnych kolorach'], ['popraw-lotke', 'Poprawianie lotki: przybliżona tarcza i wybór właściwego pola']],
   },
   {
     id: 'trening',
@@ -54,7 +54,7 @@ export const SECTIONS = [
       ['Na punkty i Skupienie', 'powtarzalność i celność.'],
       ['Rzuty swobodne', 'rzucasz dowolnie, a konsola liczy punkty i średnią.'],
     ],
-    shots: [['trening', 'Lista trybów treningu na konsoli Darthub'], ['rekord', 'Koniec gry treningowej z nowym rekordem osobistym']],
+    shots: [['trening', 'Lista trybów treningu na konsoli Darthub'], ['cricket', 'Cricket w trakcie gry z trzema graczami']],
   },
   {
     id: 'statystyki',
