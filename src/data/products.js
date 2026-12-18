@@ -27,7 +27,7 @@ export const PRODUCTS = [
     seoTitle: 'Zestaw do automatycznego liczenia punktów – ring z LED i konsola z ekranem',
     short: 'Ring detekcyjny + konsola. Wszystko, czego potrzebujesz do automatycznego liczenia punktów.',
     badge: 'Najczęściej wybierany',
-    images: ['/img/zestaw.jpg', '/img/konsola.jpg', '/img/ring-laptop.jpg'],
+    images: ['/img/zestaw.jpg', '/img/zestaw-2.jpg', '/img/konsola.jpg', '/img/ring-laptop.jpg'],
     variants: [
       { id: 'zwykla', name: 'z konsolą standardową', price: 139900, ...STD('dotykowa') },
       { id: 'dotykowa', name: 'z konsolą dotykową', price: 199900 },
@@ -75,7 +75,7 @@ export const PRODUCTS = [
     seoTitle: 'Konsola do darta z pionowym ekranem (tryb kiosk)',
     short: 'Ekran z głośnikiem do prowadzenia gry. Wersja standardowa lub dotykowa.',
     badge: '',
-    images: ['/img/konsola.jpg', '/img/konsola-zwykla.jpg'],
+    images: ['/img/konsola.jpg', '/img/konsola-bok.jpg', '/img/konsola-zwykla.jpg'],
     variants: [
       { id: 'zwykla', name: 'standardowa', price: 89900, ...STD('dotykowa') },
       { id: 'dotykowa', name: 'dotykowa', price: 150000 },

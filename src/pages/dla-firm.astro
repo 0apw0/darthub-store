@@ -36,7 +36,7 @@ const perks = [
         <a class="btn ghost big" href="#pakiety">Zobacz pakiety</a>
       </div>
     </div>
-    <img class="hero-b2b-img" src="/img/klienci/1.jpg" alt="Stanowisko do darta Darthub w lokalu" loading="eager" />
+    <img class="hero-b2b-img" src="/img/pub.jpg" alt="Stanowisko do darta Darthub w pubie: tarcza z ringiem LED i konsola z rankingiem dnia" width="1200" height="1600" loading="eager" />
   </section>
 
   <section class="section">
@@ -71,6 +71,7 @@ const perks = [
     <div class="wrap">
       <h2>Gotowe pakiety pod klucz</h2>
       <p class="muted">Wyposażenie strefy rozrywki w hotelu, pubie czy klubie – dostarczamy komplet, Ty wieszasz i włączasz.</p>
+      <img class="pub2" src="/img/pub-2.jpg" alt="Dwa stanowiska do darta Darthub obok siebie w lokalu" width="1600" height="900" loading="lazy" />
       <div class="pkgs">
         {B2B_PACKAGES.map((p) => (
           <article class:list={['card pkg', { featured: p.featured }]}>
@@ -163,6 +164,7 @@ const perks = [
 .logos figure{margin:0}
 .logos figcaption{text-align:center;margin-top:12px;font-weight:600}
 @media(max-width:600px){.logos{gap:12px}.logos figcaption{font-size:.8rem}}
+.pub2{width:100%;height:auto;border-radius:20px;margin-top:24px}
 .perks{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:24px}
 .perk{padding:24px}.perk svg{color:var(--blue2);margin-bottom:12px}.perk p{margin:0}
 .pkgs{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:24px;align-items:stretch}
