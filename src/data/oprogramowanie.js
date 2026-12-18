@@ -28,7 +28,7 @@ export const SECTIONS = [
       ['Shanghai, Halve-It, Killer', 'gry imprezowe dla większej grupy.'],
       ['Gra z botem', 'przeciwnik zawsze pod ręką, gdy trenujesz sam.'],
     ],
-    shots: [['start', 'Ekran startowy konsoli Darthub: wybór gry X01, Cricket albo Dookoła i zasady'], ['wiecej-gier', 'Lista dodatkowych gier: Na punkty, Shanghai, Bob’s 27, Halve-It, Killer']],
+    shots: [['start', 'Ekran startowy konsoli Darthub: wybór gry X01, Cricket albo Dookoła i zasady'], ['cricket', 'Cricket w trakcie gry z trzema graczami']],
   },
   {
     id: 'gra',
@@ -54,7 +54,7 @@ export const SECTIONS = [
       ['Na punkty i Skupienie', 'powtarzalność i celność.'],
       ['Rzuty swobodne', 'rzucasz dowolnie, a konsola liczy punkty i średnią.'],
     ],
-    shots: [['trening', 'Lista trybów treningu na konsoli Darthub'], ['cricket', 'Cricket w trakcie gry z trzema graczami']],
+    shots: [['trening', 'Lista trybów treningu na konsoli Darthub'], ['wiecej-gier', 'Lista dodatkowych gier: Na punkty, Shanghai, Bob’s 27, Halve-It, Killer']],
   },
   {
     id: 'statystyki',
