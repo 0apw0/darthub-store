@@ -21,6 +21,10 @@ Ostatnia aktualizacja: 2026-12-18.
 - (2026-12-18) Właściciel: **wszystkie zdjęcia produktów zastępujemy renderami** z modeli 3D (zestaw, konsola, ring, pub); zdjęcia od klientów zostają tylko w małej osobnej sekcji „Darthub u naszych klientów”. Zdjęcie tarczy Winmau zostaje. Zrzuty ekranu siedzą w renderze konsoli (`src/components/Konsola.astro`, `public/img/konsola-ui/ramka.webp`). Zmiany na stronie pokazane właścicielowi wgrywamy od razu (jego stała zgoda z 2026-12-18).
 - Film z działania interfejsu: `SOFTWARE_VIDEO` w `src/data/oprogramowanie.js` (pusty = sekcja ukryta).
 
+## Wymiary i montaż konsoli (2026-12-18)
+- Konsola: **23,3 × 43,7 × 4 cm** (z modelu 3D). Montaż: dwa wkręty M4 w ścianie (otwory „dziurka od klucza” z tyłu) albo uchwyt **VESA 100**. Dane w `CONSOLE_SPECS` / `CONSOLE_MOUNT_NOTE` w `src/data/products.js`.
+- Rendery wgrywamy dopiero po akceptacji właściciela: to, co skomentował, najpierw idzie do poprawki (2026-12-18).
+
 ## Wymiary ringu i hub USB (2026-12-16, wymiary poprawione 2026-12-18)
 - Ring: **74,8 cm średnicy zewnętrznej (78,2 cm z nóżkami), 33,2 cm od ściany do przodu kamer** (zmierzone na modelu 3D, właściciel potwierdził 2026-12-18; wcześniej 70 cm / 30 cm). Dane w `RING_SPECS` w `src/data/products.js`, pokazane na stronach produktów z ringiem i w FAQ.
 - Hub USB widoczny na filmie montażowym **nie jest w zestawie**. Uwaga (`USB_HUB_NOTE`) stoi przy filmie, na stronie produktu i w FAQ: w pełnym zestawie kamery idą do konsoli, sam ring do komputera z 3 wolnymi portami USB albo przez własny hub.
