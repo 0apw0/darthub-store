@@ -57,7 +57,7 @@ const jsonLd = {
           <ul class="pts">{s.points.map(([b, d]) => <li><b>{b}</b>: {d}</li>)}</ul>
         </div>
         <div class="shots">
-          {s.shots.map(([n, alt]) => <a href={shot(n)} target="_blank" rel="noopener"><Konsola src={shot(n)} alt={alt} /></a>)}
+          {s.shots.map(([n, alt]) => <a href={shot(n)} target="_blank" rel="noopener">{s.phone ? <img class="tel" src={shot(n)} alt={alt} width="702" height="1195" loading="lazy" /> : <Konsola src={shot(n)} alt={alt} />}</a>)}
         </div>
       </div>
     </section>
@@ -142,6 +142,7 @@ const jsonLd = {
 .pts li::before{content:'✓';position:absolute;left:0;color:var(--blue2);font-weight:700}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:520px;justify-self:center;width:100%}
 .shots a:nth-child(2){margin-top:44px}
+.tel{display:block;width:100%;height:auto;border-radius:26px;border:7px solid #0c0d0f;outline:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5);background:#0c0d0f}
 .upd{background:linear-gradient(180deg,rgba(63,130,220,.16),transparent 70%)}
 .upd h2{margin-top:12px}
 .steps3{margin-top:28px}

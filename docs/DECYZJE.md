@@ -16,13 +16,13 @@ Ostatnia aktualizacja: 2026-12-18.
 - Właściciel: pokazujemy na stronie nowe funkcje konsoli ze zrzutami ekranu, mówimy o **automatycznych aktualizacjach** i o tym, co nas wyróżnia.
 - **Nie piszemy o braku gry online.** Zamiast tego zalety: bez konta, bez logowania, bez abonamentu, gra działa na samej konsoli.
 - Teksty i lista zrzutów: `src/data/oprogramowanie.js`; zrzuty w `public/img/konsola-ui/`. Skrót na stronie głównej (`#oprogramowanie`), w opisach konsoli i pełnego zestawu, w FAQ i na `/dla-firm`.
-- Piszemy tylko o funkcjach, które konsola u klienta naprawdę ma. Sterowania z telefonu („pilot”) i wyzwań online **nie** ogłaszamy, dopóki właściciel nie powie, że są u klientów.
+- Piszemy tylko o funkcjach, które konsola u klienta naprawdę ma. Wyzwań online **nie** ogłaszamy, dopóki właściciel nie powie, że są u klientów. Sterowanie z telefonu („telefon jako pilot”) opisujemy na /oprogramowanie#telefon (decyzja właściciela 2026-12-18); nie nazywamy tego grą online. Scena pubu z telewizorem nad każdą tarczą zostaje na /dla-firm (decyzja właściciela 2026-12-18).
 - `/dla-firm#logo`: sekcja „Twoje logo na ekranie konsoli” z przykładami wymyślonych lokali (`LOGO_EXAMPLES`). Nigdy prawdziwe marki. Widoku na telewizor nie ogłaszamy, dopóki nie trafi do klientów.
 - (2026-12-18) Właściciel: **wszystkie zdjęcia produktów zastępujemy renderami** z modeli 3D (zestaw, konsola, ring, pub); zdjęcia od klientów zostają tylko w małej osobnej sekcji „Darthub u naszych klientów”. Zdjęcie tarczy Winmau zostaje. Zrzuty ekranu siedzą w renderze konsoli (`src/components/Konsola.astro`, `public/img/konsola-ui/ramka.webp`). Zmiany na stronie pokazane właścicielowi wgrywamy od razu (jego stała zgoda z 2026-12-18).
 - Film z działania interfejsu: `SOFTWARE_VIDEO` w `src/data/oprogramowanie.js` (pusty = sekcja ukryta).
 
 ## Wymiary i montaż konsoli (2026-12-18)
-- Konsola: **23,3 × 43,7 × 4 cm** (z modelu 3D). Montaż: dwa wkręty M4 w ścianie (otwory „dziurka od klucza” z tyłu, rozstaw 20,1 cm w poziomie, 18,4 cm nad dolną krawędzią) albo uchwyt **VESA 100** (gwintu insertów nie podajemy, dopóki właściciel go nie potwierdzi). Dane w `CONSOLE_SPECS` / `CONSOLE_MOUNT_NOTE` w `src/data/products.js`.
+- Konsola: **23,3 × 43,7 × 4 cm** (z modelu 3D). Montaż: dwa wkręty M4 w ścianie (otwory „dziurka od klucza” z tyłu, rozstaw 20,1 cm w poziomie, 18,4 cm nad dolną krawędzią) albo uchwyt **VESA 100** (wkładki z gwintem M4, potwierdzone przez właściciela 2026-12-18). Dane w `CONSOLE_SPECS` / `CONSOLE_MOUNT_NOTE` w `src/data/products.js`.
 - Rendery wgrywamy dopiero po akceptacji właściciela: to, co skomentował, najpierw idzie do poprawki (2026-12-18).
 
 ## Wymiary ringu i hub USB (2026-12-16, wymiary poprawione 2026-12-18)

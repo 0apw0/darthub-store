@@ -19,9 +19,9 @@ export const RING_SPECS = [
 export const CONSOLE_SPECS = [
   ['Wymiary (szer. × wys. × gł.)', '23,3 × 43,7 × 4 cm'],
   ['Montaż na ścianie', '2 wkręty M4, rozstaw 20,1 cm'],
-  ['Montaż na uchwycie', 'VESA 100'],
+  ['Montaż na uchwycie', 'VESA 100 (śruby M4)'],
 ];
-export const CONSOLE_MOUNT_NOTE = 'Konsolę zawieszasz na dwóch wkrętach M4 wkręconych w ścianę: z tyłu obudowy są dwa otwory typu „dziurka od klucza”, w które wchodzą łby wkrętów (średnica łba do 7 mm). Wkręty wkręcasz poziomo, 20,1 cm od siebie; wypadają 18,4 cm nad dolną krawędzią konsoli. Druga opcja to dowolny uchwyt VESA 100, np. ramię albo stojak.';
+export const CONSOLE_MOUNT_NOTE = 'Konsolę zawieszasz na dwóch wkrętach M4 wkręconych w ścianę: z tyłu obudowy są dwa otwory typu „dziurka od klucza”, w które wchodzą łby wkrętów (średnica łba do 7 mm). Wkręty wkręcasz poziomo, 20,1 cm od siebie; wypadają 18,4 cm nad dolną krawędzią konsoli. Druga opcja to dowolny uchwyt VESA 100 (cztery śruby M4), np. ramię albo stojak.';
 // Ten plik czyta też serwer przy tworzeniu płatności, więc ceny z przeglądarki nie mają znaczenia.
 export const PRODUCTS = [
   {

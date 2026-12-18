@@ -70,6 +70,20 @@ export const SECTIONS = [
     shots: [['postepy', 'Postępy gracza: średnia, skuteczność na double i wykres średniej w czasie'], ['rekordy', 'Rekordy gracza i najlepsze legi 501']],
   },
   {
+    id: 'telefon',
+    badge: 'Telefon',
+    title: 'Telefon jako pilot do konsoli',
+    lead: 'Łączysz telefon z konsolą kodem z jej ekranu i sterujesz nią z kanapy albo z linii rzutu. Wszystko działa w przeglądarce, niczego nie instalujesz.',
+    points: [
+      ['Wybór gry i graczy', 'ustawiasz zasady, dodajesz graczy albo bota i startujesz grę z telefonu.'],
+      ['Wynik na żywo', 'telefon pokazuje to samo, co konsola: kto rzuca, ile zostało i jak padły lotki.'],
+      ['Ustawienia konsoli', 'głośność, jasność ekranu, wygląd i język zmienisz bez podchodzenia do konsoli.'],
+      ['Bez aplikacji', 'wystarczy przeglądarka w telefonie albo w komputerze.'],
+    ],
+    phone: true,
+    shots: [['telefon-start', 'Telefon połączony z konsolą Darthub: wybór gry i graczy'], ['telefon-ustawienia', 'Ustawienia konsoli Darthub w telefonie: głośność, jasność i wygląd']],
+  },
+  {
     id: 'wyglad',
     badge: 'Po Twojemu',
     title: 'Pierwsze uruchomienie w kilka minut',
