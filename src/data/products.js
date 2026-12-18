@@ -11,8 +11,9 @@ const STD = (swap) => (STANDARD_CONSOLE_AVAILABLE ? {} : { unavailable: true, sw
 
 // Wymiary ringu (pokazywane na stronach produktów z ringiem i w FAQ).
 export const RING_SPECS = [
-  ['Średnica', '70 cm'],
-  ['Głębokość (mierzona z kamerami)', '30 cm'],
+  ['Średnica zewnętrzna', '74,8 cm'],
+  ['Średnica z nóżkami', '78,2 cm'],
+  ['Głębokość (od ściany do przodu kamer)', '33,2 cm'],
 ];
 // Hub USB z filmu montażowego nie jest w zestawie (klienci pytali).
 export const USB_HUB_NOTE = 'Hub USB widoczny na filmie nie wchodzi w skład zestawu. W pełnym zestawie kamery podłączasz do konsoli. Sam ring podłączasz do komputera z 3 wolnymi portami USB albo przez własny hub USB.';
