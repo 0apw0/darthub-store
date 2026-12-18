@@ -1,0 +1,166 @@
+---
+import Base from '../layouts/Base.astro';
+import Konsola from '../components/Konsola.astro';
+import { SECTIONS, BENEFITS, PUB, SOFTWARE_VIDEO, shot } from '../data/oprogramowanie.js';
+import { UPDATE, UPDATE_PUBLISHED } from '../data/aktualizacja.js';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Oprogramowanie konsoli Darthub',
+  applicationCategory: 'GameApplication',
+  operatingSystem: 'Konsola Darthub',
+  inLanguage: ['pl', 'en'],
+  publisher: { '@type': 'Organization', name: 'Darthub', url: 'https://darthubpl.com/' },
+};
+---
+<Base
+  title="Oprogramowanie konsoli Darthub – gry, treningi, statystyki i automatyczne aktualizacje"
+  description="Zobacz ekrany konsoli Darthub: X01, Cricket, treningi, statystyki i turnieje. Konsola sama pobiera aktualizacje przez Wi-Fi. Bez konta, bez logowania i bez abonamentu."
+  image="/img/konsola-ui/gra-ciemna.webp"
+  jsonLd={jsonLd}
+>
+  <section class="sw-hero">
+    <div class="wrap sw-hero-in">
+      <div>
+        <span class="badge">Własne oprogramowanie Darthub</span>
+        <h1>Konsola, która z każdą aktualizacją <span class="blue">gra lepiej</span></h1>
+        <p class="lead">Kilkanaście gier i treningów, statystyki każdego gracza i ekran, który czyta się z linii rzutu. Nowe wersje konsola pobiera sama przez Wi-Fi. Bez konta, bez logowania i bez abonamentu.</p>
+        <div class="cta">
+          <a class="btn big" href="/produkt/pelny-zestaw">Zobacz pełny zestaw</a>
+          <a class="btn ghost big" href="#aktualizacje">Jak działają aktualizacje</a>
+        </div>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <Konsola class="f1" src={shot('start')} eager />
+        <Konsola class="f2" src={shot('gra-ciemna')} eager />
+        <Konsola class="f3" src={shot('postepy')} eager />
+      </div>
+    </div>
+  </section>
+
+  {SOFTWARE_VIDEO && (
+    <section class="section alt">
+      <div class="wrap vid">
+        <h2>Zobacz, jak to działa</h2>
+        <video src={SOFTWARE_VIDEO} poster={shot('gra-ciemna')} controls playsinline preload="none"></video>
+      </div>
+    </section>
+  )}
+
+  {SECTIONS.map((s, i) => (
+    <section class:list={['section', { alt: i % 2 === 1 }]} id={s.id}>
+      <div class:list={['wrap row', { flip: i % 2 === 1 }]}>
+        <div class="txt">
+          <span class="badge">{s.badge}</span>
+          <h2>{s.title}</h2>
+          <p class="muted">{s.lead}</p>
+          <ul class="pts">{s.points.map(([b, d]) => <li><b>{b}</b>: {d}</li>)}</ul>
+        </div>
+        <div class="shots">
+          {s.shots.map(([n, alt]) => <a href={shot(n)} target="_blank" rel="noopener"><Konsola src={shot(n)} alt={alt} /></a>)}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section upd" id="aktualizacje">
+    <div class="wrap">
+      <span class="badge">Aktualizacje</span>
+      <h2>Kupujesz raz, a konsola ciągle się rozwija</h2>
+      <p class="lead">Darthub to nasze własne oprogramowanie, więc poprawiamy je na bieżąco i słuchamy graczy. Nowe gry, dokładniejsze liczenie i wygodniejsze ekrany trafiają na Twoją konsolę za darmo.</p>
+      <div class="grid3 steps3">
+        <div class="card"><span class="num">1</span><h3>Podłączasz Wi-Fi</h3><p class="muted">Raz, w kreatorze pierwszego uruchomienia albo później w Ustawieniach.</p></div>
+        <div class="card"><span class="num">2</span><h3>Konsola pobiera sama</h3><p class="muted">Nowa wersja ściąga się w tle. Nie potrzebujesz komputera ani pendrive’a.</p></div>
+        <div class="card"><span class="num">3</span><h3>Instaluje się, gdy nie grasz</h3><p class="muted">Konsola czeka na przerwę w grze, instaluje aktualizację i uruchamia się ponownie. Gracze i statystyki zostają.</p></div>
+      </div>
+      {UPDATE_PUBLISHED && UPDATE.changelog.length > 0 && (
+        <div class="card news">
+          <h3>Co doszło ostatnio (wersja {UPDATE.label}, {UPDATE.date})</h3>
+          <ul class="pts">{UPDATE.changelog.slice(0, 5).map((c) => <li>{c}</li>)}</ul>
+          <p class="muted" style="margin:14px 0 0">Konsola bez internetu też dostanie każdą aktualizację: <a href="/aktualizacja">pobierasz plik i instalujesz z pendrive’a</a>.</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section alt" id="zalety">
+    <div class="wrap">
+      <h2>Proste w domu, pewne w lokalu</h2>
+      <p class="muted">Zrobiliśmy konsolę tak, żeby po włączeniu po prostu działała.</p>
+      <div class="bens">
+        {BENEFITS.map((b) => <div class="card ben"><h3>{b.t}</h3><p class="muted">{b.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pub">
+    <div class="wrap row">
+      <div class="txt">
+        <span class="badge">Dla pubów i klubów</span>
+        <h2>{PUB.title}</h2>
+        <p class="muted">{PUB.lead}</p>
+        <ul class="pts">{PUB.points.map(([b, d]) => <li><b>{b}</b>: {d}</li>)}</ul>
+        <p><a class="btn ghost" href="/dla-firm">Oferta dla pubów i hoteli</a></p>
+      </div>
+      <div class="shots">
+        {PUB.shots.map(([n, alt]) => <a href={shot(n)} target="_blank" rel="noopener"><Konsola src={shot(n)} alt={alt} /></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap final">
+      <h2>To wszystko masz w każdej konsoli Darthub</h2>
+      <p class="muted">Oprogramowanie i aktualizacje są w cenie. Wybierz zestaw i graj.</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn big" href="/produkt/pelny-zestaw">Pełny zestaw z konsolą</a>
+        <a class="btn ghost big" href="/sklep">Wszystkie produkty</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+.blue{color:var(--blue2)}
+.alt{background:var(--bg2)}
+.lead{font-size:1.12rem;color:var(--muted);max-width:38em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
+@media(max-width:520px){.cta .btn{flex:1 1 100%}}
+.sw-hero{padding:56px 0 48px;background:radial-gradient(900px 520px at 82% 30%,rgba(63,130,220,.24),transparent 62%);overflow:hidden}
+.sw-hero-in{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.scr{width:100%;height:auto;border-radius:18px;border:6px solid #0c0d0f;outline:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5);background:#0c0d0f}
+.fan{position:relative;height:560px}
+.fan :global(.kon){position:absolute;width:40%;top:50%;left:50%}
+.fan :global(.f1){transform:translate(-118%,-50%) rotate(-7deg) scale(.9)}
+.fan :global(.f3){transform:translate(18%,-50%) rotate(7deg) scale(.9)}
+.fan :global(.f2){transform:translate(-50%,-50%);z-index:2}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.row.flip .txt{order:2}
+.txt h2{margin-top:12px}
+.pts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.pts li{position:relative;padding-left:28px}
+.pts li::before{content:'✓';position:absolute;left:0;color:var(--blue2);font-weight:700}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:520px;justify-self:center;width:100%}
+.shots a:nth-child(2){margin-top:44px}
+.upd{background:linear-gradient(180deg,rgba(63,130,220,.16),transparent 70%)}
+.upd h2{margin-top:12px}
+.steps3{margin-top:28px}
+.steps3 .card{padding:26px}
+.num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);font-weight:700;margin-bottom:14px}
+.news{padding:26px;margin-top:24px}
+.news .pts{margin-top:8px}
+.bens{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:24px}
+.ben{padding:22px}
+.ben p{margin:0}
+.tvs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.scr.tv{border-radius:12px;border-width:8px}
+.final{text-align:center}
+.vid{text-align:center}
+.vid video{width:min(360px,100%);border-radius:18px;border:6px solid #0c0d0f;margin-top:16px}
+@media(max-width:860px){
+  .sw-hero-in,.row{grid-template-columns:1fr;gap:28px}
+  .row.flip .txt{order:0}
+  .fan{height:min(125vw,540px)}
+  .tvs{grid-template-columns:1fr}
+}
+</style>

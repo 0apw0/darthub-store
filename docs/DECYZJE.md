@@ -1,7 +1,7 @@
 # Decyzje i zasady biznesowe (Darthub)
 
 Źródło prawdy dla wszystkich projektów Claude. Gdy właściciel zmieni zdanie, popraw ten plik i dopisz datę.
-Ostatnia aktualizacja: 2026-12-16.
+Ostatnia aktualizacja: 2026-12-18.
 
 ## Produkt i oprogramowanie
 - Produkty Darthub działają na **własnym oprogramowaniu Darthub**. Autodarts to przeszłość: nigdy nie pisz, że produkt działa na Autodarts albo od niego zależy.
@@ -11,6 +11,14 @@ Ostatnia aktualizacja: 2026-12-16.
 - Nie obiecuj gry online, dopóki właściciel nie potwierdzi, że oprogramowanie to ma.
 - Nazwa produktu to tylko **DartHub / Darthub**. Nigdy nie używaj nazwy „DartPilot”.
 - Klientom nie podajemy szczegółów technicznych (Linux, squashfs, klucze itp.).
+
+## Strona `/oprogramowanie` i opisy funkcji konsoli (2026-12-18)
+- Właściciel: pokazujemy na stronie nowe funkcje konsoli ze zrzutami ekranu, mówimy o **automatycznych aktualizacjach** i o tym, co nas wyróżnia.
+- **Nie piszemy o braku gry online.** Zamiast tego zalety: bez konta, bez logowania, bez abonamentu, gra działa na samej konsoli.
+- Teksty i lista zrzutów: `src/data/oprogramowanie.js`; zrzuty w `public/img/konsola-ui/`. Skrót na stronie głównej (`#oprogramowanie`), w opisach konsoli i pełnego zestawu, w FAQ i na `/dla-firm`.
+- Piszemy tylko o funkcjach, które konsola u klienta naprawdę ma. Sterowania z telefonu („pilot”) i wyzwań online **nie** ogłaszamy, dopóki właściciel nie powie, że są u klientów.
+- `/dla-firm#logo`: sekcja „Twoje logo na ekranie konsoli” z przykładami wymyślonych lokali (`LOGO_EXAMPLES`). Nigdy prawdziwe marki. Widoku na telewizor nie ogłaszamy, dopóki nie trafi do klientów.
+- Film z działania interfejsu: `SOFTWARE_VIDEO` w `src/data/oprogramowanie.js` (pusty = sekcja ukryta).
 
 ## Wymiary ringu i hub USB (2026-12-16)
 - Ring: **70 cm średnicy, 30 cm głębokości** (mierząc z kamerami). Dane w `RING_SPECS` w `src/data/products.js`, pokazane na stronach produktów z ringiem i w FAQ.
