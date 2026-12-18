@@ -27,7 +27,7 @@ Ostatnia aktualizacja: 2026-12-18.
 
 ## Wymiary ringu i hub USB (2026-12-16, wymiary poprawione 2026-12-18)
 - Ring: **74,8 cm średnicy zewnętrznej (78,2 cm z nóżkami), 33,2 cm od ściany do przodu kamer** (zmierzone na modelu 3D, właściciel potwierdził 2026-12-18; wcześniej 70 cm / 30 cm). Dane w `RING_SPECS` w `src/data/products.js`, pokazane na stronach produktów z ringiem i w FAQ.
-- Hub USB widoczny na filmie montażowym **nie jest w zestawie**. Uwaga (`USB_HUB_NOTE`) stoi przy filmie, na stronie produktu i w FAQ: w pełnym zestawie kamery idą do konsoli, sam ring do komputera z 3 wolnymi portami USB albo przez własny hub.
+- (2026-12-18) Właściciel kazał usunąć ze strony uwagę o hubie USB (film z hubem zastąpiła animacja). Nie ma jej już przy filmie, na stronach produktów ani w FAQ; przy ringu zostaje tylko „3 wolne porty USB”.
 
 ## Sklep
 - Strona tylko **po polsku**.
