@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Konsola from '../components/Konsola.astro';
 import { SECTIONS, BENEFITS, PUB, SOFTWARE_VIDEO, shot } from '../data/oprogramowanie.js';
 import { UPDATE, UPDATE_PUBLISHED } from '../data/aktualizacja.js';
 const jsonLd = {
@@ -30,9 +31,9 @@ const jsonLd = {
         </div>
       </div>
       <div class="fan" aria-hidden="true">
-        <img class="scr f1" src={shot('start')} alt="" width="720" height="1280" />
-        <img class="scr f2" src={shot('gra-ciemna')} alt="" width="720" height="1280" fetchpriority="high" />
-        <img class="scr f3" src={shot('postepy')} alt="" width="720" height="1280" />
+        <Konsola class="f1" src={shot('start')} eager />
+        <Konsola class="f2" src={shot('gra-ciemna')} eager />
+        <Konsola class="f3" src={shot('postepy')} eager />
       </div>
     </div>
   </section>
@@ -56,7 +57,7 @@ const jsonLd = {
           <ul class="pts">{s.points.map(([b, d]) => <li><b>{b}</b>: {d}</li>)}</ul>
         </div>
         <div class="shots">
-          {s.shots.map(([n, alt]) => <a href={shot(n)} target="_blank" rel="noopener"><img class="scr" src={shot(n)} alt={alt} width="720" height="1280" loading="lazy" /></a>)}
+          {s.shots.map(([n, alt]) => <a href={shot(n)} target="_blank" rel="noopener"><Konsola src={shot(n)} alt={alt} /></a>)}
         </div>
       </div>
     </section>
@@ -102,7 +103,7 @@ const jsonLd = {
         <p><a class="btn ghost" href="/dla-firm">Oferta dla pubów i hoteli</a></p>
       </div>
       <div class="shots">
-        {PUB.shots.map(([n, alt]) => <a href={shot(n)} target="_blank" rel="noopener"><img class="scr" src={shot(n)} alt={alt} width="720" height="1280" loading="lazy" /></a>)}
+        {PUB.shots.map(([n, alt]) => <a href={shot(n)} target="_blank" rel="noopener"><Konsola src={shot(n)} alt={alt} /></a>)}
       </div>
     </div>
     <div class="wrap tvs">
@@ -131,11 +132,11 @@ const jsonLd = {
 .sw-hero{padding:56px 0 48px;background:radial-gradient(900px 520px at 82% 30%,rgba(63,130,220,.24),transparent 62%);overflow:hidden}
 .sw-hero-in{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
 .scr{width:100%;height:auto;border-radius:18px;border:6px solid #0c0d0f;outline:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5);background:#0c0d0f}
-.fan{position:relative;height:520px}
-.fan .scr{position:absolute;width:44%;top:50%;left:50%}
-.fan .f1{transform:translate(-118%,-50%) rotate(-7deg) scale(.9)}
-.fan .f3{transform:translate(18%,-50%) rotate(7deg) scale(.9)}
-.fan .f2{transform:translate(-50%,-50%);z-index:2}
+.fan{position:relative;height:560px}
+.fan :global(.kon){position:absolute;width:40%;top:50%;left:50%}
+.fan :global(.f1){transform:translate(-118%,-50%) rotate(-7deg) scale(.9)}
+.fan :global(.f3){transform:translate(18%,-50%) rotate(7deg) scale(.9)}
+.fan :global(.f2){transform:translate(-50%,-50%);z-index:2}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .row.flip .txt{order:2}
 .txt h2{margin-top:12px}
@@ -162,7 +163,7 @@ const jsonLd = {
 @media(max-width:860px){
   .sw-hero-in,.row{grid-template-columns:1fr;gap:28px}
   .row.flip .txt{order:0}
-  .fan{height:min(110vw,480px)}
+  .fan{height:min(125vw,540px)}
   .tvs{grid-template-columns:1fr}
 }
 </style>
