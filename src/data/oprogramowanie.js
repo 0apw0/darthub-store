@@ -102,9 +102,14 @@ export const PUB = {
     ['Ranking dnia na ekranie spoczynku', 'najlepsza kolejka, najszybszy leg i najwyższe zamknięcie zachęcają kolejnych gości do gry.'],
     ['Turniej z drabinką', 'pucharowo albo każdy z każdym. Konsola losuje pary i prowadzi mecze.'],
     ['Ustawienia tylko dla obsługi', 'goście widzą grę, a Wi-Fi, kamery i system są za kodem PIN.'],
-    ['Twoje logo', 'na życzenie konsola pokazuje logo i kolory lokalu.'],
-    ['Obraz także na telewizor', 'wynik i ranking w poziomym układzie dla dużego ekranu.'],
+    ['Twoje logo', 'konsola pokazuje logo Twojego lokalu zamiast naszego.'],
   ],
   shots: [['ranking-dnia', 'Ekran spoczynku w pubie z rankingiem dnia'], ['turniej', 'Drabinka turnieju na konsoli Darthub']],
-  tv: [['tv-gra', 'Gra 501 w poziomym układzie na telewizor'], ['tv-ranking', 'Ranking dnia w poziomym układzie na telewizor']],
 };
+
+// „Twoje logo na konsoli” na /dla-firm. Lokale są wymyślone (przykłady), nie używamy prawdziwych marek.
+export const LOGO_EXAMPLES = [
+  ['logo-pod-lotka', 'Pub Pod Lotką', 'Konsola Darthub z przykładowym logo pubu na ekranie rankingu dnia'],
+  ['logo-zielony-dwor', 'Hotel Zielony Dwór', 'Konsola Darthub z przykładowym logo hotelu na ekranie rankingu dnia'],
+  ['logo-tarcza-180', 'Klub darta Tarcza 180', 'Konsola Darthub z przykładowym logo klubu darta na ekranie rankingu dnia'],
+];

@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE, VAT_NOTE, B2B_PACKAGES } from '../data/site.js';
+import Konsola from '../components/Konsola.astro';
+import { LOGO_EXAMPLES, shot } from '../data/oprogramowanie.js';
 const zl = (n) => n.toLocaleString('pl-PL') + ' zł';
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -14,7 +16,7 @@ const perks = [
   { t: '100% bezobsługowo (tryb kiosk)', d: 'Włączasz do gniazdka i działa. Bez klawiatury, myszki i bez angażowania barmana – goście sami wybierają grę na ekranie.', i: 'M13 2 3 14h9l-1 8 10-12h-9l1-8z' },
   { t: 'Cicha i bezawaryjna praca', d: 'Konsola bez aktywnego chłodzenia – zero szumu wentylatorów na sali. Oświetlenie LED tarczy ma niezależne zasilanie.', i: 'M11 5 6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6' },
   { t: 'Proste rozliczenie na firmę', d: 'Pełna faktura kosztowa. Cena całkowita bez doliczania 23% VAT – sprzedawca korzysta ze zwolnienia z VAT. Brak opłat licencyjnych.', i: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5' },
-  { t: 'Personalizacja pod lokal', d: 'Dopasujemy kolorystykę elementów do wnętrza albo dodamy logo Twojego pubu lub hotelu.', i: 'M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2zM6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z' },
+  { t: 'Personalizacja pod lokal', d: 'Twoje logo na ekranie konsoli, a na życzenie kolory elementów dopasowane do wnętrza.', i: 'M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2zM6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z' },
   { t: 'Ranking dnia i turnieje', d: 'Gdy nikt nie gra, ekran pokazuje ranking dnia i zaprasza do gry. Turniej z drabinką konsola poprowadzi sama.', i: 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3' },
   { t: 'Aktualizacje i pomoc zdalna', d: 'Konsole same pobierają nowe wersje przez Wi-Fi, a w razie kłopotu łączymy się z nimi zdalnie. Nikt nie musi przyjeżdżać.', i: 'M21 12a9 9 0 1 1-3-6.7M21 4v5h-5' },
 ];
@@ -50,6 +52,18 @@ const perks = [
         ))}
       </div>
       <p style="margin-top:24px"><a class="btn ghost" href="/oprogramowanie#pub">Zobacz ekrany konsoli w trybie dla lokali</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="logo" style="padding-top:0">
+    <div class="wrap">
+      <span class="badge">Twoja marka</span>
+      <h2 style="margin-top:12px">Twoje logo na ekranie konsoli</h2>
+      <p class="muted" style="max-width:44em">Wysyłasz nam plik z logo, a my ustawiamy je na Twoich konsolach przez internet. Goście widzą Twój lokal na ekranie rankingu i przy wyborze gry. Logo możesz zmienić w każdej chwili i zostaje po aktualizacjach.</p>
+      <div class="logos">
+        {LOGO_EXAMPLES.map(([n, name, alt]) => <figure><Konsola src={shot(n)} alt={alt} /><figcaption>{name}</figcaption></figure>)}
+      </div>
+      <p class="muted" style="font-size:.85rem;margin-top:16px">Przykładowe lokale. Na Twojej konsoli będzie Twoje logo.</p>
     </div>
   </section>
 
@@ -145,6 +159,10 @@ const perks = [
 @media(min-width:1000px){.hero-b2b .wrap>*{max-width:600px}.hero-b2b-img{display:block;position:absolute;right:max(16px,calc((100vw - var(--max))/2 + 16px));top:40px;bottom:40px;width:min(36vw,460px);height:calc(100% - 80px);object-fit:cover;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.5)}}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .alt{background:var(--bg2)}
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:860px;margin-top:28px}
+.logos figure{margin:0}
+.logos figcaption{text-align:center;margin-top:12px;font-weight:600}
+@media(max-width:600px){.logos{gap:12px}.logos figcaption{font-size:.8rem}}
 .perks{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:24px}
 .perk{padding:24px}.perk svg{color:var(--blue2);margin-bottom:12px}.perk p{margin:0}
 .pkgs{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:24px;align-items:stretch}

@@ -17,6 +17,7 @@ Ostatnia aktualizacja: 2026-12-18.
 - **Nie piszemy o braku gry online.** Zamiast tego zalety: bez konta, bez logowania, bez abonamentu, gra działa na samej konsoli.
 - Teksty i lista zrzutów: `src/data/oprogramowanie.js`; zrzuty w `public/img/konsola-ui/`. Skrót na stronie głównej (`#oprogramowanie`), w opisach konsoli i pełnego zestawu, w FAQ i na `/dla-firm`.
 - Piszemy tylko o funkcjach, które konsola u klienta naprawdę ma. Sterowania z telefonu („pilot”) i wyzwań online **nie** ogłaszamy, dopóki właściciel nie powie, że są u klientów.
+- `/dla-firm#logo`: sekcja „Twoje logo na ekranie konsoli” z przykładami wymyślonych lokali (`LOGO_EXAMPLES`). Nigdy prawdziwe marki. Widoku na telewizor nie ogłaszamy, dopóki nie trafi do klientów.
 - Film z działania interfejsu: `SOFTWARE_VIDEO` w `src/data/oprogramowanie.js` (pusty = sekcja ukryta).
 
 ## Wymiary ringu i hub USB (2026-12-16)
