@@ -37,13 +37,15 @@ export const PRODUCTS = [
       'Ring z 3 kamerami – automatyczne rozpoznawanie rzutów',
       'Oświetlenie LED tarczy z osobnym zasilaniem',
       'Konsola z pionowym ekranem w trybie kiosk – podłączasz i grasz',
-      'Gotowy do gry po podłączeniu',
+      'Kilkanaście gier i treningów: X01, Cricket, Shanghai, Killer, trener zakończeń i inne',
+      'Automatyczne aktualizacje przez Wi-Fi – nowe gry i funkcje za darmo',
+      'Bez konta, logowania i abonamentu',
       'Wybierz wersję konsoli: standardową lub dotykową',
       'Opcjonalnie z tarczą Winmau Blade 6, lotkami i oponą – kompletne stanowisko w jednej paczce (100 zł taniej niż osobno)',
     ],
     inBox: ['Ring detekcyjny z 3 kamerami', 'Konsola Darthub (wybrana wersja)', 'Okablowanie i elementy montażowe', 'W wersji z tarczą: tarcza Winmau Blade 6, opona i komplet lotek'],
     description:
-      'Kompletny system do automatycznego liczenia punktów w darta. Ring z trzema kamerami rozpoznaje każdy rzut, a konsola Darthub pokazuje wynik i prowadzi grę. Zawieszasz, podłączasz i grasz – bez kartki, bez liczenia w pamięci.',
+      'Kompletny system do automatycznego liczenia punktów w darta. Ring z trzema kamerami rozpoznaje każdy rzut, a konsola Darthub pokazuje wynik i prowadzi grę. Zawieszasz, podłączasz i grasz – bez kartki, bez liczenia w pamięci. Konsola ma kilkanaście gier i treningów, statystyki każdego gracza i sama pobiera aktualizacje przez Wi-Fi, więc z czasem dostajesz nowe funkcje za darmo.',
   },
   {
     id: 'ring-detekcyjny',
@@ -80,6 +82,10 @@ export const PRODUCTS = [
     features: [
       'Duży pionowy ekran – wynik widoczny z linii rzutu',
       'Własne oprogramowanie Darthub w trybie kiosk – włączasz do gniazdka i grasz',
+      'Kilkanaście gier i treningów, gra z botem, statystyki i postępy każdego gracza',
+      'Automatyczne aktualizacje przez Wi-Fi – nowe gry i funkcje za darmo',
+      'Bez konta, logowania i abonamentu',
+      'Wygląd jasny lub ciemny, język polski i angielski',
       'Bez wentylatorów – obudowa bez aktywnego chłodzenia, zero szumu',
       'Wbudowany głośnik',
       'Wersja standardowa (sterowanie klawiaturą) lub dotykowa',
@@ -87,7 +93,7 @@ export const PRODUCTS = [
     ],
     inBox: ['Konsola Darthub (wybrana wersja)', 'Zasilacz', 'Elementy montażowe'],
     description:
-      'Konsola Darthub to ekran, który wisi obok tarczy i prowadzi całą grę: pokazuje wynik, podpowiada zakończenia i ogłasza punkty przez głośnik. Wybierz wersję standardową albo dotykową, którą obsługujesz palcem prosto z linii rzutu.',
+      'Konsola Darthub to ekran, który wisi obok tarczy i prowadzi całą grę: pokazuje wynik, podpowiada zakończenia i ogłasza punkty przez głośnik. Ma kilkanaście gier i treningów, zapisuje statystyki graczy i sama pobiera aktualizacje przez Wi-Fi. Wybierz wersję standardową albo dotykową, którą obsługujesz palcem prosto z linii rzutu.',
   },
   {
     id: 'tarcza-blade-6',

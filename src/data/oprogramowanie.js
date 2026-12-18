@@ -1,0 +1,110 @@
+// Strona /oprogramowanie i sekcja „Oprogramowanie” na stronie głównej.
+// Zrzuty ekranu konsoli leżą w public/img/konsola-ui/ (pionowe 720x1280, telewizor 1280x720).
+// Zasady: piszemy tylko o tym, co konsola naprawdę ma. Nie obiecujemy gry online (docs/DECYZJE.md).
+const IMG = '/img/konsola-ui/';
+export const shot = (name) => `${IMG}${name}.webp`;
+
+// Krótki film z działania interfejsu (MP4 w public/video/). Pusty = sekcja z filmem ukryta.
+export const SOFTWARE_VIDEO = '';
+
+// Skrót na stronę główną.
+export const HIGHLIGHTS = [
+  { t: 'Aktualizacje same przez Wi-Fi', d: 'Konsola sama pobiera i instaluje nowe wersje. Nowe gry i dokładniejsze liczenie dostajesz za darmo.' },
+  { t: 'Kilkanaście gier i treningów', d: 'X01, Cricket, Dookoła tarczy, Shanghai, Killer, Bob’s 27, trener zakończeń i inne. Także gra z botem.' },
+  { t: 'Bez konta i abonamentu', d: 'Włączasz i grasz. Nie zakładasz konta, nie logujesz się i nic nie płacisz co miesiąc.' },
+  { t: 'Statystyki i postępy', d: 'Średnia, skuteczność na double, rekordy i wykresy dla każdego gracza.' },
+];
+
+// Sekcje strony /oprogramowanie: tekst po jednej stronie, zrzuty po drugiej.
+export const SECTIONS = [
+  {
+    id: 'gry',
+    badge: 'Gry',
+    title: 'Kilkanaście gier w jednej konsoli',
+    lead: 'Wybierasz grę, dodajesz graczy i rzucasz. Zasady każdej gry są opisane jednym zdaniem na ekranie, więc nikt nie musi ich znać na pamięć.',
+    points: [
+      ['X01 (301, 501, 701)', 'double in, double out, legi, rzut o rozpoczęcie.'],
+      ['Cricket i Dookoła tarczy', 'klasyki na wieczór ze znajomymi.'],
+      ['Shanghai, Halve-It, Killer', 'gry imprezowe dla większej grupy.'],
+      ['Gra z botem', 'przeciwnik zawsze pod ręką, gdy trenujesz sam.'],
+    ],
+    shots: [['start', 'Ekran startowy konsoli Darthub: wybór gry X01, Cricket albo Dookoła i zasady'], ['wiecej-gier', 'Lista dodatkowych gier: Na punkty, Shanghai, Bob’s 27, Halve-It, Killer']],
+  },
+  {
+    id: 'gra',
+    badge: 'W trakcie gry',
+    title: 'Wynik czytelny z linii rzutu',
+    lead: 'Duże cyfry, podświetlony gracz, który teraz rzuca, i własny kolor dla każdego gracza. Lotki widzisz na tarczy na ekranie dokładnie tam, gdzie się wbiły.',
+    points: [
+      ['Popraw lotkę jednym dotknięciem', 'tarcza przybliża się na miejsce trafienia, wskazujesz właściwe pole i grasz dalej.'],
+      ['Podpowiedzi zakończeń', 'konsola pokazuje, czym zamknąć lega.'],
+      ['Cofnij', 'każdy rzut i każdą kolejkę można cofnąć.'],
+      ['Tarcza albo klawiatura', 'wynik wpiszesz też ręcznie, kiedy chcesz.'],
+    ],
+    shots: [['gra-ciemna', 'Gra 501 na konsoli Darthub: tarcza z lotkami i wyniki trzech graczy w różnych kolorach'], ['popraw-lotke', 'Poprawianie lotki: przybliżona tarcza i wybór właściwego pola']],
+  },
+  {
+    id: 'trening',
+    badge: 'Trening',
+    title: 'Osiem trybów treningu',
+    lead: 'Konsola to także trener. Ćwiczysz to, co naprawdę wygrywa legi, a wyniki zapisują się same.',
+    points: [
+      ['Trener checkoutów i Drabinka 121', 'zamknięcia z podpowiedzią celu.'],
+      ['Trening double i Bob’s 27', 'pewna ręka na podwójnych.'],
+      ['Na punkty i Skupienie', 'powtarzalność i celność.'],
+      ['Rzuty swobodne', 'rzucasz dowolnie, a konsola liczy punkty i średnią.'],
+    ],
+    shots: [['trening', 'Lista trybów treningu na konsoli Darthub'], ['rekord', 'Koniec gry treningowej z nowym rekordem osobistym']],
+  },
+  {
+    id: 'statystyki',
+    badge: 'Statystyki',
+    title: 'Widzisz, że grasz coraz lepiej',
+    lead: 'Każdy gracz ma swój profil. Konsola sama zapisuje gry i pokazuje, jak zmienia się Twoja forma.',
+    points: [
+      ['Średnia w czasie', 'wykres tydzień po tygodniu.'],
+      ['Skuteczność na double', 'ile lotek naprawdę zamyka lega.'],
+      ['Rekordy', 'najlepszy leg, najwyższa kolejka i zamknięcie, liczba 180.'],
+      ['Historia gier', 'wracasz do każdej rozegranej partii.'],
+    ],
+    shots: [['postepy', 'Postępy gracza: średnia, skuteczność na double i wykres średniej w czasie'], ['rekordy', 'Rekordy gracza i najlepsze legi 501']],
+  },
+  {
+    id: 'wyglad',
+    badge: 'Po Twojemu',
+    title: 'Pierwsze uruchomienie w kilka minut',
+    lead: 'Kreator prowadzi krok po kroku: język, wygląd, internet i ustawienie kamer. Potem konsola po włączeniu od razu pokazuje wybór gry.',
+    points: [
+      ['Wygląd jasny, ciemny i kontrastowy', 'dopasujesz ekran do oświetlenia w pokoju.'],
+      ['Wielkość tekstu i kolor akcentu', 'cztery rozmiary i osiem kolorów.'],
+      ['Polski i angielski', 'przełączasz jednym przyciskiem.'],
+      ['Kalibracja z podglądem', 'konsola sama dopasowuje siatkę do tarczy i pokazuje, co widzą kamery.'],
+    ],
+    shots: [['kreator', 'Kreator pierwszego uruchomienia: wybór języka i wyglądu'], ['wyglad', 'Ustawienia wyglądu: motyw, wielkość tekstu i kolor akcentu']],
+  },
+];
+
+// Zalety rozwiązania (kafelki).
+export const BENEFITS = [
+  { t: 'Bez konta i logowania', d: 'Nie zakładasz konta i nie pamiętasz haseł. Goście po prostu wpisują imię i grają.' },
+  { t: 'Bez abonamentu', d: 'Wszystkie gry, treningi, statystyki i aktualizacje są w cenie konsoli. Nic nie odblokowujesz za dopłatą.' },
+  { t: 'Gra zawsze pod ręką', d: 'Liczenie punktów działa na samej konsoli, więc słaby zasięg Wi-Fi nie przerwie meczu. Internet służy do aktualizacji i pomocy.' },
+  { t: 'Po polsku', d: 'Cały interfejs, pomoc i wsparcie są po polsku. Angielski włączasz jednym przyciskiem.' },
+  { t: 'Konsola pilnuje się sama', d: 'Odłączona kamera wraca sama po podłączeniu, a konsola dba o miejsce na dysku. Gdy coś wymaga uwagi, mówi to jednym zdaniem.' },
+  { t: 'Pomoc zdalna od twórcy', d: 'Gdy coś nie działa, możemy połączyć się z konsolą przez internet i pomóc bez odsyłania sprzętu.' },
+];
+
+// Dla pubów i klubów.
+export const PUB = {
+  title: 'W pubie konsola pracuje sama',
+  lead: 'Tryb dla lokali jest zrobiony tak, żeby obsługa nie musiała nic robić: goście wybierają grę, a ustawienia są schowane za kodem PIN.',
+  points: [
+    ['Ranking dnia na ekranie spoczynku', 'najlepsza kolejka, najszybszy leg i najwyższe zamknięcie zachęcają kolejnych gości do gry.'],
+    ['Turniej z drabinką', 'pucharowo albo każdy z każdym. Konsola losuje pary i prowadzi mecze.'],
+    ['Ustawienia tylko dla obsługi', 'goście widzą grę, a Wi-Fi, kamery i system są za kodem PIN.'],
+    ['Twoje logo', 'na życzenie konsola pokazuje logo i kolory lokalu.'],
+    ['Obraz także na telewizor', 'wynik i ranking w poziomym układzie dla dużego ekranu.'],
+  ],
+  shots: [['ranking-dnia', 'Ekran spoczynku w pubie z rankingiem dnia'], ['turniej', 'Drabinka turnieju na konsoli Darthub']],
+  tv: [['tv-gra', 'Gra 501 w poziomym układzie na telewizor'], ['tv-ranking', 'Ranking dnia w poziomym układzie na telewizor']],
+};

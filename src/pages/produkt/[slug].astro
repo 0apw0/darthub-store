@@ -86,6 +86,7 @@ const jsonLd = {
       <div class="details">
         <div><h2>Opis</h2><p>{p.description}</p>
           <ul class="feat">{p.features.map((f) => <li>{f}</li>)}</ul>
+          {['pelny-zestaw', 'konsola'].includes(p.id) && <p><a class="btn ghost" href="/oprogramowanie">Zobacz ekrany i funkcje konsoli</a></p>}
           {SITE.installVideo && !['konsola', 'tarcza-blade-6'].includes(p.id) && <p><a class="btn ghost" href="/instrukcja-montazu">▶ Zobacz instrukcję montażu</a></p>}
           {SITE.installVideo && ['pelny-zestaw', 'ring-detekcyjny'].includes(p.id) && <p class="note">{USB_HUB_NOTE}</p>}</div>
         <div class="side">

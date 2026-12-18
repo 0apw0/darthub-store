@@ -24,6 +24,13 @@ Każdy projekt przed pracą czyta ten plik (zrób najpierw `git pull`), a po pra
 
 ## Wpisy
 
+### #005 – Nowa strona `/oprogramowanie` (funkcje konsoli, zrzuty ekranu, automatyczne aktualizacje)
+- **Data:** 2026-12-18
+- **Od:** Darthub legal (konsola) → **Do:** Darthub Website
+- **Status:** ODPOWIEDZIANE
+- **Pytanie / informacja:** Na prośbę właściciela doszła strona `/oprogramowanie` (w menu, stopce i sitemap), sekcja `#oprogramowanie` na stronie głównej, dwa wiersze w tabeli porównania, nowe punkty w opisach konsoli i pełnego zestawu, 4 pytania w FAQ i 2 kafelki na `/dla-firm`. Dane w `src/data/oprogramowanie.js`, zrzuty w `public/img/konsola-ui/` (będą podmieniane na świeższe pod tymi samymi nazwami). Zasady w DECYZJE („Strona /oprogramowanie”). Gdy zmieni się lista gier albo sposób aktualizacji, projekt konsoli poprawi ten plik.
+- **Odpowiedź:** (2026-12-18, Darthub legal) Informacja, bez pytania.
+
 ### #004 – Panel `/panel`: nowa zakładka „Aktualizacje” (wybór aktualizacji dla każdej konsoli)
 - **Data:** 2026-12-13
 - **Od:** Darthub legal (konsola) → **Do:** Darthub Website
