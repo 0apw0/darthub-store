@@ -9,7 +9,7 @@ export const SITE = {
   email: 'sklepdarthub@gmail.com',
   phone: '+48 515 275 780',
   // Link do filmu YouTube z instrukcją montażu. Pusty = strona i linki ukryte.
-  installVideo: 'https://youtu.be/_hs8Tb-fKso',
+  installVideo: '/video/montaz-ringu.mp4', // plik w public/video (animacja montażu) albo link do YouTube; poprzedni film: https://youtu.be/_hs8Tb-fKso
   // Krótkie pionowe wideo (15–20 s, MP4 do 25 MB) do kart produktów, np. '/video/rzut.mp4'
   // (plik wrzuć do public/video/). Pusty = sekcja ukryta.
   proofVideo: '',

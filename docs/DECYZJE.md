@@ -91,3 +91,8 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 
 ## Marketing
 - Nic nie publikujemy i nie wydajemy pieniędzy bez wyraźnej zgody właściciela.
+
+## Film montażowy (2026-12-18)
+- Na /instrukcja-montazu jest animacja montażu ringu (plik `public/video/montaz-ringu.mp4`, 1080p, do 25 MB ze względu na limit Cloudflare Pages), zamiast filmu z YouTube. Decyzja właściciela.
+- Pod filmem zawsze podpis: „Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.”
+- `SITE.installVideo` przyjmuje plik .mp4 albo link do YouTube.

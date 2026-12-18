@@ -23,7 +23,7 @@ export const CONSOLE_SPECS = [
 ];
 export const CONSOLE_MOUNT_NOTE = 'Konsolę zawieszasz na dwóch wkrętach M4 wkręconych w ścianę: z tyłu obudowy są dwa otwory typu „dziurka od klucza”, w które wchodzą łby wkrętów (średnica łba do 7 mm). Wkręty wkręcasz poziomo, 20,1 cm od siebie; wypadają 18,4 cm nad dolną krawędzią konsoli. Druga opcja to dowolny uchwyt VESA 100, np. ramię albo stojak.';
 // Hub USB z filmu montażowego nie jest w zestawie (klienci pytali).
-export const USB_HUB_NOTE = 'Hub USB widoczny na filmie nie wchodzi w skład zestawu. W pełnym zestawie kamery podłączasz do konsoli. Sam ring podłączasz do komputera z 3 wolnymi portami USB albo przez własny hub USB.';
+export const USB_HUB_NOTE = 'W pełnym zestawie kamery podłączasz do konsoli. Sam ring podłączasz do komputera z 3 wolnymi portami USB albo przez własny hub USB (hub nie wchodzi w skład zestawu).';
 
 // Ten plik czyta też serwer przy tworzeniu płatności, więc ceny z przeglądarki nie mają znaczenia.
 export const PRODUCTS = [
