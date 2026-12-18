@@ -62,7 +62,7 @@ export const PRODUCTS = [
     seoTitle: 'Ring detekcyjny z oświetleniem LED do darta',
     short: 'Ring z 3 kamerami i oświetleniem LED – serce systemu automatycznego liczenia punktów Darthub.',
     badge: 'Oprogramowanie Darthub',
-    images: ['/img/ring.jpg', '/img/ring-kamera.jpg', '/img/ring-czesci.jpg'],
+    images: ['/img/ring.jpg', '/img/ring-kamera.jpg'],
     variants: [{ id: 'standard', name: '', price: 49900 }],
     features: [
       '3 kamery – rozpoznawanie rzutów z każdej strony tarczy',
@@ -141,7 +141,7 @@ export const SHOP_ONLY_PRODUCTS = [
     seoTitle: 'Wersja DIY – stelaż ringu ze śrubami i insertami',
     short: 'Sam stelaż ringu ze śrubami i insertami gwintowanymi – dla tych, którzy chcą zbudować resztę po swojemu.',
     badge: 'Dla majsterkowiczów',
-    images: ['/img/ring-diy.jpg'],
+    images: ['/img/zestaw.jpg'], // TODO: render samego stelaża po poprawkach
     variants: [{ id: 'standard', name: '', price: 21900 }],
     features: [
       'Stelaż ringu Darthub – ta sama konstrukcja co w gotowym ringu',
