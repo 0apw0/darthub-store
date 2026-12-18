@@ -6,21 +6,21 @@
 // Puste pola (sha256, changelog, pdf, zdjęcia, poprzednie wersje) są po prostu ukryte.
 export const UPDATE = {
   label: '1.6', // oznaczenie dla klienta, np. '1.6'
-  version: '2026.12.16', // numer, który widać na konsoli, np. '2026.12.10'
-  date: '16.12.2026', // data wydania, np. '10.12.2026'
-  fileName: 'DartHub-aktualizacja-2026.12.16.zip', // np. 'DartHub-aktualizacja-2026.12.10.zip'
-  size: 'ok. 1,5 GB', // np. 'ok. 2 GB'
+  version: '2026.12.18.2', // numer, który widać na konsoli, np. '2026.12.10'
+  date: '18.12.2026', // data wydania, np. '10.12.2026'
+  fileName: 'DartHub-aktualizacja-2026.12.18.2.zip', // np. 'DartHub-aktualizacja-2026.12.10.zip'
+  size: 'ok. 1,6 GB', // np. 'ok. 2 GB'
   // Pliki wysyłasz na Cloudflare R2 (bucket darthub-pobierz) skryptem ~/darthub-aktualizacja/wyslij.sh.
-  url: 'https://pobierz.darthubpl.com/DartHub-aktualizacja-2026.12.16.zip', // bezpośredni link do pliku ZIP (serwer obsługujący ~2 GB, bez stron pośrednich)
-  sha256: '275ccdce036310f15cec8392498c5536899ed41911e92abc295de5f5185620a8', // suma kontrolna SHA-256 pliku ZIP
+  url: 'https://pobierz.darthubpl.com/DartHub-aktualizacja-2026.12.18.2.zip', // bezpośredni link do pliku ZIP (serwer obsługujący ~2 GB, bez stron pośrednich)
+  sha256: '22da53b0d322d84dfe5e06af97d3028ec2aecd231452dee8c425060b26090e3d', // suma kontrolna SHA-256 pliku ZIP
   pdf: '', // opcjonalnie: link do instrukcji w PDF
   // „Co nowego” – 3–6 krótkich punktów językiem klienta.
   changelog: [
-    'Nowy krok „Pole 20” w kalibracji: wskazujesz 20 na podglądzie kamery i potwierdzasz siatkę.',
-    'Siatka kalibracji dopasowuje się do obręczy tarczy, a lotki liczą się dokładniej.',
-    'Kamery pokazują obraz od razu, a odłączona i podłączona kamera wraca sama. Na ekranie Start jeden czytelny komunikat, np. „Kamera B odłączona”.',
-    'Przy poprawianiu lotki tarcza powiększa się na miejsce, gdzie są lotki.',
-    'Konsola pilnuje miejsca na dysku i ma stały numer, który podajesz przy kontakcie z nami.',
+    'Szybka kalibracja: trwa około 20 sekund, a gdy coś się nie zgadza, konsola sama przechodzi na dokładną.',
+    'Konsola sama odczytuje pole 20, a po kalibracji pokazuje siatkę na obrazie z każdej kamery do sprawdzenia.',
+    'Można wrócić do poprzedniej kalibracji, a poświata LED przy polach double nie przeszkadza już w kalibracji.',
+    'Klub online: ustawienia konsoli z telefonu lub komputera po sparowaniu kodem.',
+    'Poprawki w grze: komunikat „Brakuje lotek” i „Lotki wyjęte”, bardziej zwarte ustawienia.',
     'Po aktualizacji konsola wraca do ustawień fabrycznych i uruchamia kreator, a gracze i statystyki zostają.',
   ],
   // Gdzie na konsoli widać numer wersji (do potwierdzenia w nowej aplikacji).
