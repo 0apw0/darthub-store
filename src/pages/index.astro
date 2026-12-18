@@ -4,6 +4,8 @@ import ProductCard from '../components/ProductCard.astro';
 import { PRODUCTS, formatPrice } from '../data/products.js';
 import { SITE, VAT_NOTE, SOCIAL } from '../data/site.js';
 import { REVIEWS, REVIEWS_RATING } from '../data/reviews.js';
+import Konsola from '../components/Konsola.astro';
+import { HIGHLIGHTS, shot } from '../data/oprogramowanie.js';
 const zestaw = PRODUCTS[0];
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -36,7 +38,7 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
           <li>✓ Polska produkcja</li><li>✓ Wysyłka InPost w 1–5 dni</li><li>✓ Karta, Apple Pay, Google Pay</li><li>✓ Faktura (zwolnienie z VAT)</li>
         </ul>
       </div>
-      <img class="hero-img" src="/img/zestaw.jpg" alt="Pełny zestaw Darthub: ring detekcyjny na tarczy i konsola na ścianie" width="1206" height="1031" fetchpriority="high" />
+      <img class="hero-img" src="/img/zestaw.jpg" alt="Pełny zestaw Darthub: ring detekcyjny na tarczy i konsola na ścianie" width="1600" height="1373" fetchpriority="high" />
     </div>
   </section>
 
@@ -62,12 +64,29 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
       <div class="grid3 steps">
         <div class="card"><span class="num">1</span><h3>Zawieś ring</h3><p class="muted">Ring z 3 kamerami montujesz wokół swojej tarczy. Kamery widzą tarczę z trzech stron.</p></div>
         <div class="card"><span class="num">2</span><h3>Podłącz konsolę</h3><p class="muted">Konsola z pionowym ekranem wisi obok tarczy. Własne oprogramowanie Darthub w trybie kiosk – włączasz do gniazdka i gotowe.</p></div>
-        <div class="card"><span class="num">3</span><h3>Graj</h3><p class="muted">Każdy rzut liczy się sam. 501, cricket, trening – wynik i zakończenia masz na ekranie.</p></div>
+        <div class="card"><span class="num">3</span><h3>Graj</h3><p class="muted">Każdy rzut liczy się sam. 501, Cricket, gry imprezowe i treningi – wynik, zakończenia i statystyki masz na ekranie.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="porownanie">
+  <section class="section alt" id="oprogramowanie">
+    <div class="wrap sw">
+      <div>
+        <span class="badge">Własne oprogramowanie Darthub</span>
+        <h2 style="margin-top:12px">Konsola, która z każdą aktualizacją gra lepiej</h2>
+        <p class="muted">Sami piszemy oprogramowanie konsoli i stale je rozwijamy. Ty tylko grasz.</p>
+        <ul class="sw-list">{HIGHLIGHTS.map((h) => <li><b>{h.t}</b><span class="muted">{h.d}</span></li>)}</ul>
+        <a class="btn" href="/oprogramowanie">Zobacz ekrany konsoli</a>
+      </div>
+      <a class="sw-shots" href="/oprogramowanie" aria-label="Zobacz ekrany konsoli Darthub">
+        <Konsola src={shot('start')} alt="Ekran startowy konsoli Darthub z wyborem gry" />
+        <Konsola src={shot('gra-ciemna')} alt="Gra 501 na konsoli Darthub z wynikami trzech graczy" />
+        <Konsola src={shot('postepy')} alt="Statystyki i postępy gracza na konsoli Darthub" />
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="porownanie">
     <div class="wrap">
       <h2>Darthub vs. drogie systemy premium</h2>
       <p class="muted">Gotowe systemy automatycznego liczenia punktów kosztują zwykle 3500–4500 zł. Zobacz, co dostajesz u nas.</p>
@@ -77,6 +96,8 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
           <tbody>
             <tr><th>Cena kompletu</th><td class="us"><b>od {formatPrice(zestaw.variants[0].price)}</b></td><td>ok. 3500–4500 zł</td></tr>
             <tr><th>Opłaty miesięczne</th><td class="us"><b>Brak obowiązkowych subskrypcji</b></td><td>Zależnie od producenta</td></tr>
+            <tr><th>Aktualizacje</th><td class="us"><b>Automatyczne przez Wi-Fi, za darmo</b> – nowe gry i funkcje</td><td>Zależnie od producenta</td></tr>
+            <tr><th>Konto i logowanie</th><td class="us"><b>Niepotrzebne</b> – włączasz i grasz</td><td>Zwykle wymagane</td></tr>
             <tr><th>Tarcza</th><td class="us"><b>Standardowe tarcze sizalowe</b> – także Twoja obecna</td><td>Zależnie od systemu</td></tr>
             <tr><th>Oświetlenie LED</th><td class="us"><b>W zestawie</b>, z osobnym zasilaniem</td><td>Zależnie od modelu</td></tr>
             <tr><th>Części i wsparcie</th><td class="us"><b>Polska produkcja</b>, części od ręki, kontakt bezpośrednio z twórcą</td><td>Często import i serwis za granicą</td></tr>
@@ -94,10 +115,10 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
     </div>
   </section>
 
-  <section class="section" id="klienci">
+  <section class="section" id="klienci" style="padding:48px 0">
     <div class="wrap">
       <h2>Darthub u naszych klientów</h2>
-      <p class="muted">Zestawy, które już grają w domach, klubach i pubach.</p>
+      <p class="muted">Prawdziwe zdjęcia zestawów, które już grają w domach, klubach i pubach.</p>
       <div class="gallery">{gallery.map((src) => <img src={src} alt="Zestaw Darthub u klienta" loading="lazy" />)}</div>
     </div>
   </section>
@@ -127,7 +148,7 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
 <style>
 .hero{padding:56px 0 40px;background:radial-gradient(900px 500px at 80% 20%,rgba(63,130,220,.22),transparent 60%)}
 .hero-in{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
-.hero-img{width:100%;aspect-ratio:1206/1031;object-fit:cover;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.hero-img{width:100%;aspect-ratio:1600/1373;object-fit:cover;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .blue{color:var(--blue2)}
 .lead{font-size:1.15rem;color:var(--muted);max-width:34em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 20px}
@@ -136,11 +157,18 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
 .trust{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted);font-size:.95rem}
 @media(max-width:860px){.hero-in{grid-template-columns:1fr;gap:28px}.hero-img{order:-1}}
 .alt{background:var(--bg2)}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.sw-list{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:14px}
+.sw-list li{display:grid;gap:2px;padding-left:28px;position:relative}
+.sw-list li::before{content:'✓';position:absolute;left:0;color:var(--blue2);font-weight:700}
+.sw-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:center}
+.sw-shots :global(.kon:nth-child(2)){transform:scale(1.08);z-index:1}
+@media(max-width:860px){.sw{grid-template-columns:1fr;gap:28px}}
 .steps .card{padding:26px}
 .num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);font-weight:700;margin-bottom:14px}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.gallery{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:20px}
 .gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
-@media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(4,1fr)}}
 .review{padding:22px;margin:0}.stars{color:#ffc542;letter-spacing:2px}
 .review blockquote{margin:10px 0}
 .final{text-align:center}

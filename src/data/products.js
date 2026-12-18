@@ -11,9 +11,17 @@ const STD = (swap) => (STANDARD_CONSOLE_AVAILABLE ? {} : { unavailable: true, sw
 
 // Wymiary ringu (pokazywane na stronach produktów z ringiem i w FAQ).
 export const RING_SPECS = [
-  ['Średnica', '70 cm'],
-  ['Głębokość (mierzona z kamerami)', '30 cm'],
+  ['Średnica zewnętrzna', '74,8 cm'],
+  ['Średnica z nóżkami', '78,2 cm'],
+  ['Głębokość (od ściany do przodu kamer)', '33,2 cm'],
 ];
+// Wymiary i montaż konsoli (strony konsoli i pełnego zestawu, FAQ). Zmierzone na modelu 3D.
+export const CONSOLE_SPECS = [
+  ['Wymiary (szer. × wys. × gł.)', '23,3 × 43,7 × 4 cm'],
+  ['Montaż na ścianie', '2 wkręty M4, rozstaw 20,1 cm'],
+  ['Montaż na uchwycie', 'VESA 100'],
+];
+export const CONSOLE_MOUNT_NOTE = 'Konsolę zawieszasz na dwóch wkrętach M4 wkręconych w ścianę: z tyłu obudowy są dwa otwory typu „dziurka od klucza”, w które wchodzą łby wkrętów (średnica łba do 7 mm). Wkręty wkręcasz poziomo, 20,1 cm od siebie; wypadają 18,4 cm nad dolną krawędzią konsoli. Druga opcja to dowolny uchwyt VESA 100, np. ramię albo stojak.';
 // Hub USB z filmu montażowego nie jest w zestawie (klienci pytali).
 export const USB_HUB_NOTE = 'Hub USB widoczny na filmie nie wchodzi w skład zestawu. W pełnym zestawie kamery podłączasz do konsoli. Sam ring podłączasz do komputera z 3 wolnymi portami USB albo przez własny hub USB.';
 
@@ -26,7 +34,7 @@ export const PRODUCTS = [
     seoTitle: 'Zestaw do automatycznego liczenia punktów – ring z LED i konsola z ekranem',
     short: 'Ring detekcyjny + konsola. Wszystko, czego potrzebujesz do automatycznego liczenia punktów.',
     badge: 'Najczęściej wybierany',
-    images: ['/img/zestaw.jpg', '/img/konsola.jpg', '/img/ring-laptop.jpg'],
+    images: ['/img/zestaw.jpg', '/img/zestaw-2.jpg', '/img/konsola.jpg', '/img/ring-kamera.jpg'],
     variants: [
       { id: 'zwykla', name: 'z konsolą standardową', price: 139900, ...STD('dotykowa') },
       { id: 'dotykowa', name: 'z konsolą dotykową', price: 199900 },
@@ -37,13 +45,15 @@ export const PRODUCTS = [
       'Ring z 3 kamerami – automatyczne rozpoznawanie rzutów',
       'Oświetlenie LED tarczy z osobnym zasilaniem',
       'Konsola z pionowym ekranem w trybie kiosk – podłączasz i grasz',
-      'Gotowy do gry po podłączeniu',
+      'Kilkanaście gier i treningów: X01, Cricket, Shanghai, Killer, trener zakończeń i inne',
+      'Automatyczne aktualizacje przez Wi-Fi – nowe gry i funkcje za darmo',
+      'Bez konta, logowania i abonamentu',
       'Wybierz wersję konsoli: standardową lub dotykową',
       'Opcjonalnie z tarczą Winmau Blade 6, lotkami i oponą – kompletne stanowisko w jednej paczce (100 zł taniej niż osobno)',
     ],
     inBox: ['Ring detekcyjny z 3 kamerami', 'Konsola Darthub (wybrana wersja)', 'Okablowanie i elementy montażowe', 'W wersji z tarczą: tarcza Winmau Blade 6, opona i komplet lotek'],
     description:
-      'Kompletny system do automatycznego liczenia punktów w darta. Ring z trzema kamerami rozpoznaje każdy rzut, a konsola Darthub pokazuje wynik i prowadzi grę. Zawieszasz, podłączasz i grasz – bez kartki, bez liczenia w pamięci.',
+      'Kompletny system do automatycznego liczenia punktów w darta. Ring z trzema kamerami rozpoznaje każdy rzut, a konsola Darthub pokazuje wynik i prowadzi grę. Zawieszasz, podłączasz i grasz – bez kartki, bez liczenia w pamięci. Konsola ma kilkanaście gier i treningów, statystyki każdego gracza i sama pobiera aktualizacje przez Wi-Fi, więc z czasem dostajesz nowe funkcje za darmo.',
   },
   {
     id: 'ring-detekcyjny',
@@ -52,7 +62,7 @@ export const PRODUCTS = [
     seoTitle: 'Ring detekcyjny z oświetleniem LED do darta',
     short: 'Ring z 3 kamerami i oświetleniem LED – serce systemu automatycznego liczenia punktów Darthub.',
     badge: 'Oprogramowanie Darthub',
-    images: ['/img/ring-laptop.jpg', '/img/klienci/7.jpg'],
+    images: ['/img/ring.jpg', '/img/ring-kamera.jpg'],
     variants: [{ id: 'standard', name: '', price: 49900 }],
     features: [
       '3 kamery – rozpoznawanie rzutów z każdej strony tarczy',
@@ -72,7 +82,7 @@ export const PRODUCTS = [
     seoTitle: 'Konsola do darta z pionowym ekranem (tryb kiosk)',
     short: 'Ekran z głośnikiem do prowadzenia gry. Wersja standardowa lub dotykowa.',
     badge: '',
-    images: ['/img/konsola.jpg', '/img/konsola-zwykla.jpg'],
+    images: ['/img/konsola.jpg', '/img/konsola-bok.jpg', '/img/konsola-tyl.jpg', '/img/konsola-zwykla.jpg'],
     variants: [
       { id: 'zwykla', name: 'standardowa', price: 89900, ...STD('dotykowa') },
       { id: 'dotykowa', name: 'dotykowa', price: 150000 },
@@ -80,14 +90,18 @@ export const PRODUCTS = [
     features: [
       'Duży pionowy ekran – wynik widoczny z linii rzutu',
       'Własne oprogramowanie Darthub w trybie kiosk – włączasz do gniazdka i grasz',
+      'Kilkanaście gier i treningów, gra z botem, statystyki i postępy każdego gracza',
+      'Automatyczne aktualizacje przez Wi-Fi – nowe gry i funkcje za darmo',
+      'Bez konta, logowania i abonamentu',
+      'Wygląd jasny lub ciemny, język polski i angielski',
       'Bez wentylatorów – obudowa bez aktywnego chłodzenia, zero szumu',
       'Wbudowany głośnik',
       'Wersja standardowa (sterowanie klawiaturą) lub dotykowa',
-      'Montaż na ścianie obok tarczy',
+      'Montaż na ścianie na dwóch wkrętach albo na uchwycie VESA 100',
     ],
     inBox: ['Konsola Darthub (wybrana wersja)', 'Zasilacz', 'Elementy montażowe'],
     description:
-      'Konsola Darthub to ekran, który wisi obok tarczy i prowadzi całą grę: pokazuje wynik, podpowiada zakończenia i ogłasza punkty przez głośnik. Wybierz wersję standardową albo dotykową, którą obsługujesz palcem prosto z linii rzutu.',
+      'Konsola Darthub to ekran, który wisi obok tarczy i prowadzi całą grę: pokazuje wynik, podpowiada zakończenia i ogłasza punkty przez głośnik. Ma kilkanaście gier i treningów, zapisuje statystyki graczy i sama pobiera aktualizacje przez Wi-Fi. Wybierz wersję standardową albo dotykową, którą obsługujesz palcem prosto z linii rzutu.',
   },
   {
     id: 'tarcza-blade-6',
@@ -127,7 +141,7 @@ export const SHOP_ONLY_PRODUCTS = [
     seoTitle: 'Wersja DIY – stelaż ringu ze śrubami i insertami',
     short: 'Sam stelaż ringu ze śrubami i insertami gwintowanymi – dla tych, którzy chcą zbudować resztę po swojemu.',
     badge: 'Dla majsterkowiczów',
-    images: ['/img/zestaw.jpg'], // TODO: zdjęcie samego stelaża
+    images: ['/img/zestaw.jpg'], // TODO: render samego stelaża po poprawkach
     variants: [{ id: 'standard', name: '', price: 21900 }],
     features: [
       'Stelaż ringu Darthub – ta sama konstrukcja co w gotowym ringu',

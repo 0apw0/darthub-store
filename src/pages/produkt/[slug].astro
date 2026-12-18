@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { PRODUCTS, SHOP_ONLY_PRODUCTS, HIDDEN_PRODUCTS, ACCESSORIES, formatPrice, findProduct, isBuyable, RING_SPECS, USB_HUB_NOTE } from '../../data/products.js';
+import { PRODUCTS, SHOP_ONLY_PRODUCTS, HIDDEN_PRODUCTS, ACCESSORIES, formatPrice, findProduct, isBuyable, RING_SPECS, USB_HUB_NOTE, CONSOLE_SPECS, CONSOLE_MOUNT_NOTE } from '../../data/products.js';
 import { SITE, VAT_NOTE } from '../../data/site.js';
 export function getStaticPaths() {
   return [
@@ -86,10 +86,12 @@ const jsonLd = {
       <div class="details">
         <div><h2>Opis</h2><p>{p.description}</p>
           <ul class="feat">{p.features.map((f) => <li>{f}</li>)}</ul>
+          {['pelny-zestaw', 'konsola'].includes(p.id) && <p><a class="btn ghost" href="/oprogramowanie">Zobacz ekrany i funkcje konsoli</a></p>}
           {SITE.installVideo && !['konsola', 'tarcza-blade-6'].includes(p.id) && <p><a class="btn ghost" href="/instrukcja-montazu">▶ Zobacz instrukcję montażu</a></p>}
           {SITE.installVideo && ['pelny-zestaw', 'ring-detekcyjny'].includes(p.id) && <p class="note">{USB_HUB_NOTE}</p>}</div>
         <div class="side">
           <div class="card box"><h3>W zestawie</h3><ul>{p.inBox.map((f) => <li>{f}</li>)}</ul></div>
+          {['konsola', 'pelny-zestaw'].includes(p.id) && <div class="card box"><h3>Wymiary i montaż konsoli</h3><dl class="specs">{CONSOLE_SPECS.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl><p class="muted" style="margin:12px 0 0;font-size:.9rem">{CONSOLE_MOUNT_NOTE}</p></div>}
           {p.specs === 'ring' && <div class="card box"><h3>Wymiary ringu</h3><dl class="specs">{RING_SPECS.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl></div>}
         </div>
       </div>
