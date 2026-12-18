@@ -1,7 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
 import { SITE } from '../data/site.js';
-import { USB_HUB_NOTE } from '../data/products.js';
 function embed(url) {
   const m = String(url).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
   return m ? `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0` : '';
@@ -11,7 +10,6 @@ const src = file || embed(SITE.installVideo);
 ---
 <Page title="Instrukcja montażu ringu Darthub" description="Animacja krok po kroku: jak złożyć i zamontować ring detekcyjny Darthub oraz uruchomić stanowisko.">
   <p>Zobacz, jak zamontować ring detekcyjny na tarczy i uruchomić stanowisko. Montaż zajmuje zwykle kilkanaście minut.</p>
-  {src && <p class="note"><b>Uwaga:</b> {USB_HUB_NOTE}</p>}
   {file ? (
     <figure class="video-f">
       <div class="video"><video src={file} poster={file.replace(/\.mp4$/, '.jpg')} controls playsinline muted preload="metadata" width="1920" height="1080"></video></div>
