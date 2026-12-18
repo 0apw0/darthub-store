@@ -18,6 +18,7 @@ Ostatnia aktualizacja: 2026-12-18.
 - Teksty i lista zrzutów: `src/data/oprogramowanie.js`; zrzuty w `public/img/konsola-ui/`. Skrót na stronie głównej (`#oprogramowanie`), w opisach konsoli i pełnego zestawu, w FAQ i na `/dla-firm`.
 - Piszemy tylko o funkcjach, które konsola u klienta naprawdę ma. Sterowania z telefonu („pilot”) i wyzwań online **nie** ogłaszamy, dopóki właściciel nie powie, że są u klientów.
 - `/dla-firm#logo`: sekcja „Twoje logo na ekranie konsoli” z przykładami wymyślonych lokali (`LOGO_EXAMPLES`). Nigdy prawdziwe marki. Widoku na telewizor nie ogłaszamy, dopóki nie trafi do klientów.
+- (2026-12-18) Właściciel: **wszystkie zdjęcia produktów zastępujemy renderami** z modeli 3D (zestaw, konsola, ring, pub); zdjęcia od klientów zostają tylko w małej osobnej sekcji „Darthub u naszych klientów”. Zdjęcie tarczy Winmau zostaje. Zrzuty ekranu siedzą w renderze konsoli (`src/components/Konsola.astro`, `public/img/konsola-ui/ramka.webp`). Zmiany na stronie pokazane właścicielowi wgrywamy od razu (jego stała zgoda z 2026-12-18).
 - Film z działania interfejsu: `SOFTWARE_VIDEO` w `src/data/oprogramowanie.js` (pusty = sekcja ukryta).
 
 ## Wymiary ringu i hub USB (2026-12-16, wymiary poprawione 2026-12-18)
