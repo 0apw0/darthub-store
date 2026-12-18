@@ -18,10 +18,10 @@ export const RING_SPECS = [
 // Wymiary i montaż konsoli (strony konsoli i pełnego zestawu, FAQ). Zmierzone na modelu 3D.
 export const CONSOLE_SPECS = [
   ['Wymiary (szer. × wys. × gł.)', '23,3 × 43,7 × 4 cm'],
-  ['Montaż na ścianie', '2 wkręty M4 (otwory „dziurka od klucza”)'],
+  ['Montaż na ścianie', '2 wkręty M4, rozstaw 20,1 cm'],
   ['Montaż na uchwycie', 'VESA 100'],
 ];
-export const CONSOLE_MOUNT_NOTE = 'Konsolę zawieszasz na dwóch wkrętach M4 wkręconych w ścianę: z tyłu obudowy są dwa otwory typu „dziurka od klucza”, w które wchodzą łby wkrętów. Druga opcja to dowolny uchwyt VESA 100, np. ramię albo stojak.';
+export const CONSOLE_MOUNT_NOTE = 'Konsolę zawieszasz na dwóch wkrętach M4 wkręconych w ścianę: z tyłu obudowy są dwa otwory typu „dziurka od klucza”, w które wchodzą łby wkrętów (średnica łba do 7 mm). Wkręty wkręcasz poziomo, 20,1 cm od siebie; wypadają 18,4 cm nad dolną krawędzią konsoli. Druga opcja to dowolny uchwyt VESA 100, np. ramię albo stojak.';
 // Hub USB z filmu montażowego nie jest w zestawie (klienci pytali).
 export const USB_HUB_NOTE = 'Hub USB widoczny na filmie nie wchodzi w skład zestawu. W pełnym zestawie kamery podłączasz do konsoli. Sam ring podłączasz do komputera z 3 wolnymi portami USB albo przez własny hub USB.';
 
@@ -34,7 +34,7 @@ export const PRODUCTS = [
     seoTitle: 'Zestaw do automatycznego liczenia punktów – ring z LED i konsola z ekranem',
     short: 'Ring detekcyjny + konsola. Wszystko, czego potrzebujesz do automatycznego liczenia punktów.',
     badge: 'Najczęściej wybierany',
-    images: ['/img/zestaw.jpg', '/img/konsola.jpg', '/img/ring-laptop.jpg'],
+    images: ['/img/zestaw.jpg', '/img/zestaw-2.jpg', '/img/konsola.jpg', '/img/ring.jpg'],
     variants: [
       { id: 'zwykla', name: 'z konsolą standardową', price: 139900, ...STD('dotykowa') },
       { id: 'dotykowa', name: 'z konsolą dotykową', price: 199900 },
@@ -62,7 +62,7 @@ export const PRODUCTS = [
     seoTitle: 'Ring detekcyjny z oświetleniem LED do darta',
     short: 'Ring z 3 kamerami i oświetleniem LED – serce systemu automatycznego liczenia punktów Darthub.',
     badge: 'Oprogramowanie Darthub',
-    images: ['/img/ring-laptop.jpg', '/img/klienci/7.jpg'],
+    images: ['/img/ring.jpg', '/img/ring-kamera.jpg'],
     variants: [{ id: 'standard', name: '', price: 49900 }],
     features: [
       '3 kamery – rozpoznawanie rzutów z każdej strony tarczy',
@@ -82,7 +82,7 @@ export const PRODUCTS = [
     seoTitle: 'Konsola do darta z pionowym ekranem (tryb kiosk)',
     short: 'Ekran z głośnikiem do prowadzenia gry. Wersja standardowa lub dotykowa.',
     badge: '',
-    images: ['/img/konsola.jpg', '/img/konsola-zwykla.jpg'],
+    images: ['/img/konsola.jpg', '/img/konsola-bok.jpg', '/img/konsola-tyl.jpg', '/img/konsola-zwykla.jpg'],
     variants: [
       { id: 'zwykla', name: 'standardowa', price: 89900, ...STD('dotykowa') },
       { id: 'dotykowa', name: 'dotykowa', price: 150000 },

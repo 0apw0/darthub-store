@@ -22,7 +22,7 @@ Ostatnia aktualizacja: 2026-12-18.
 - Film z działania interfejsu: `SOFTWARE_VIDEO` w `src/data/oprogramowanie.js` (pusty = sekcja ukryta).
 
 ## Wymiary i montaż konsoli (2026-12-18)
-- Konsola: **23,3 × 43,7 × 4 cm** (z modelu 3D). Montaż: dwa wkręty M4 w ścianie (otwory „dziurka od klucza” z tyłu) albo uchwyt **VESA 100**. Dane w `CONSOLE_SPECS` / `CONSOLE_MOUNT_NOTE` w `src/data/products.js`.
+- Konsola: **23,3 × 43,7 × 4 cm** (z modelu 3D). Montaż: dwa wkręty M4 w ścianie (otwory „dziurka od klucza” z tyłu, rozstaw 20,1 cm w poziomie, 18,4 cm nad dolną krawędzią) albo uchwyt **VESA 100** (gwintu insertów nie podajemy, dopóki właściciel go nie potwierdzi). Dane w `CONSOLE_SPECS` / `CONSOLE_MOUNT_NOTE` w `src/data/products.js`.
 - Rendery wgrywamy dopiero po akceptacji właściciela: to, co skomentował, najpierw idzie do poprawki (2026-12-18).
 
 ## Wymiary ringu i hub USB (2026-12-16, wymiary poprawione 2026-12-18)
