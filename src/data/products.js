@@ -34,7 +34,7 @@ export const PRODUCTS = [
     seoTitle: 'Zestaw do automatycznego liczenia punktów – ring z LED i konsola z ekranem',
     short: 'Ring detekcyjny + konsola. Wszystko, czego potrzebujesz do automatycznego liczenia punktów.',
     badge: 'Najczęściej wybierany',
-    images: ['/img/zestaw.jpg', '/img/zestaw-2.jpg', '/img/konsola.jpg', '/img/ring.jpg'],
+    images: ['/img/zestaw.jpg', '/img/zestaw-2.jpg', '/img/konsola.jpg', '/img/ring-kamera.jpg'],
     variants: [
       { id: 'zwykla', name: 'z konsolą standardową', price: 139900, ...STD('dotykowa') },
       { id: 'dotykowa', name: 'z konsolą dotykową', price: 199900 },
