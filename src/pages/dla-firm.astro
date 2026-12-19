@@ -67,6 +67,54 @@ const perks = [
     </div>
   </section>
 
+  <section class="section" id="klub">
+    <div class="wrap">
+      <span class="badge">DartHub Klub</span>
+      <h2 style="margin-top:12px">Wszystkie konsole w lokalu z jednego telefonu</h2>
+      <p class="muted" style="max-width:44em">Panel DartHub Klub działa w przeglądarce na telefonie i komputerze. Widzisz w nim każdą konsolę na sali i zmieniasz ustawienia wszystkim naraz albo jednej wybranej. Obsługa nie chodzi od tarczy do tarczy z PIN-em.</p>
+      <div class="klub">
+        <div class="kpanel" aria-label="Przykładowy widok panelu DartHub Klub">
+          <div class="khead"><b>Pub Pod Lotką</b><span>6 konsol</span></div>
+          <div class="kgrp">Sala główna <span>zaznacz wszystkie</span></div>
+          <div class="kcards">
+            <div class="kc on"><i></i><b>Tor 1</b><small>Trwa gra</small></div>
+            <div class="kc on"><i></i><b>Tor 2</b><small>Trwa gra</small></div>
+            <div class="kc"><i></i><b>Tor 3</b><small>Wolna</small></div>
+            <div class="kc"><i></i><b>Tor 4</b><small>Wolna</small></div>
+          </div>
+          <div class="kgrp">Sala VIP</div>
+          <div class="kcards">
+            <div class="kc"><i></i><b>VIP 1</b><small>Wolna</small></div>
+            <div class="kc off"><i></i><b>VIP 2</b><small>Brak sieci</small></div>
+          </div>
+          <div class="kbar"><span>Zaznaczone: 4</span><span class="kset">Głośność 60%</span><span class="kset">Jasność</span><span class="kset">PIN obsługi</span></div>
+        </div>
+        <ul class="kpts">
+          <li><b>Cała sala jednym kliknięciem.</b> Głośność, jasność, język, jasny lub ciemny wygląd, PIN obsługi, ponowne uruchomienie gry albo konsoli.</li>
+          <li><b>Grupy konsol.</b> Ułóż tarcze w grupy, np. „Sala główna” i „Sala VIP”, i zmieniaj każdą grupę osobno.</li>
+          <li><b>Gra ma pierwszeństwo.</b> Zmiany, które uruchamiają grę ponownie, czekają, aż goście skończą mecz.</li>
+          <li><b>Konsola bez sieci niczego nie traci.</b> Zmiana czeka i wchodzi, gdy konsola wróci do sieci.</li>
+          <li><b>Na stałe.</b> Konsola zostaje w Twoim klubie także po aktualizacjach i resecie.</li>
+        </ul>
+      </div>
+
+      <div class="card soon">
+        <div>
+          <span class="badge wk">Wkrótce</span>
+          <h3>Turniej na kilku tarczach naraz</h3>
+          <p class="muted">Organizator ustawia turniej raz, w panelu klubu: wybiera tarcze, wpisuje graczy, system pucharowy albo każdy z każdym. Mecze same trafiają na wolne tarcze, na konsoli pojawia się „Twój mecz na tym torze”, a wynik sam wraca do drabinki. Nikt nie biega z kartką. Dziś konsola prowadzi turniej z drabinką na jednej tarczy, wersję na całą salę przygotowujemy.</p>
+        </div>
+        <div class="tmock" aria-hidden="true">
+          <div class="tb"><b>Tor 1</b><span class="p">Ania – Kasia</span></div>
+          <div class="tb"><b>Tor 2</b><span class="p">Marek – Tomek</span></div>
+          <div class="tb"><b>Tor 3</b><span class="w">Ola – Piotr</span></div>
+          <div class="tb"><b>VIP</b><span class="w">Kuba – Bartek</span></div>
+          <div class="tq">Następny: Ewa – Zosia → pierwsza wolna tarcza</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section alt" id="pakiety">
     <div class="wrap">
       <h2>Gotowe pakiety pod klucz</h2>
@@ -167,6 +215,32 @@ const perks = [
 @media(max-width:600px){.logos{gap:12px}.logos figcaption{font-size:.8rem}}
 .pub2f{margin:24px 0 0}.pub2f figcaption{font-size:.8rem;margin-top:6px}
 .pub2{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:20px;background:#120c08}
+.klub{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;margin-top:28px}
+@media(max-width:860px){.klub{grid-template-columns:1fr;gap:20px}}
+.kpanel{background:#0d182b;border:1px solid #243656;border-radius:20px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.khead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.khead span{color:var(--muted);font-size:.85rem}
+.kgrp{font-size:.8rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:12px 0 8px;display:flex;justify-content:space-between}.kgrp span{text-transform:none;letter-spacing:0;color:var(--blue2)}
+.kcards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:480px){.kcards{grid-template-columns:repeat(2,1fr)}}
+.kc{background:#121f36;border:1.5px solid #243656;border-radius:12px;padding:10px;display:grid;gap:2px;position:relative}
+.kc i{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:#3ecf8e}
+.kc small{color:var(--muted);font-size:.75rem}
+.kc.on{border-color:#477ccb;box-shadow:0 0 0 1px #477ccb}.kc.on small{color:#6a9be6}
+.kc.off i{background:#f2b441}.kc.off small{color:#f2b441}
+.kbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #243656;font-size:.8rem}
+.kbar>span:first-child{color:var(--muted);margin-right:4px}
+.kset{background:#477ccb;color:#fff;border-radius:999px;padding:4px 10px;font-weight:600}
+.kpts{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.kpts li{padding-left:18px;position:relative;color:var(--muted)}.kpts li b{color:var(--text)}
+.kpts li:before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--blue2)}
+.soon{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;padding:26px;margin-top:36px;border-style:dashed}
+@media(max-width:860px){.soon{grid-template-columns:1fr}}
+.soon h3{margin:10px 0 8px}.soon p{margin:0}
+.badge.wk{background:rgba(242,180,65,.15);color:#f2b441;border-color:rgba(242,180,65,.4)}
+.tmock{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tb{background:#121f36;border:1px solid #243656;border-radius:10px;padding:10px;display:grid;gap:2px;font-size:.85rem}
+.tb .p{color:#6a9be6}.tb .w{color:#3ecf8e}
+.tq{grid-column:1/-1;font-size:.8rem;color:var(--muted);padding:8px 10px;border:1px dashed #243656;border-radius:10px}
 .perks{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:24px}
 .perk{padding:24px}.perk svg{color:var(--blue2);margin-bottom:12px}.perk p{margin:0}
 .pkgs{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:24px;align-items:stretch}
