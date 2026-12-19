@@ -73,3 +73,6 @@ A push to GitHub (`main`) also triggers a new deployment.
 - **Google Analytics 4** (po zgodzie z banera): wpisz identyfikator `G-...` w `GA_ID` w `src/data/site.js`. Pusty = brak GA i brak banera.
 - Lejek: `select_item` → `view_item` → `add_to_cart` → `view_cart` → `begin_checkout` → `purchase`, plus `generate_lead` (formularze).
 - Zakup liczony przez serwer po webhooku Stripe, jeśli w Cloudflare jest zmienna `GA_API_SECRET` (GA4 → Strumienie danych → Klucze tajne interfejsu Measurement Protocol). Bez niej zakup wysyła strona `/zamowienie/sukces`.
+- **Własne statystyki (bez cookies)**: `src/scripts/ruch.js` → `darthubpl.com/ruch` (Worker panelu, repo darthub-console). Wyniki w `darthubpl.com/panel#strona`. Test kodów w płatności: `node tests/checkout-kod.test.mjs`.
+- **Kody twórców**: dodaje się je w panelu (`#strona`); link `darthubpl.com/kod/<kod>`. Checkout sprawdza kod w `https://dane.darthubpl.com/v1/kod/<KOD>` (zmienna `KOD_API` tylko do testów).
+- **Google Ads**: `ADS_ID` + `ADS_LABELS` w `src/data/site.js`. **Google Merchant**: `https://darthubpl.com/google-merchant.xml`.

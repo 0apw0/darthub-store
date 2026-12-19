@@ -22,6 +22,7 @@ export async function gaPurchase(env, s) {
     engagement_time_msec: 1,
   };
   if (m.ga_sid) params.session_id = m.ga_sid;
+  if (m.kod) params.coupon = m.kod;
   try {
     const url = `https://region1.google-analytics.com/mp/collect?measurement_id=${encodeURIComponent(GA_ID)}&api_secret=${encodeURIComponent(env.GA_API_SECRET)}`;
     const r = await fetch(url, { method: 'POST', body: JSON.stringify({ client_id: m.ga_cid, events: [{ name: 'purchase', params }] }) });

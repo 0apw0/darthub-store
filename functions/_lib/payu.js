@@ -103,7 +103,7 @@ export async function createPayuOrder(env, { nr, c, buyer, origin, customerIp })
       },
     },
     products: [
-      ...c.lines.map((l) => ({ name: l.name.slice(0, 255), unitPrice: String(l.v.price), quantity: String(l.qty) })),
+      ...c.lines.map((l) => ({ name: l.name.slice(0, 255), unitPrice: String(l.unit ?? l.v.price), quantity: String(l.qty) })),
       { name: `Dostawa: ${c.shipName}`, unitPrice: String(c.ship.price), quantity: '1' },
     ],
   };

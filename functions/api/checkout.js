@@ -1,6 +1,6 @@
 import { stripe } from '../_lib/stripe.js';
 import { gaServerMode } from '../_lib/ga.js';
-import { json, orderNumber, parseCheckout } from '../_lib/order.js';
+import { applyKod, json, orderNumber, parseCheckout } from '../_lib/order.js';
 import { payuAllowed, createPayuOrder, parseBuyer } from '../_lib/payu.js';
 
 // Jeden endpoint, dwie bramki: body.method === 'payu' → PayU (BLIK, przelewy, karty, Apple/Google Pay),
@@ -11,6 +11,8 @@ export async function onRequestPost({ request, env }) {
 
   const c = parseCheckout(body);
   if (c.error) return json({ error: c.error }, 400);
+  const k = await applyKod(env, c, body.kod);
+  if (k) return json(k, k.kod === false ? 400 : 502);
 
   const origin = env.SITE_URL || new URL(request.url).origin;
   const nr = orderNumber();
@@ -33,7 +35,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   if (!env.STRIPE_SECRET_KEY) return json({ error: 'Płatności nie są jeszcze skonfigurowane.' }, 500);
-  const { lines, delivery, paczkomat, ship, shipName, gaCid, gaSid, gaItems, summary } = c;
+  const { lines, delivery, paczkomat, ship, shipName, gaCid, gaSid, gaItems, summary, kod, discount, zrodlo } = c;
 
   const params = {
     mode: 'payment',
@@ -41,13 +43,13 @@ export async function onRequestPost({ request, env }) {
     client_reference_id: nr,
     success_url: `${origin}/zamowienie/sukces?nr=${nr}`,
     cancel_url: `${origin}/koszyk`,
-    line_items: lines.map(({ p, v, qty }) => ({
+    line_items: lines.map(({ p, v, qty, unit, name }) => ({
       quantity: qty,
       price_data: {
         currency: 'pln',
-        unit_amount: v.price,
+        unit_amount: unit,
         product_data: {
-          name: v.name ? `${p.name} – ${v.name}` : p.name,
+          name,
           images: p.images[0] ? [origin + p.images[0]] : undefined,
           metadata: { product_id: p.id, variant_id: v.id },
         },
@@ -69,7 +71,8 @@ export async function onRequestPost({ request, env }) {
       { key: 'firma', label: { type: 'custom', custom: 'Nazwa firmy do faktury (opcjonalnie)' }, type: 'text', optional: true, text: { maximum_length: 120 } },
       { key: 'nip', label: { type: 'custom', custom: 'NIP do faktury (opcjonalnie)' }, type: 'text', optional: true, text: { maximum_length: 20 } },
     ],
-    metadata: { order_number: nr, delivery, paczkomat, summary: summary.slice(0, 480), ga_cid: gaCid, ga_sid: gaSid, ga_items: gaItems },
+    metadata: { order_number: nr, delivery, paczkomat, summary: summary.slice(0, 480), ga_cid: gaCid, ga_sid: gaSid, ga_items: gaItems,
+      kod, rabat: discount ? String(discount) : '', zrodlo },
     payment_intent_data: { description: `Zamówienie ${nr}`, metadata: { order_number: nr, delivery, paczkomat } },
     custom_text: {
       submit: { message: delivery === 'paczkomat' ? `Paczka trafi do paczkomatu ${paczkomat}. Telefon jest potrzebny do powiadomienia SMS od InPost.` : 'Paczkę dostarczy kurier InPost na podany adres.' },

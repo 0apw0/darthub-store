@@ -66,6 +66,13 @@ export const B2B_PACKAGES = [
 // wtedy zakup liczy serwer po potwierdzeniu płatności przez Stripe.
 export const GA_ID = 'G-EHLB6G04P2';
 
+// Google Ads – identyfikator konta konwersji (publiczny, np. 'AW-123456789') i etykiety konwersji z Google Ads
+// (Cele → Konwersje → konwersja → Skonfiguruj tag → „Etykieta konwersji”). Pusty = strona nie wysyła nic do Google Ads.
+// Działa tylko po zgodzie z banera cookies (baner wspomina wtedy o pomiarze reklam). Zamiast etykiet można też w Google
+// Ads zaimportować zdarzenia GA4 (purchase, generate_lead) – wtedy ADS_ID zostaje puste.
+export const ADS_ID = '';
+export const ADS_LABELS = { purchase: '', lead: '' };
+
 // PayU (BLIK, szybkie przelewy, karty, Apple/Google Pay). false = na stronie produkcyjnej PayU jest ukryte,
 // nawet jeśli klucze są już w Cloudflare (konto PayU czeka na aktywację). Sandbox (PAYU_SANDBOX=1) działa zawsze.
 // Po aktywacji konta zmień na true – pokażą się opcja w koszyku i teksty o BLIK.

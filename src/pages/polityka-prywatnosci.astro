@@ -1,6 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
-import { SITE, GA_ID, PAYU_ON_SITE } from '../data/site.js';
+import { SITE, GA_ID, ADS_ID, PAYU_ON_SITE } from '../data/site.js';
 ---
 <Page title="Polityka prywatności">
   <h2>Administrator danych</h2>
@@ -15,7 +15,8 @@ import { SITE, GA_ID, PAYU_ON_SITE } from '../data/site.js';
     <li><b>Ustalenie, dochodzenie lub obrona roszczeń</b>. Podstawa: art. 6 ust. 1 lit. f RODO. Okres: do przedawnienia roszczeń (co do zasady 6 lat, dla roszczeń z umowy sprzedaży – 2 lata, licząc do końca roku kalendarzowego).</li>
     <li><b>Odpowiedź na zapytanie z formularza dla firm</b> (nazwa lokalu, miasto, dane kontaktowe). Podstawa: art. 6 ust. 1 lit. b i f RODO. Okres: do zakończenia rozmów, maksymalnie 12 miesięcy od ostatniego kontaktu.</li>
     <li><b>Odpowiedź na wiadomość z formularza kontaktowego lub e-mail</b> (imię, dane kontaktowe, treść i ewentualny załącznik). Podstawa: art. 6 ust. 1 lit. f RODO. Okres: do zakończenia korespondencji, maksymalnie 12 miesięcy od ostatniego kontaktu.</li>
-    {GA_ID && <li><b>Statystyki Google Analytics</b> – tylko po Twojej zgodzie (art. 6 ust. 1 lit. a RODO), do czasu jej wycofania; szczegóły niżej.</li>}
+    <li><b>Własne statystyki odwiedzin i skuteczności reklam</b> (bez plików cookies: które strony i produkty są oglądane, skąd przychodzą odwiedzający, ile osób dodaje produkty do koszyka i kupuje, z którego linku lub kodu twórcy przyszło zamówienie). Podstawa: art. 6 ust. 1 lit. f RODO (nasz prawnie uzasadniony interes: rozwój sklepu i rozliczanie współpracy z twórcami). Okres: pojedyncze zdarzenia do 13 miesięcy, potem tylko liczby zbiorcze; szczegóły niżej.</li>
+    {GA_ID && <li><b>Statystyki Google Analytics{ADS_ID && ' i pomiar reklam Google Ads'}</b> – tylko po Twojej zgodzie (art. 6 ust. 1 lit. a RODO), do czasu jej wycofania; szczegóły niżej.</li>}
   </ul>
   <p>Podanie danych jest dobrowolne, ale bez danych potrzebnych do zamówienia (imię i nazwisko, adres, e-mail, telefon) nie możemy go zrealizować. Nie podejmujemy wobec Ciebie decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, w tym profilowania.</p>
 
@@ -25,8 +26,8 @@ import { SITE, GA_ID, PAYU_ON_SITE } from '../data/site.js';
     {PAYU_ON_SITE && <li><b>PayU S.A.</b> z siedzibą w Poznaniu, ul. Grunwaldzka 186, 60-166 Poznań (KRS 0000274399, NIP 7792308495) – jeśli płacisz przez PayU, przekazujemy PayU dane potrzebne do obsługi płatności (imię i nazwisko, e-mail, telefon, adres, numer i kwota zamówienia). PayU jest odrębnym administratorem danych w zakresie realizacji płatności; zasady opisuje polityka prywatności na stronie <a href="https://poland.payu.com/" target="_blank" rel="noopener">poland.payu.com</a>.</li>}
     <li><b>Stripe Payments Europe Ltd.</b> (Dublin, Irlandia) – jeśli płacisz kartą, Apple Pay lub Google Pay przez Stripe; Stripe jest odrębnym administratorem danych w zakresie płatności.</li>
     <li><b>InPost sp. z o.o.</b> (Kraków) – dostawa paczki (imię i nazwisko, telefon, e-mail, adres lub kod paczkomatu).</li>
-    <li><b>Cloudflare, Inc.</b> (hosting strony i anonimowe statystyki odwiedzin) oraz <b>Resend</b> i <b>Google</b> (dostawcy poczty e-mail używani do wysyłki potwierdzeń i korespondencji) – jako podmioty przetwarzające dane na nasze zlecenie.</li>
-    {GA_ID && <li><b>Google Ireland Ltd.</b> (Google Analytics – tylko po Twojej zgodzie).</li>}
+    <li><b>Cloudflare, Inc.</b> (hosting strony, nasze własne statystyki odwiedzin przechowywane w Unii Europejskiej i anonimowe statystyki Cloudflare) oraz <b>Resend</b> i <b>Google</b> (dostawcy poczty e-mail używani do wysyłki potwierdzeń i korespondencji) – jako podmioty przetwarzające dane na nasze zlecenie.</li>
+    {GA_ID && <li><b>Google Ireland Ltd.</b> (Google Analytics{ADS_ID && ' i Google Ads'} – tylko po Twojej zgodzie).</li>}
     <li>Biuro rachunkowe, jeśli z niego korzystamy, oraz organy publiczne, gdy wymagają tego przepisy.</li>
   </ul>
   <p>Część tych firm może przetwarzać dane poza Europejskim Obszarem Gospodarczym (np. w USA) na podstawie decyzji Komisji Europejskiej (EU-U.S. Data Privacy Framework) lub standardowych klauzul umownych zatwierdzonych przez Komisję Europejską.</p>
@@ -46,10 +47,14 @@ import { SITE, GA_ID, PAYU_ON_SITE } from '../data/site.js';
   <p><b>Jak skorzystać z praw:</b> napisz na <a href={`mailto:${SITE.email}`}>{SITE.email}</a> lub na adres {SITE.address}. Odpowiemy w ciągu miesiąca. Możemy poprosić o informacje potrzebne do potwierdzenia, że wniosek składasz Ty (np. numer zamówienia).</p>
 
   <h2 id="cookies">Pliki cookies i statystyki</h2>
-  <p>Zawartość koszyka zapisujemy w pamięci Twojej przeglądarki (localStorage). Podczas płatności {PAYU_ON_SITE ? 'PayU i Stripe mogą' : 'Stripe może'} używać własnych plików niezbędnych do bezpieczeństwa transakcji. Nie używamy cookies reklamowych.</p>
+  <p>Zawartość koszyka zapisujemy w pamięci Twojej przeglądarki (localStorage). Podczas płatności {PAYU_ON_SITE ? 'PayU i Stripe mogą' : 'Stripe może'} używać własnych plików niezbędnych do bezpieczeństwa transakcji. {ADS_ID ? 'Cookies reklamowe Google Ads (tylko pomiar konwersji, bez personalizacji) działają wyłącznie po Twojej zgodzie.' : 'Nie używamy cookies reklamowych.'}</p>
   <p><b>Statystyki bez cookies.</b> Cloudflare Web Analytics liczy odwiedziny w sposób zbiorczy, bez plików cookies i bez identyfikowania Cię jako osoby (np. liczba odsłon, kraj, źródło wejścia).</p>
+  <p id="statystyki"><b>Nasze własne statystyki (bez cookies).</b> Przy każdej odsłonie i każdym kroku w sklepie (obejrzenie produktu, dodanie do koszyka, przejście do płatności, zakup, wysłanie formularza) Twoja przeglądarka wysyła na nasz serwer krótką informację: adres strony, stronę, z której przyszedłeś, tagi kampanii z linku (np. <code>utm_source</code>), kod twórcy, informację, że wejście było z reklamy Google lub Facebooka (bez samego identyfikatora kliknięcia), rodzaj urządzenia i kraj (ustalany z adresu IP). Nie zapisujemy niczego w Twojej przeglądarce i nie przechowujemy adresu IP: żeby policzyć osoby, a nie odsłony, serwer tworzy jednorazowy skrót z adresu IP, przeglądarki i losowej wartości zmienianej codziennie; tę wartość kasujemy po 2 dniach, więc skrótu nie da się powiązać z Tobą ani z Twoimi wizytami w inne dni. Źródło wizyty (np. „google / reklama”, „kod twórcy”) zapisujemy też w zamówieniu, żeby wiedzieć, która reklama lub który twórca przyprowadził kupującego. Dane leżą na serwerach Cloudflare w Unii Europejskiej; pojedyncze zdarzenia usuwamy po 13 miesiącach, liczby zbiorcze (np. „120 odwiedzin z Google 3 stycznia”) zostają. Możesz wnieść sprzeciw (napisz do nas) albo włączyć w przeglądarce blokowanie śledzenia.</p>
+  <p id="kody"><b>Kody twórców.</b> Jeśli wejdziesz z linku twórcy (np. <code>darthubpl.com/kod/…</code>) albo wpiszesz kod rabatowy, zapamiętujemy ten kod w pamięci przeglądarki razem z koszykiem (do 30 dni), żeby rabat działał przy zamówieniu. Kod zapisujemy w zamówieniu. Twórcy przekazujemy tylko liczbę i wartość zamówień z jego kodem, nigdy Twoje dane.</p>
   {GA_ID && <>
     <p><b>Google Analytics (tylko po zgodzie).</b> Jeśli klikniesz „Akceptuję” w banerze, używamy Google Analytics 4, żeby wiedzieć, skąd przychodzą odwiedzający, które produkty oglądają, ile osób dodaje produkty do koszyka i kończy zakup. Google zapisuje wtedy pliki cookies <code>_ga</code> i <code>_ga_*</code> (do 14 miesięcy). Podstawa prawna: Twoja zgoda (art. 6 ust. 1 lit. a RODO). Funkcje reklamowe i Google Signals są wyłączone. Dane mogą trafiać do USA na podstawie EU-U.S. Data Privacy Framework. Po zakupie przekazujemy Google numer zamówienia, wartość i listę produktów, bez Twojego imienia, adresu ani e-maila.</p>
+    {ADS_ID && <p><b>Google Ads (tylko po zgodzie).</b> Po kliknięciu „Akceptuję” mierzymy też, czy zakup lub zapytanie przyszło z naszej reklamy w Google: Google zapisuje pliki cookies <code>_gcl_*</code> (do 90 dni) i dostaje informację o konwersji (numer zamówienia i wartość, bez Twoich danych osobowych). Personalizacja reklam jest wyłączona. Podstawa prawna: Twoja zgoda (art. 6 ust. 1 lit. a RODO).</p>}
+    <p>Jeśli zgodzisz się na cookies, zapamiętujemy też w przeglądarce (localStorage <code>darthub-zrodlo</code>, do 30 dni) źródło Twojej pierwszej wizyty, żeby zakup po kilku dniach liczył się dla reklamy lub twórcy, od którego przyszedłeś. Po wycofaniu zgody ten zapis nie jest używany.</p>
     <p>Zgodę możesz w każdej chwili wycofać przyciskiem <b>Ustawienia cookies</b> na dole strony. Bez zgody Google Analytics się nie uruchamia.</p>
   </>}
 </Page>

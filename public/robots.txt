@@ -2,5 +2,11 @@ User-agent: *
 Allow: /
 Disallow: /koszyk
 Disallow: /zamowienie/
+Disallow: /api/
+Disallow: /panel
+Disallow: /klub
+Disallow: /gra
+Disallow: /ruch
+Disallow: /kod/
 
 Sitemap: https://darthubpl.com/sitemap.xml
