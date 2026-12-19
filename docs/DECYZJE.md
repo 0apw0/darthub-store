@@ -96,3 +96,6 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 - Na /instrukcja-montazu jest animacja montażu ringu (plik `public/video/montaz-ringu.mp4`, 1080p, do 25 MB ze względu na limit Cloudflare Pages), zamiast filmu z YouTube. Decyzja właściciela.
 - Pod filmem zawsze podpis: „Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.”
 - `SITE.installVideo` przyjmuje plik .mp4 albo link do YouTube.
+
+## Konsola w barwach lokalu (2026-12-19)
+- Właściciel: przykładowe konsole na /dla-firm#logo mają pokazywać pełny motyw lokalu (logo + kolory), a nie samo logo, oraz reklamę tego, co można zamówić w lokalu (happy hour, danie, liga). Ekrany to makiety ekranu spoczynku z rankingiem dnia (`logo-*.webp`), lokale i oferty są wymyślone.
