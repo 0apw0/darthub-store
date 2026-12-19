@@ -9,6 +9,7 @@ export const SOFTWARE_VIDEO = '/video/pokaz-ekrany.mp4';
 
 // Skrót na stronę główną.
 export const HIGHLIGHTS = [
+  { t: '99,5% rzutów bez poprawki', d: 'U naszego klienta konsola policzyła ok. 3200 rzutów, a poprawić albo dopisać trzeba było tylko 15 lotek.' },
   { t: 'Aktualizacje same przez Wi-Fi', d: 'Konsola sama pobiera i instaluje nowe wersje. Nowe gry i dokładniejsze liczenie dostajesz za darmo.' },
   { t: 'Kilkanaście gier i treningów', d: 'X01, Cricket, Dookoła tarczy, Shanghai, Killer, Bob’s 27, trener zakończeń i inne. Także gra z botem.' },
   { t: 'Bez konta i abonamentu', d: 'Włączasz i grasz. Nie zakładasz konta, nie logujesz się i nic nie płacisz co miesiąc.' },

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { ACCURACY } from '../data/site.js';
 import Konsola from '../components/Konsola.astro';
 import { SECTIONS, BENEFITS, PUB, SOFTWARE_VIDEO, shot } from '../data/oprogramowanie.js';
 import { UPDATE, UPDATE_PUBLISHED } from '../data/aktualizacja.js';
@@ -25,6 +26,7 @@ const jsonLd = {
         <span class="badge">Własne oprogramowanie Darthub</span>
         <h1>Konsola, która z każdą aktualizacją <span class="blue">gra lepiej</span></h1>
         <p class="lead">Kilkanaście gier i treningów, statystyki każdego gracza i ekran, który czyta się z linii rzutu. Nowe wersje konsola pobiera sama przez Wi-Fi. Bez konta, bez logowania i bez abonamentu.</p>
+        <p class="acc"><b>{ACCURACY.pct}</b><span>rzutów policzonych bez żadnej poprawki<small>{ACCURACY.source}</small></span></p>
         <div class="cta">
           <a class="btn big" href="/produkt/pelny-zestaw">Zobacz pełny zestaw</a>
           <a class="btn ghost big" href="#aktualizacje">Jak działają aktualizacje</a>
@@ -122,6 +124,7 @@ const jsonLd = {
 </Base>
 
 <style>
+.acc{display:flex;gap:14px;align-items:center;margin:18px 0 0;max-width:36em}.acc b{font-size:2.4rem;line-height:1;color:var(--blue2)}.acc span{display:grid;gap:4px;font-weight:600}.acc small{font-weight:400;color:var(--muted);font-size:.8rem}
 .blue{color:var(--blue2)}
 .alt{background:var(--bg2)}
 .lead{font-size:1.12rem;color:var(--muted);max-width:38em}
