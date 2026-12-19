@@ -32,6 +32,13 @@ export const SHIPPING = {
 };
 
 // Komunikat podatkowy – JDG ze zwolnieniem z VAT. Nie używamy „netto” ani „+23% VAT”.
+// Skuteczność liczenia z telemetrii konsoli klienta (14–19.12.2026). Liczymy jako błąd każdą lotkę,
+// którą gracz poprawił („Popraw lotkę”) albo dopisał ręcznie: 15 z ok. 3190.
+export const ACCURACY = {
+  pct: '99,5%',
+  short: '99,5% rzutów policzonych bez żadnej poprawki',
+  source: 'Dane z konsoli naszego klienta: ok. 3200 rzutów w 6 dni grania (14–19.12.2026). Jako błąd liczymy każdą lotkę, którą gracz poprawił albo dopisał ręcznie.',
+};
 export const VAT_NOTE = 'Cena całkowita. Wystawiam fakturę (zwolnienie z VAT).';
 
 // Pakiety B2B na /dla-firm. price w złotych (np. 2499) albo null = „Wycena indywidualna”.

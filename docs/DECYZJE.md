@@ -123,3 +123,7 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 ## DartHub Klub na stronie dla firm (2026-12-19)
 - Właściciel: panel DartHub Klub (zdalne zarządzanie wszystkimi konsolami lokalu z telefonu lub komputera) to mocny argument dla lokali, ma być na /dla-firm (sekcja `#klub`). Opisujemy tylko to, co działa: ustawienia wszystkim naraz lub jednej (głośność, jasność, język, wygląd, PIN obsługi, ponowne uruchomienie), grupy konsol, zmiany czekają na koniec gry i na powrót sieci. Ceny panelu nie podajemy (nieustalona).
 - Turniej na kilku tarczach naraz NIE jest zbudowany: na stronie wyłącznie z etykietą „Wkrótce”. Usuń etykietę dopiero, gdy wejdzie do wydania dla klientów.
+
+## Skuteczność liczenia na stronie (2026-12-19)
+- Właściciel: statystyki skuteczności z konsol klientów mają być na stronie. Liczba w `ACCURACY` (`src/data/site.js`), pokazana na stronie głównej (nagłówek, „Oprogramowanie”, porównanie z przypisem), na stronach produktów z ringiem/konsolą i w nagłówku /oprogramowanie.
+- Wartość: 99,5% = konsola klienta 14–19.12.2026, ok. 3190 rzutów, 5 poprawionych + 10 dopisanych ręcznie lotek (bez dopisanych byłoby 99,8%). Podajemy wariant ostrożniejszy i zawsze ze źródłem. To nie jest pomiar laboratoryjny: liczymy tylko to, co gracz poprawił. Przy nowych danych aktualizuj liczbę i datę w jednym miejscu.

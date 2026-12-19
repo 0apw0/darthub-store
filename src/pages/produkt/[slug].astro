@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { PRODUCTS, SHOP_ONLY_PRODUCTS, HIDDEN_PRODUCTS, ACCESSORIES, formatPrice, findProduct, isBuyable, RING_SPECS, CONSOLE_SPECS, CONSOLE_MOUNT_NOTE, PROMO, promoShown, promoPrice, lowest30 } from '../../data/products.js';
 import Cena from '../../components/Cena.astro';
-import { SITE, VAT_NOTE, SHIPPING } from '../../data/site.js';
+import { ACCURACY, SITE, VAT_NOTE, SHIPPING } from '../../data/site.js';
 export function getStaticPaths() {
   return [
     ...PRODUCTS.map((p) => ({ params: { slug: p.id }, props: { p } })),
@@ -116,6 +116,7 @@ const jsonLd = [{
             {p.brand
               ? <li><span>✅</span><div><b>Oryginalny produkt {p.brand}</b><br />Pomogę dobrać i zamontować z ringiem Darthub</div></li>
               : <li><span>🇵🇱</span><div><b>Polska produkcja</b><br />Bezpośrednie wsparcie techniczne od twórcy</div></li>}
+            {!p.brand && <li><span>🎯</span><div><b>{ACCURACY.short}</b><br />U klienta: ok. 3200 rzutów, 15 lotek do poprawy</div></li>}
             {!p.brand && <li><span>🛡️</span><div><b>12 miesięcy gwarancji Darthub</b><br />Naprawa lub wymiana, przesyłka na nasz koszt · <a href="/zwroty">szczegóły</a></div></li>}
             <li><span>🚚</span><div><b>Szybka wysyłka</b><br />InPost Paczkomat lub kurier, 1–5 dni robocze (20 zł)</div></li>
             <li><span>💳</span><div><b>Wygodne płatności</b><br />Karta, Apple Pay, Google Pay</div></li>
