@@ -12,7 +12,8 @@ export function getStaticPaths() {
 }
 const { p } = Astro.props;
 const XSELL = [...(p.id !== 'tarcza-blade-6' ? [findProduct('tarcza-blade-6')] : []), ...ACCESSORIES];
-const v0 = p.variants[0];
+// domyślnie zaznaczona wersja polecana (dotykowa), inaczej pierwsza
+const v0 = p.variants.find((v) => v.recommended && isBuyable(v)) || p.variants[0];
 // Promocja (PROMO w products.js): cena przekreślona + promocyjna + najniższa cena z 30 dni (Omnibus).
 const pp = (v) => (promoShown() ? promoPrice(p, v) : null);
 const priceHtml = (v) => (pp(v) ? `<s class="cena-old">${formatPrice(v.price)}</s> <span class="cena-new">${formatPrice(pp(v))}</span>` : formatPrice(v.price));
@@ -99,8 +100,8 @@ const jsonLd = [{
               <legend>{p.id === 'pelny-zestaw' ? 'Wybierz wersję' : 'Wersja konsoli'}</legend>
               {p.variants.map((v, i) => (
                 <label class="var">
-                  <input type="radio" name="variant" value={v.id} data-price={priceHtml(v)} data-omni={omni(v)} checked={i === 0} />
-                  <span><b>{v.name.charAt(0).toUpperCase() + v.name.slice(1)}</b><em set:html={priceHtml(v)} /></span>
+                  <input type="radio" name="variant" value={v.id} data-price={priceHtml(v)} data-omni={omni(v)} checked={v === v0} />
+                  <span><b>{v.name.charAt(0).toUpperCase() + v.name.slice(1)}{v.recommended && <i class="rec">Polecana</i>}</b><em set:html={priceHtml(v)} /></span>
                 </label>
               ))}
             </fieldset>
@@ -240,6 +241,7 @@ const jsonLd = [{
 .buy .btn{flex:1;min-width:0;white-space:nowrap}
 .askbuy{margin:10px 0 0;font-size:.92rem;color:var(--muted)}.askbuy a{font-weight:600;white-space:nowrap}
 .added{margin-top:14px;color:var(--ok)}
+.rec{font-style:normal;font-size:.72rem;font-weight:600;background:rgba(63,130,220,.18);color:var(--blue2);border-radius:999px;padding:.15em .7em;margin-left:8px;vertical-align:2px;white-space:nowrap}
 .omni{color:var(--muted);font-size:.85rem;margin:-10px 0 10px}
 .promo-box{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;background:rgba(255,77,77,.1);border:1px solid rgba(255,107,107,.45);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:.95rem}
 .promo-box>b{color:#ff8a8a}

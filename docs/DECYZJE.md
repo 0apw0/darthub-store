@@ -48,7 +48,8 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 - **Wersja DIY** jest widoczna **tylko na liście /sklep** (`SHOP_ONLY_PRODUCTS`). Nie dodawaj jej na stronę główną, do FAQ ani do linków krzyżowych.
 
 ## Promocja świąteczna (2026-12-19)
-- Właściciel: tylko pełny zestaw **z tarczą** 100 zł taniej od zwykłej ceny (standardowa 1999 zamiast 2099, dotykowa 2599 zamiast 2699), do **31.12.2026 23:59**. Pozostałe wersje, ring, konsola, tarcza i DIY bez promocji.
+- Właściciel: promocja tylko na **konsolę dotykową**, 100 zł taniej od zwykłej ceny: pełny zestaw dotykowy 1899 zamiast 1999, z tarczą 2599 zamiast 2699, sama konsola dotykowa 1400 zamiast 1500, do **31.12.2026 23:59**. Wersje standardowe, ring, tarcza i DIY bez promocji.
+- (2026-12-19) Właściciel: **zachęcamy do konsoli dotykowej**, zniechęcamy do standardowej. Wersje dotykowe mają plakietkę „Polecana” i są zaznaczone od razu na stronie produktu (`recommended: true` w `products.js`).
 - Konfiguracja: `PROMO` w `src/data/products.js`. Po końcu strona i serwer same wracają do zwykłych cen; licznik na pasku jest prawdziwy.
 - **Nigdy nie podnosimy ceny przed promocją**, żeby „udawać” obniżkę (dyrektywa Omnibus, UOKiK). Przy promocji pokazujemy najniższą cenę z 30 dni przed obniżką. Po końcu nie włączamy od razu tej samej promocji.
 - Kody twórców nie sumują się z promocją: klient dostaje korzystniejszą cenę (`kodStacks: false`).
