@@ -42,7 +42,8 @@ const jsonLd = {
     <section class="section alt">
       <div class="wrap vid">
         <h2>Zobacz, jak to działa</h2>
-        <video src={SOFTWARE_VIDEO} poster={shot('gra-ciemna')} controls playsinline preload="none"></video>
+        <video class="loopvid" src={SOFTWARE_VIDEO} poster={SOFTWARE_VIDEO.replace(/\.mp4$/, '.jpg')} autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Ekrany konsoli Darthub: wybór gry, treningi i mecz 501"></video>
+        <p class="muted" style="font-size:.85rem;margin-top:8px">Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.</p>
       </div>
     </section>
   )}
@@ -157,7 +158,7 @@ const jsonLd = {
 .scr.tv{border-radius:12px;border-width:8px}
 .final{text-align:center}
 .vid{text-align:center}
-.vid video{width:min(360px,100%);border-radius:18px;border:6px solid #0c0d0f;margin-top:16px}
+.vid video{display:block;width:min(960px,100%);height:auto;aspect-ratio:16/9;margin:16px auto 0;border-radius:20px;background:#120c08;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 @media(max-width:860px){
   .sw-hero-in,.row{grid-template-columns:1fr;gap:28px}
   .row.flip .txt{order:0}

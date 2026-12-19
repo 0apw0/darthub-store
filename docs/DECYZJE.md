@@ -99,3 +99,6 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 
 ## Konsola w barwach lokalu (2026-12-19)
 - Właściciel: przykładowe konsole na /dla-firm#logo mają pokazywać pełny motyw lokalu (logo + kolory), a nie samo logo, oraz reklamę tego, co można zamówić w lokalu (happy hour, danie, liga). Ekrany to makiety ekranu spoczynku z rankingiem dnia (`logo-*.webp`), lokale i oferty są wymyślone.
+
+## Ruchome przebitki z filmu pokazowego (2026-12-19)
+- Właściciel zatwierdził film pokazowy 1080p (`/mnt/project-files/animacja-produktu/final/film-pokazowy-1080p.mp4`) na stronę jako krótkie pętle, nie cały film wszędzie. Pętle (bez dźwięku, autoplay, bez paska podpisów z filmu, 1280×720, 1–2 MB) w `public/video/pokaz-*.mp4` z kadrem `*.jpg`: nagłówek strony głównej (ring zapala się + obrót wokół zestawu), /oprogramowanie „Zobacz, jak to działa” (ekrany konsoli), /dla-firm nad pakietami (telewizor przy tarczy + pub z dwoma stanowiskami). Pod każdą: „Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.” Przy „ogranicz ruch” w systemie pętle stoją; poza ekranem są pauzowane.

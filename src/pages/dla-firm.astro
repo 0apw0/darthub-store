@@ -71,7 +71,7 @@ const perks = [
     <div class="wrap">
       <h2>Gotowe pakiety pod klucz</h2>
       <p class="muted">Wyposażenie strefy rozrywki w hotelu, pubie czy klubie – dostarczamy komplet, Ty wieszasz i włączasz.</p>
-      <img class="pub2" src="/img/pub-2.jpg" alt="Dwa stanowiska do darta Darthub obok siebie w pubie, nad każdą tarczą ekran z wynikiem" width="1600" height="900" loading="lazy" />
+      <figure class="pub2f"><video class="pub2 loopvid" src="/video/pokaz-pub.mp4" poster="/video/pokaz-pub.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Dwa stanowiska Darthub w pubie, nad każdą tarczą telewizor z wynikiem"></video><figcaption class="muted">Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.</figcaption></figure>
       <div class="pkgs">
         {B2B_PACKAGES.map((p) => (
           <article class:list={['card pkg', { featured: p.featured }]}>
@@ -164,7 +164,8 @@ const perks = [
 .logos figure{margin:0}
 .logos figcaption{text-align:center;margin-top:12px;font-weight:600}
 @media(max-width:600px){.logos{gap:12px}.logos figcaption{font-size:.8rem}}
-.pub2{width:100%;height:auto;border-radius:20px;margin-top:24px}
+.pub2f{margin:24px 0 0}.pub2f figcaption{font-size:.8rem;margin-top:6px}
+.pub2{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:20px;background:#120c08}
 .perks{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:24px}
 .perk{padding:24px}.perk svg{color:var(--blue2);margin-bottom:12px}.perk p{margin:0}
 .pkgs{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:24px;align-items:stretch}
