@@ -6,21 +6,21 @@
 // Puste pola (sha256, changelog, pdf, zdjęcia, poprzednie wersje) są po prostu ukryte.
 export const UPDATE = {
   label: '1.6', // oznaczenie dla klienta, np. '1.6'
-  version: '2026.12.18.2', // numer, który widać na konsoli, np. '2026.12.10'
-  date: '18.12.2026', // data wydania, np. '10.12.2026'
-  fileName: 'DartHub-aktualizacja-2026.12.18.2.zip', // np. 'DartHub-aktualizacja-2026.12.10.zip'
+  version: '2026.12.19', // numer, który widać na konsoli, np. '2026.12.10'
+  date: '19.12.2026', // data wydania, np. '10.12.2026'
+  fileName: 'DartHub-aktualizacja-2026.12.19.zip', // np. 'DartHub-aktualizacja-2026.12.10.zip'
   size: 'ok. 1,6 GB', // np. 'ok. 2 GB'
   // Pliki wysyłasz na Cloudflare R2 (bucket darthub-pobierz) skryptem ~/darthub-aktualizacja/wyslij.sh.
-  url: 'https://pobierz.darthubpl.com/DartHub-aktualizacja-2026.12.18.2.zip', // bezpośredni link do pliku ZIP (serwer obsługujący ~2 GB, bez stron pośrednich)
-  sha256: '22da53b0d322d84dfe5e06af97d3028ec2aecd231452dee8c425060b26090e3d', // suma kontrolna SHA-256 pliku ZIP
+  url: 'https://pobierz.darthubpl.com/DartHub-aktualizacja-2026.12.19.zip', // bezpośredni link do pliku ZIP (serwer obsługujący ~2 GB, bez stron pośrednich)
+  sha256: 'af14e0338b901536db6dd638d8b827300260e657565495e8db9375222bf6a90a', // suma kontrolna SHA-256 pliku ZIP
   pdf: '', // opcjonalnie: link do instrukcji w PDF
   // „Co nowego” – 3–6 krótkich punktów językiem klienta.
   changelog: [
-    'Szybka kalibracja: trwa około 20 sekund, a gdy coś się nie zgadza, konsola sama przechodzi na dokładną.',
-    'Konsola sama odczytuje pole 20, a po kalibracji pokazuje siatkę na obrazie z każdej kamery do sprawdzenia.',
-    'Można wrócić do poprzedniej kalibracji, a poświata LED przy polach double nie przeszkadza już w kalibracji.',
-    'Klub online: ustawienia konsoli z telefonu lub komputera po sparowaniu kodem.',
-    'Poprawki w grze: komunikat „Brakuje lotek” i „Lotki wyjęte”, bardziej zwarte ustawienia.',
+    'Szybka kalibracja z sieci działa już przy pierwszej kalibracji, także zaraz po aktualizacji.',
+    'Szybsze sprawdzanie siatki po kalibracji i mniej fałszywych lotek przy zmianie światła w sali.',
+    'Głos lektora po polsku i angielsku.',
+    'Telefon jako pilot i drugi ekran na telewizorze, po sparowaniu kodem.',
+    'Poprawiony ekran spoczynku i ochrona przed zapełnieniem dysku.',
     'Po aktualizacji konsola wraca do ustawień fabrycznych i uruchamia kreator, a gracze i statystyki zostają.',
   ],
   // Gdzie na konsoli widać numer wersji (do potwierdzenia w nowej aplikacji).
