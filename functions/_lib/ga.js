@@ -1,7 +1,7 @@
 // Zakup do Google Analytics 4 z serwera (Measurement Protocol), po potwierdzeniu płatności przez Stripe.
 // Działa tylko gdy: ustawiony GA_ID, zmienna GA_API_SECRET w Cloudflare i klient zgodził się na cookies.
 import { GA_ID } from '../../src/data/site.js';
-import { findProduct, findVariant } from '../../src/data/products.js';
+import { findProduct, findVariant, priceNow } from '../../src/data/products.js';
 
 export const gaServerMode = (env) => Boolean(GA_ID && env.GA_API_SECRET);
 
@@ -11,7 +11,7 @@ export async function gaPurchase(env, s) {
   const items = String(m.ga_items || '').split(',').filter(Boolean).map((x) => {
     const [id, vid, q] = x.split(':');
     const p = findProduct(id), v = findVariant(p, vid);
-    return p && v ? { item_id: p.id, item_name: p.name, item_variant: v.name || undefined, price: v.price / 100, quantity: Number(q) || 1 } : null;
+    return p && v ? { item_id: p.id, item_name: p.name, item_variant: v.name || undefined, price: priceNow(p, v) / 100, quantity: Number(q) || 1 } : null;
   }).filter(Boolean);
   const params = {
     transaction_id: m.order_number || s.client_reference_id,

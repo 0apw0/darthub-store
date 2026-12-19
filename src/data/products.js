@@ -176,3 +176,40 @@ export const isBuyable = (v) => Number.isInteger(v?.price) && !v.unavailable;
 export const UNAVAILABLE_MSG = 'Konsola standardowa jest chwilowo niedostępna. Wersja dotykowa jest dostępna od ręki – zamień ją w koszyku albo zadzwoń lub napisz, a ustalimy termin.';
 export const formatPrice = (grosze) =>
   (grosze / 100).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/,00$/, '') + ' zł';
+
+// ── Promocja czasowa ─────────────────────────────────────────────────────────────────────────────────────────
+// Ceny promocyjne (w groszach) dla wybranych wariantów, ważne od `start` do `end` (czas polski). Poza tym oknem
+// strona sama wraca do zwykłych cen (skrypt w przeglądarce), a serwer liczy zwykłe ceny przy płatności.
+// `on: false` = promocji nie ma nigdzie. Wysokość obniżki i daty ustala TYLKO właściciel.
+// Prawo (dyrektywa Omnibus): przy obniżce pokazujemy najniższą cenę z 30 dni przed obniżką. Zwykłe ceny nie
+// zmieniały się od startu sklepu (1.12.2026), więc to zwykła cena wariantu. Jeśli kiedyś obniżysz zwykłą cenę,
+// wpisz w `lowest30` najniższą cenę z ostatnich 30 dni (klucz jak w `prices`).
+// Kod twórcy (np. DARTOZA) NIE sumuje się z promocją: klient dostaje lepszą z dwóch cen (`kodStacks: true` = sumuje się).
+export const PROMO = {
+  on: true,
+  name: 'Promocja świąteczna',
+  banner: 'Promocja świąteczna: pełny zestaw z tarczą 100 zł taniej',
+  start: '2026-12-19T00:00:00+01:00',
+  end: '2026-12-31T23:59:59+01:00',
+  kodStacks: false,
+  prices: {
+    'pelny-zestaw:zwykla-tarcza': 199900,
+    'pelny-zestaw:dotykowa-tarcza': 259900,
+  },
+  lowest30: {},
+};
+export const PROMO_START = Date.parse(PROMO.start);
+export const PROMO_END = Date.parse(PROMO.end);
+// Czy promocja trwa w chwili `now` (ms).
+export const promoLive = (now = Date.now()) => PROMO.on && now >= PROMO_START && now <= PROMO_END;
+// Cena promocyjna wariantu (bez względu na datę) albo null. Strona wyświetla ją, póki promocja nie minęła.
+export const promoPrice = (p, v) => {
+  const x = PROMO.on ? PROMO.prices[`${p?.id}:${v?.id}`] : null;
+  return Number.isInteger(x) && Number.isInteger(v?.price) && x < v.price ? x : null;
+};
+// Najniższa cena z 30 dni przed obniżką (pokazywana przy cenie promocyjnej).
+export const lowest30 = (p, v) => PROMO.lowest30[`${p?.id}:${v?.id}`] ?? v.price;
+// Cena, którą klient płaci teraz (serwer, koszyk, statystyki).
+export const priceNow = (p, v, now = Date.now()) => (promoLive(now) && promoPrice(p, v)) || v.price;
+// Czy strona w ogóle ma pokazywać promocję (zbudowana przed jej końcem).
+export const promoShown = (now = Date.now()) => PROMO.on && now <= PROMO_END && Object.keys(PROMO.prices).length > 0;

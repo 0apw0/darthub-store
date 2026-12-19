@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { PRODUCTS, SHOP_ONLY_PRODUCTS, HIDDEN_PRODUCTS, ACCESSORIES, formatPrice, findProduct, isBuyable, RING_SPECS, CONSOLE_SPECS, CONSOLE_MOUNT_NOTE } from '../../data/products.js';
+import { PRODUCTS, SHOP_ONLY_PRODUCTS, HIDDEN_PRODUCTS, ACCESSORIES, formatPrice, findProduct, isBuyable, RING_SPECS, CONSOLE_SPECS, CONSOLE_MOUNT_NOTE, PROMO, promoShown, promoPrice, lowest30 } from '../../data/products.js';
+import Cena from '../../components/Cena.astro';
 import { SITE, VAT_NOTE, SHIPPING } from '../../data/site.js';
 export function getStaticPaths() {
   return [
@@ -12,6 +13,11 @@ export function getStaticPaths() {
 const { p } = Astro.props;
 const XSELL = [...(p.id !== 'tarcza-blade-6' ? [findProduct('tarcza-blade-6')] : []), ...ACCESSORIES];
 const v0 = p.variants[0];
+// Promocja (PROMO w products.js): cena przekreślona + promocyjna + najniższa cena z 30 dni (Omnibus).
+const pp = (v) => (promoShown() ? promoPrice(p, v) : null);
+const priceHtml = (v) => (pp(v) ? `<s class="cena-old">${formatPrice(v.price)}</s> <span class="cena-new">${formatPrice(pp(v))}</span>` : formatPrice(v.price));
+const omni = (v) => (pp(v) ? `Najniższa cena z 30 dni przed obniżką: ${formatPrice(lowest30(p, v))}` : '');
+const anyPromo = p.variants.some((v) => pp(v));
 // Do danych dla Google tylko warianty, które da się teraz kupić.
 const offerVariants = p.variants.filter(isBuyable).length ? p.variants.filter(isBuyable) : p.variants;
 const others = PRODUCTS.filter((x) => x.id !== p.id);
@@ -48,8 +54,9 @@ const jsonLd = [{
     '@type': 'Offer',
     sku: `${p.id}-${v.id}`,
     name: v.name ? `${p.name} – ${v.name}` : p.name,
-    price: (v.price / 100).toFixed(2),
+    price: ((pp(v) ?? v.price) / 100).toFixed(2),
     priceCurrency: 'PLN',
+    ...(pp(v) ? { priceValidUntil: PROMO.end.slice(0, 10) } : {}),
     availability: isBuyable(v) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
     itemCondition: 'https://schema.org/NewCondition',
     url: p.variants.length > 1 ? `${url}?wariant=${v.id}` : url,
@@ -83,15 +90,17 @@ const jsonLd = [{
           {p.badge && <span class="badge">{p.badge}</span>}
           <h1>{p.name}</h1>
           <p class="lead">{p.short}</p>
-          <div class="price" id="price">{formatPrice(v0.price)}</div>
+          <div class="price" id="price" set:html={priceHtml(v0)} />
+          {anyPromo && <p class="omni promo-only" id="omni">{omni(v0)}</p>}
+          {anyPromo && <p class="promo-box promo-only"><b>{PROMO.name}</b> <span>kończy się za <b data-promo-left>…</b></span></p>}
           <p class="vatline">{VAT_NOTE}</p>
           {p.variants.length > 1 && (
             <fieldset class="variants">
               <legend>{p.id === 'pelny-zestaw' ? 'Wybierz wersję' : 'Wersja konsoli'}</legend>
               {p.variants.map((v, i) => (
                 <label class="var">
-                  <input type="radio" name="variant" value={v.id} data-price={formatPrice(v.price)} checked={i === 0} />
-                  <span><b>{v.name.charAt(0).toUpperCase() + v.name.slice(1)}</b><em>{formatPrice(v.price)}</em></span>
+                  <input type="radio" name="variant" value={v.id} data-price={priceHtml(v)} data-omni={omni(v)} checked={i === 0} />
+                  <span><b>{v.name.charAt(0).toUpperCase() + v.name.slice(1)}</b><em set:html={priceHtml(v)} /></span>
                 </label>
               ))}
             </fieldset>
@@ -157,7 +166,7 @@ const jsonLd = [{
 
       <h2 style="margin-top:64px">Zobacz też</h2>
       <div class="grid2">{others.map((o) => (
-        <a class="card mini" href={`/produkt/${o.id}`}><img src={o.images[0]} alt="" loading="lazy" /><div><b>{o.name}</b><div class="muted">{o.variants.length > 1 ? 'od ' : ''}{formatPrice(Math.min(...o.variants.map((v) => v.price)))}</div></div></a>
+        <a class="card mini" href={`/produkt/${o.id}`}><img src={o.images[0]} alt="" loading="lazy" /><div><b>{o.name}</b><div class="muted"><Cena p={o} /></div></div></a>
       ))}</div>
     </div>
   </section>
@@ -176,12 +185,14 @@ const jsonLd = [{
   const price = document.getElementById('price')!;
   const qty = document.getElementById('qty') as HTMLInputElement;
   const add = document.getElementById('add') as HTMLButtonElement;
+  const omni = document.getElementById('omni');
+  const showPrice = (r: HTMLInputElement) => { price.innerHTML = r.dataset.price!; if (omni) { omni.textContent = r.dataset.omni || ''; omni.hidden = !r.dataset.omni; } };
   document.querySelectorAll<HTMLInputElement>('input[name=variant]').forEach((r) =>
-    r.addEventListener('change', () => { price.textContent = r.dataset.price!; }));
+    r.addEventListener('change', () => showPrice(r)));
   // ?wariant=<id> (linki z Google Merchant / reklam produktowych): od razu ta wersja i jej cena
   { const w = new URLSearchParams(location.search).get('wariant');
     const r = w ? document.querySelector<HTMLInputElement>(`input[name=variant][value="${CSS.escape(w)}"]`) : null;
-    if (r) { r.checked = true; price.textContent = r.dataset.price!; } }
+    if (r) { r.checked = true; showPrice(r); } }
   document.querySelectorAll<HTMLButtonElement>('[data-q]').forEach((b) =>
     b.addEventListener('click', () => { qty.value = String(Math.min(10, Math.max(1, (+qty.value || 1) + +b.dataset.q!))); }));
   const viewed = gaItem(id, add.dataset.defaultVariant!, 1);
@@ -229,6 +240,9 @@ const jsonLd = [{
 .buy .btn{flex:1;min-width:0;white-space:nowrap}
 .askbuy{margin:10px 0 0;font-size:.92rem;color:var(--muted)}.askbuy a{font-weight:600;white-space:nowrap}
 .added{margin-top:14px;color:var(--ok)}
+.omni{color:var(--muted);font-size:.85rem;margin:-10px 0 10px}
+.promo-box{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;background:rgba(255,77,77,.1);border:1px solid rgba(255,107,107,.45);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:.95rem}
+.promo-box>b{color:#ff8a8a}
 .vatline{color:var(--muted);font-size:.88rem;margin:-10px 0 16px}
 .trustbox{list-style:none;padding:16px;margin:20px 0 0;display:grid;gap:12px;font-size:.9rem;background:var(--bg2);border:1px solid var(--line);border-radius:14px;color:var(--muted)}
 .trustbox li{display:flex;gap:12px;align-items:flex-start}.trustbox span{font-size:1.2rem;line-height:1.3}.trustbox b{color:var(--text)}

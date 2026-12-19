@@ -1,6 +1,6 @@
 // Zdarzenia Google Analytics 4. Wysyłane tylko po zgodzie na cookies (window.dhGA ustawia Base.astro).
 // Każde zdarzenie idzie też do własnych statystyk Darthub (ruch.js, bez cookies, także bez zgody).
-import { findProduct, findVariant } from '../data/products.js';
+import { findProduct, findVariant, priceNow } from '../data/products.js';
 import { ADS_ID, ADS_LABELS } from '../data/site.js';
 import { ruch } from './ruch.js';
 
@@ -33,7 +33,7 @@ export function gaItem(id, variant, qty = 1) {
   const p = findProduct(id);
   const v = findVariant(p, variant);
   if (!p || !v) return null;
-  return { item_id: p.id, item_name: p.name, item_variant: v.name || undefined, price: v.price / 100, quantity: qty };
+  return { item_id: p.id, item_name: p.name, item_variant: v.name || undefined, price: priceNow(p, v) / 100, quantity: qty };
 }
 export const gaItems = (lines) => lines.map((l) => gaItem(l.id, l.variant, l.qty)).filter(Boolean);
 export const gaValue = (items) => Math.round(items.reduce((s, i) => s + i.price * i.quantity, 0) * 100) / 100;

@@ -2,6 +2,9 @@
 import '../styles/global.css';
 import { SITE, VAT_NOTE, GA_ID, ADS_ID, SOCIAL, PAYU_LIVE } from '../data/site.js';
 import { UPDATE_PUBLISHED } from '../data/aktualizacja.js';
+import { PROMO, PROMO_START, PROMO_END, promoShown } from '../data/products.js';
+const promo = promoShown();
+const promoEndTxt = new Date(PROMO_END).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', timeZone: 'Europe/Warsaw' });
 const { title, jsonLd, noindex = false, image = '/img/zestaw.jpg', description = 'Elektroniczna tarcza do darta od polskiego producenta: ring detekcyjny z oświetleniem LED i konsola z pionowym ekranem na własnym oprogramowaniu Darthub. Do domu i do pubu. Od 1399 zł, bez abonamentu, faktura (zwolnienie z VAT).' } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site).href;
 const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie punktów w darta | Ring z LED i konsola';
@@ -24,6 +27,26 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
   <link rel="sitemap" href="/sitemap.xml" />
   {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   <link rel="icon" href="/favicon.png" />
+  {promo && (
+    <script is:inline define:vars={{ S: PROMO_START, E: PROMO_END }}>
+      // Promocja czasowa: poza oknem start–koniec strona chowa promocję i pokazuje zwykłe ceny (bez przebudowy).
+      (function () {
+        var h = document.documentElement;
+        function off() { var n = Date.now(); return n < S || n > E; }
+        if (off()) h.classList.add('promo-off');
+        function pad(x) { return (x < 10 ? '0' : '') + x; }
+        function tick() {
+          if (off()) { h.classList.add('promo-off'); return; }
+          h.classList.remove('promo-off');
+          var t = Math.floor((E - Date.now()) / 1000), d = Math.floor(t / 86400), hh = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+          var txt = (d ? d + (d === 1 ? ' dzień ' : ' dni ') : '') + pad(hh) + ':' + pad(m) + ':' + pad(s);
+          document.querySelectorAll('[data-promo-left]').forEach(function (e) { e.textContent = txt; });
+          setTimeout(tick, 1000 - Date.now() % 1000);
+        }
+        document.addEventListener('DOMContentLoaded', tick);
+      })();
+    </script>
+  )}
   {GA_ID && (
     <script is:inline define:vars={{ GA_ID, ADS_ID }}>
       // Google Analytics 4 w trybie zgody: skrypt Google ładuje się dopiero po kliknięciu „Akceptuję”.
@@ -52,6 +75,13 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
+  {promo && (
+    <a class="promo-bar promo-only" href="/produkt/pelny-zestaw?wariant=dotykowa-tarcza">
+      <span class="pb-txt"><b>🎄 {PROMO.banner}</b> <span class="pb-end">do {promoEndTxt}</span></span>
+      <span class="pb-left">Zostało <b data-promo-left>…</b></span>
+      <span class="pb-go">Zobacz ofertę →</span>
+    </a>
+  )}
   <header class="hdr">
     <div class="wrap">
       <a class="logo" href="/" aria-label="Darthub – strona główna"><img src="/img/logo.jpg" alt="Darthub" width="117" height="34" /></a>

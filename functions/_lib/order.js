@@ -1,5 +1,5 @@
 // Wspólna część dla Stripe i PayU: koszyk liczony na serwerze, numer zamówienia, dostawa.
-import { findProduct, UNAVAILABLE_MSG } from '../../src/data/products.js';
+import { findProduct, UNAVAILABLE_MSG, PROMO, priceNow } from '../../src/data/products.js';
 import { SHIPPING } from '../../src/data/site.js';
 
 export const json = (data, status = 200) =>
@@ -34,7 +34,14 @@ export function parseCheckout(body) {
 
   const ship = SHIPPING[delivery];
   const shipName = delivery === 'paczkomat' ? `${ship.label} ${paczkomat}` : ship.label;
-  const subtotal = lines.reduce((s, l) => s + l.v.price * l.qty, 0);
+  // cena teraz: promocyjna w czasie promocji (PROMO w products.js), inaczej zwykła
+  const now = Date.now();
+  let promo = false;
+  for (const l of lines) {
+    l.unit = priceNow(l.p, l.v, now);
+    if (l.unit < l.v.price) { promo = true; l.name = `${l.name} (${PROMO.name.toLowerCase()})`; }
+  }
+  const subtotal = lines.reduce((s, l) => s + l.unit * l.qty, 0);
 
   const ga = body.ga && typeof body.ga === 'object' ? body.ga : {};
   const gaCid = /^[0-9.]{3,40}$/.test(String(ga.cid || '')) ? String(ga.cid) : '';
@@ -45,8 +52,7 @@ export function parseCheckout(body) {
   // źródło wizyty (np. „google / cpc”, „dartoza / partner”) z własnych statystyk: zapisane w zamówieniu dla panelu
   const zrodlo = String(body.zrodlo || '').replace(/[^\p{L}\p{N} ./()_-]/gu, '').trim().slice(0, 80);
 
-  for (const l of lines) l.unit = l.v.price;
-  return { lines, delivery, paczkomat, ship, shipName, subtotal, total: subtotal + ship.price, gaCid, gaSid, gaItems, summary, zrodlo, kod: '', discount: 0 };
+  return { promo, lines, delivery, paczkomat, ship, shipName, subtotal, total: subtotal + ship.price, gaCid, gaSid, gaItems, summary, zrodlo, kod: '', discount: 0 };
 }
 
 // Kody twórców (np. DARTOZA): rabat ustawia właściciel w panelu darthubpl.com/panel#strona; tu pytamy Workera panelu
@@ -69,9 +75,14 @@ export async function applyKod(env, c, raw, fetchFn = fetch) {
   }
   const pct = Math.max(0, Math.min(30, Number(d?.discount_pct) || 0));
   c.kod = d.code || kod;
+  // Kod a promocja: bez PROMO.kodStacks klient dostaje lepszą z dwóch cen (kod liczony od zwykłej ceny).
   for (const l of c.lines) {
-    l.unit = Math.round(l.v.price * (100 - pct) / 100);
-    if (pct) l.name = `${l.name} (kod ${c.kod}, −${String(pct).replace('.', ',')}%)`;
+    if (!pct) continue;
+    const base = PROMO.kodStacks ? l.unit : l.v.price;
+    const withKod = Math.round(base * (100 - pct) / 100);
+    if (withKod >= l.unit) continue;
+    l.unit = withKod;
+    l.name = `${l.name.replace(/ \([^()]*\)$/, PROMO.kodStacks ? '$&' : '')} (kod ${c.kod}, −${String(pct).replace('.', ',')}%)`;
   }
   const sub = c.lines.reduce((s, l) => s + l.unit * l.qty, 0);
   c.discount = c.subtotal - sub;

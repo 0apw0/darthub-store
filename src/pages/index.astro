@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
+import Cena from '../components/Cena.astro';
 import { PRODUCTS, formatPrice } from '../data/products.js';
 import { SITE, VAT_NOTE, SOCIAL } from '../data/site.js';
 import { REVIEWS, REVIEWS_RATING } from '../data/reviews.js';
@@ -94,7 +95,7 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
         <table class="cmp">
           <thead><tr><th></th><th class="us">Darthub</th><th>Systemy premium</th></tr></thead>
           <tbody>
-            <tr><th>Cena kompletu</th><td class="us"><b>od {formatPrice(zestaw.variants[0].price)}</b></td><td>ok. 3500–4500 zł</td></tr>
+            <tr><th>Cena kompletu</th><td class="us"><b><Cena p={zestaw} /></b></td><td>ok. 3500–4500 zł</td></tr>
             <tr><th>Opłaty miesięczne</th><td class="us"><b>Brak obowiązkowych subskrypcji</b></td><td>Zależnie od producenta</td></tr>
             <tr><th>Aktualizacje</th><td class="us"><b>Automatyczne przez Wi-Fi, za darmo</b> – nowe gry i funkcje</td><td>Zależnie od producenta</td></tr>
             <tr><th>Konto i logowanie</th><td class="us"><b>Niepotrzebne</b> – włączasz i grasz</td><td>Zwykle wymagane</td></tr>

@@ -1,7 +1,7 @@
 // Plik produktów dla Google Merchant Center (bezpłatne wyniki w Google Zakupy i reklamy produktowe):
 // https://darthubpl.com/google-merchant.xml – w Merchant Center: Produkty → Źródła danych → Dodaj → „Plik z adresu URL”.
 // Jedna pozycja na wariant, który da się teraz kupić; ceny, opisy i zdjęcia z src/data/products.js (zmienią się same).
-import { PRODUCTS, SHOP_ONLY_PRODUCTS, isBuyable } from '../data/products.js';
+import { PRODUCTS, SHOP_ONLY_PRODUCTS, isBuyable, PROMO, promoPrice, promoShown } from '../data/products.js';
 import { SHIPPING } from '../data/site.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
@@ -23,7 +23,7 @@ export function GET({ site }) {
     <g:link>${esc(link)}</g:link>
 ${imgs[0] ? `    <g:image_link>${esc(imgs[0])}</g:image_link>\n` : ''}${imgs.slice(1, 10).map((i) => `    <g:additional_image_link>${esc(i)}</g:additional_image_link>\n`).join('')}    <g:availability>in_stock</g:availability>
     <g:price>${(v.price / 100).toFixed(2)} PLN</g:price>
-    <g:condition>new</g:condition>
+${promoShown() && promoPrice(p, v) ? `    <g:sale_price>${(promoPrice(p, v) / 100).toFixed(2)} PLN</g:sale_price>\n    <g:sale_price_effective_date>${PROMO.start}/${PROMO.end}</g:sale_price_effective_date>\n` : ''}    <g:condition>new</g:condition>
     <g:brand>${esc(p.brand || 'Darthub')}</g:brand>
     <g:identifier_exists>${p.brand && p.brand !== 'Darthub' ? 'yes' : 'no'}</g:identifier_exists>
     <g:google_product_category>${category(p)}</g:google_product_category>
