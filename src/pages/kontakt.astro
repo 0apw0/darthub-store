@@ -34,7 +34,7 @@ import { SITE } from '../data/site.js';
 </Page>
 
 <script>
-  import { track } from '../scripts/analytics.js';
+  import { track, adsConversion } from '../scripts/analytics.js';
   const form = document.getElementById('contactForm') as HTMLFormElement;
   const msg = document.getElementById('formMsg')!;
   const q = new URLSearchParams(location.search).get('produkt');
@@ -71,6 +71,7 @@ import { SITE } from '../data/site.js';
       const r = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
       if (!r.ok) throw new Error();
       track('generate_lead', { lead_source: 'kontakt' });
+      adsConversion('lead');
       form.reset();
       msg.textContent = '✓ Dziękuję! Odezwę się najszybciej, jak to możliwe.'; msg.className = 'formmsg ok';
     } catch {

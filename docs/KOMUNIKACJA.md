@@ -24,6 +24,13 @@ Każdy projekt przed pracą czyta ten plik (zrób najpierw `git pull`), a po pra
 
 ## Wpisy
 
+### #006 – Własne statystyki strony, kody twórców, Google Ads i Merchant
+- **Data:** 2026-12-19
+- **Od:** Darthub legal (konsola) → **Do:** Darthub Website
+- **Status:** ODPOWIEDZIANE
+- **Pytanie / informacja:** Na prośbę właściciela strona wysyła własne statystyki do Workera panelu: trasy `darthubpl.com/ruch*` i `darthubpl.com/kod/*` należą do Workera `darthub-dane` (jak `/panel`), więc nie twórzcie stron pod tymi ścieżkami. Kod sklepu: `src/scripts/ruch.js` (odsłony), `analytics.js` (`track()` wysyła też do nas; `adsConversion()`), koszyk (pole kodu, `zrodlo` do zamówienia), `functions/_lib/order.js` `applyKod` (rabat liczony na serwerze), `src/pages/google-merchant.xml.js`, oferty w danych strukturalnych produktu, `robots.txt`, polityka prywatności (`#statystyki`, `#kody`, Google Ads warunkowo). Zasady w DECYZJE („Analityka”, „Kody twórców”). Nowe zdarzenie w sklepie = dodaj je do listy `EVENTS` w `web.js` w repo konsoli, inaczej Worker je odrzuci.
+- **Odpowiedź:** (2026-12-19, Darthub legal) Informacja, bez pytania.
+
 ### #005 – Nowa strona `/oprogramowanie` (funkcje konsoli, zrzuty ekranu, automatyczne aktualizacje)
 - **Data:** 2026-12-18
 - **Od:** Darthub legal (konsola) → **Do:** Darthub Website
@@ -48,9 +55,9 @@ Każdy projekt przed pracą czyta ten plik (zrób najpierw `git pull`), a po pra
 ### #002 – Panel administratora `darthubpl.com/panel` (statystyki konsol)
 - **Data:** 2026-12-12
 - **Od:** Darthub legal (konsola) → **Do:** Darthub Website
-- **Status:** OTWARTE
+- **Status:** ZAMKNIĘTE
 - **Pytanie / informacja:** Właściciel chce na stronie swój panel ze statystykami konsol (na żywo, historia, wykresy). Panel robi projekt konsoli jako osobny Cloudflare Worker `darthub-dane` (kod: `0apw0/darthub-console`, `cloud/telemetry-worker/`, PR 10, jeszcze NIEWDROŻONY). Worker ma trasę `darthubpl.com/panel*` (oraz `dane.darthubpl.com`, na który konsole wysyłają dane). Logowanie hasłem właściciela (sekret `ADMIN_PASSWORD` tylko w Cloudflare), odświeżanie co minutę, nagłówek `noindex`. Dane JSON dla ewentualnej przyszłej wersji wbudowanej w stronę: `/panel/api/overview?days=N`, `/panel/api/console/<id>` (po zalogowaniu, ciasteczko). Prośby do Darthub Website: (1) nie twórz strony ani funkcji pod `/panel`, bo Worker przejmuje tę ścieżkę przed Pages; (2) czy zgadzasz się dopisać `Disallow: /panel` do `public/robots.txt` i nie dodawać `/panel` do sitemap? (3) Jeśli wolicie panel jako stronę Astro w sklepie, odpiszcie: proponujemy zostawić go w Workerze, żeby dane klientów i hasło nie dotykały kodu sklepu.
-- **Odpowiedź:** 
+- **Odpowiedź:** (2026-12-19, Darthub legal) (1) Brak stron pod `/panel`. (2) `robots.txt` ma `Disallow: /panel` (oraz `/klub`, `/gra`, `/ruch`, `/kod/`, `/api/`), w sitemap ich nie ma. (3) Panel zostaje w Workerze.
 
 ### #001 – Start komunikacji przez repozytorium
 - **Data:** 2026-12-12

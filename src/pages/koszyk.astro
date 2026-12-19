@@ -49,8 +49,14 @@ import { formatPrice } from '../data/products.js';
         <aside class="card sum">
           <h3>Podsumowanie</h3>
           <div class="row"><span>Produkty</span><span id="sub"></span></div>
+          <div class="row disc" id="discRow" hidden><span id="discLabel">Rabat</span><span id="disc"></span></div>
           <div class="row"><span>Dostawa</span><span id="shipc"></span></div>
           <div class="row total"><span>Razem</span><span id="tot"></span></div>
+          <details class="kod" id="kodBox">
+            <summary>Masz kod rabatowy?</summary>
+            <div class="kodf"><input id="kodIn" maxlength="24" placeholder="np. kod od twórcy" autocomplete="off" autocapitalize="characters" /><button type="button" class="btn ghost" id="kodGo">Zastosuj</button></div>
+            <p class="small" id="kodMsg" hidden></p>
+          </details>
           <label class="terms"><input type="checkbox" id="terms" /> <span>Akceptuję <a href="/regulamin" target="_blank">regulamin</a> i <a href="/polityka-prywatnosci" target="_blank">politykę prywatności</a>.</span></label>
           <button class="btn big" id="go" style="width:100%">Zamawiam i płacę</button>
           <p id="offNote" class="err" hidden>Konsola standardowa jest chwilowo niedostępna. Zamień ją na dotykową albo usuń z koszyka, żeby złożyć zamówienie.</p>
@@ -67,6 +73,7 @@ import { formatPrice } from '../data/products.js';
   import { findProduct, findVariant, formatPrice, UNAVAILABLE_MSG } from '../data/products.js';
   import { SHIPPING, SITE } from '../data/site.js';
   import { track, gaItems, gaValue, gaIds } from '../scripts/analytics.js';
+  import { savedKod, saveKod, KOD_RX, pageViewDone, visitSource } from '../scripts/ruch.js';
 
   const $ = (id: string) => document.getElementById(id)!;
   const pmInput = $('pm') as HTMLInputElement;
@@ -105,6 +112,34 @@ import { formatPrice } from '../data/products.js';
       </div>
     </div>`;
   }
+  // kod twórcy: z linku (?kod=…, zapamiętany przy koszyku) albo wpisany; sprawdzany na serwerze
+  let kod: { code: string; pct: number } | null = null;
+  const kodMsg = (t: string, ok = false) => { const e = $('kodMsg'); e.textContent = t; e.hidden = !t; e.className = 'small ' + (ok ? 'ok' : 'err'); };
+  async function applyKod(raw: string, quiet = false) {
+    const code = raw.trim().toUpperCase();
+    if (!code) { kod = null; saveKod(''); kodMsg(''); render(); return; }
+    if (!KOD_RX.test(code)) { if (!quiet) kodMsg('Taki kod nie istnieje. Sprawdź pisownię.'); return; }
+    try {
+      const r = await fetch('/ruch/kod/' + encodeURIComponent(code));
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.ok) {
+        kod = { code: d.code, pct: Number(d.discount_pct) || 0 };
+        saveKod(kod.code);
+        ($('kodIn') as HTMLInputElement).value = kod.code;
+        ($('kodBox') as HTMLDetailsElement).open = true;
+        kodMsg(kod.pct ? `Kod ${kod.code} działa: −${String(kod.pct).replace('.', ',')}% na produkty.` : `Kod ${kod.code} zapisany przy zamówieniu.`, true);
+        track('kod', { code: kod.code }, { own: true });
+      } else {
+        kod = null; saveKod('');
+        if (!quiet) kodMsg('Ten kod nie działa (nieaktywny albo błędny).');
+      }
+    } catch { if (!quiet) kodMsg('Nie udało się sprawdzić kodu. Spróbuj za chwilę.'); }
+    render();
+  }
+  $('kodGo').addEventListener('click', () => applyKod(($('kodIn') as HTMLInputElement).value));
+  $('kodIn').addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'Enter') { e.preventDefault(); applyKod(($('kodIn') as HTMLInputElement).value); } });
+  { const k = new URLSearchParams(location.search).get('kod') || savedKod(); if (k) applyKod(k, true); }
+
   function render() {
     const cart = getCart().filter((l: any) => Number.isInteger(findVariant(findProduct(l.id), l.variant)?.price));
     $('empty').hidden = cart.length > 0;
@@ -123,9 +158,14 @@ import { formatPrice } from '../data/products.js';
       </div>`;
     }).join('');
     const ship = SHIPPING[delivery()].price;
+    // rabat z kodu: liczony tak samo jak na serwerze (każda sztuka zaokrąglona do grosza); serwer i tak liczy sam
+    const disc = kod ? cart.reduce((s: number, l: any) => { const v = findVariant(findProduct(l.id), l.variant)!; return s + (v.price - Math.round(v.price * (100 - kod.pct) / 100)) * l.qty; }, 0) : 0;
+    $('discRow').hidden = !disc;
+    $('discLabel').textContent = kod ? `Rabat (kod ${kod.code}, −${String(kod.pct).replace('.', ',')}%)` : 'Rabat';
+    $('disc').textContent = '−' + formatPrice(disc);
     $('sub').textContent = formatPrice(sub);
     $('shipc').textContent = formatPrice(ship);
-    $('tot').textContent = formatPrice(sub + ship);
+    $('tot').textContent = formatPrice(sub - disc + ship);
     $('pmBox').hidden = delivery() !== 'paczkomat';
     const blocked = cart.some((l: any) => findVariant(findProduct(l.id), l.variant)?.unavailable);
     ($('go') as HTMLButtonElement).disabled = blocked;
@@ -172,14 +212,16 @@ import { formatPrice } from '../data/products.js';
     btn.disabled = true; btn.textContent = 'Przekierowuję do płatności…';
     const items = gaItems(getCart());
     const shipping = SHIPPING[d].price / 100;
-    const value = Math.round((gaValue(items) + shipping) * 100) / 100;
+    const value = Math.round((gaValue(items) * (kod ? (100 - kod.pct) / 100 : 1) + shipping) * 100) / 100;
     track('begin_checkout', { currency: 'PLN', value, items, shipping_tier: d });
     try {
       const ga = await gaIds();
+      await Promise.race([pageViewDone(), new Promise((r) => setTimeout(r, 600))]);
       const r = await fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ items: getCart(), delivery: d, paczkomat: d === 'paczkomat' ? pm : '', ga, method: m, buyer: m === 'payu' ? buyer : undefined, payuTest: payuTest || undefined }) });
+        body: JSON.stringify({ items: getCart(), delivery: d, paczkomat: d === 'paczkomat' ? pm : '', ga, method: m, buyer: m === 'payu' ? buyer : undefined, payuTest: payuTest || undefined,
+          kod: kod?.code || undefined, zrodlo: visitSource() || undefined }) });
       const j = await r.json();
-      if (!r.ok || !j.url) throw new Error(j.error || 'Błąd płatności');
+      if (!r.ok || !j.url) { if (j.kod === false) { kod = null; saveKod(''); render(); } throw new Error(j.error || 'Błąd płatności'); }
       try { sessionStorage.setItem('darthub-checkout', JSON.stringify({ items, value, shipping, mode: j.track })); } catch {}
       location.href = j.url;
     } catch (e: any) {
@@ -233,4 +275,10 @@ import { formatPrice } from '../data/products.js';
 :global(.offcta a){text-decoration:underline}
 #go:disabled{opacity:.5;cursor:not-allowed}
 .small{font-size:.82rem;margin:0}
+.disc{color:#4ccf6b}
+.kod summary{cursor:pointer;color:var(--muted);font-size:.92rem}
+.kodf{display:flex;gap:8px;margin-top:8px}
+.kodf input{flex:1;min-width:0;text-transform:uppercase}
+.kodf .btn{padding:.5em 1em}
+.kod .ok{color:#4ccf6b;margin:6px 0 0}.kod .err{margin:6px 0 0}
 </style>

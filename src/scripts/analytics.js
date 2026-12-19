@@ -1,10 +1,32 @@
 // Zdarzenia Google Analytics 4. Wysyłane tylko po zgodzie na cookies (window.dhGA ustawia Base.astro).
+// Każde zdarzenie idzie też do własnych statystyk Darthub (ruch.js, bez cookies, także bez zgody).
 import { findProduct, findVariant } from '../data/products.js';
+import { ADS_ID, ADS_LABELS } from '../data/site.js';
+import { ruch } from './ruch.js';
 
 export const gaOn = () => typeof window !== 'undefined' && window.dhGA === true;
 
-export function track(name, params = {}) {
+// nazwy zdarzeń GA4 → własne statystyki (formularz kontaktowy liczymy osobno od zapytań B2B)
+function ownEvent(name, params) {
+  const n = name === 'generate_lead' && params.lead_source === 'kontakt' ? 'contact' : name;
+  const item = Array.isArray(params.items) && params.items[0];
+  const extra = {};
+  if (item && item.item_id) extra.pr = item.item_id;
+  if (typeof params.value === 'number') extra.v = Math.round(params.value * 100);
+  if (params.transaction_id) extra.nr = params.transaction_id;
+  ruch(n, extra);
+}
+
+export function track(name, params = {}, { own = true } = {}) {
   if (gaOn()) window.gtag('event', name, params);
+  if (own) ownEvent(name, params);
+}
+
+// Konwersja Google Ads (zakup / zapytanie). Tylko gdy w site.js jest ADS_ID z etykietą i klient dał zgodę.
+export function adsConversion(kind, params = {}) {
+  const label = ADS_LABELS[kind];
+  if (!gaOn() || !ADS_ID || !label) return;
+  window.gtag('event', 'conversion', { send_to: `${ADS_ID}/${label}`, ...params });
 }
 
 export function gaItem(id, variant, qty = 1) {
@@ -36,6 +58,6 @@ export function initClickTracking() {
     const a = e.target instanceof Element ? e.target.closest('a[href^="/produkt/"]') : null;
     if (!a) return;
     const p = findProduct(a.getAttribute('href').split(/[/?#]/)[2]);
-    if (p) track('select_item', { item_list_name: location.pathname, items: [{ item_id: p.id, item_name: p.name }] });
+    if (p) track('select_item', { item_list_name: location.pathname, items: [{ item_id: p.id, item_name: p.name }] }, { own: false });
   });
 }

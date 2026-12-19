@@ -1,7 +1,7 @@
 # Decyzje i zasady biznesowe (Darthub)
 
 Źródło prawdy dla wszystkich projektów Claude. Gdy właściciel zmieni zdanie, popraw ten plik i dopisz datę.
-Ostatnia aktualizacja: 2026-12-18.
+Ostatnia aktualizacja: 2026-12-19.
 
 ## Produkt i oprogramowanie
 - Produkty Darthub działają na **własnym oprogramowaniu Darthub**. Autodarts to przeszłość: nigdy nie pisz, że produkt działa na Autodarts albo od niego zależy.
@@ -83,6 +83,16 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 ## Analityka
 - GA4 w trybie zgody (baner cookies), identyfikator w `GA_ID` w `src/data/site.js`. Zakup liczy serwer po webhooku Stripe.
 - Cloudflare Web Analytics włączone.
+- (2026-12-19) Właściciel: **własne statystyki odwiedzin**, „żeby wszystko się spisywało, nawet jak nie będę miał statystyk”. Każda odsłona i krok sklepu (produkt, koszyk, płatność, zakup, zapytanie, kod) idzie do `darthubpl.com/ruch` (Worker panelu, repo darthub-console `cloud/telemetry-worker/src/web.js`; trasa Workera jak `/panel`, **nie twórz stron pod `/ruch` ani `/kod/`**). Bez cookies i bez zgody (skrót IP+przeglądarka z solą dnia kasowaną po 2 dniach), D1 + nocny eksport do R2. Panel: `darthubpl.com/panel#strona` („Strona i reklama”). Kod strony: `src/scripts/ruch.js`, każde `track()` z `analytics.js` idzie też tam. Opis w polityce prywatności (`#statystyki`, `#kody`).
+- Źródło wizyty („google / cpc”, „dartoza / partner”) trafia do zamówienia w Stripe (`metadata.zrodlo`).
+- Google Ads: `ADS_ID` + `ADS_LABELS` w `site.js` (puste = wyłączone). Po wpisaniu: konwersje zakupu i zapytań po zgodzie z banera (tryb zgody v2, bez personalizacji reklam), baner i polityka same zmieniają tekst. **Konta reklamowe zakłada i płaci tylko właściciel.**
+- Google Merchant Center: plik produktów `https://darthubpl.com/google-merchant.xml` (z `products.js`, tylko warianty do kupienia, link z `?wariant=`). Dane strukturalne produktu: osobna oferta na wariant + dostawa + zwroty.
+
+## Kody twórców (2026-12-19)
+- Kody (np. DARTOZA) **dodaje i zmienia właściciel w panelu** `darthubpl.com/panel#strona` → „Kody twórców i prowizje”: rabat dla kupującego (0–30 %), prowizja twórcy (0–50 %), aktywny / wyłączony. Panel liczy wejścia, koszyki, zamówienia i prowizję do wypłaty (od ceny produktów po rabacie, bez dostawy).
+- Link twórcy: `darthubpl.com/kod/<kod>` (przekierowanie na stronę z `?kod=` i tagami UTM). Koszyk ma pole „Masz kod rabatowy?”; kod z linku wpisuje się sam (zapamiętany przy koszyku 30 dni).
+- Rabat liczy serwer (`functions/_lib/order.js` `applyKod`, pyta `https://dane.darthubpl.com/v1/kod/<KOD>`); kod nieaktywny lub brak odpowiedzi = płatność się nie zaczyna. Zamówienie ma w Stripe `metadata.kod` i `metadata.rabat` (grosze).
+- Warunki dla konkretnego twórcy (ile rabatu, ile prowizji) ustala tylko właściciel.
 
 ## Dane z konsol i panel `/panel` (2026-12-12)
 - Konsole wysyłają do chmury Darthub wszystko, co się da (gry, **imiona graczy**, czas gry, włączenia, problemy, poprawione lotki), za **jednym przełącznikiem zgody** (kreator, domyślnie TAK, oraz Ustawienia) z linkiem do polityki prywatności. Bez osobnych pytań o imiona.

@@ -22,7 +22,8 @@ import Base from '../../layouts/Base.astro';
 </Base>
 <script>
   import { clearCart } from '../../scripts/cart.js';
-  import { track, gaOn } from '../../scripts/analytics.js';
+  import { track, gaOn, adsConversion } from '../../scripts/analytics.js';
+  import { ruch } from '../../scripts/ruch.js';
   const q = new URLSearchParams(location.search);
   const n = q.get('nr');
   // PayU dopisuje ?error=... do continueUrl, gdy płatność się nie udała – wtedy nie czyścimy koszyka.
@@ -37,8 +38,13 @@ import Base from '../../layouts/Base.astro';
     const snap = JSON.parse(sessionStorage.getItem('darthub-checkout') || 'null');
     const key = `darthub-tx-${n}`;
     if (!failed && snap && n && snap.mode === 'client' && gaOn() && !localStorage.getItem(key)) {
-      track('purchase', { transaction_id: n, currency: 'PLN', value: snap.value, shipping: snap.shipping, items: snap.items });
+      track('purchase', { transaction_id: n, currency: 'PLN', value: snap.value, shipping: snap.shipping, items: snap.items }, { own: false });
       localStorage.setItem(key, '1');
+    }
+    // własne statystyki + konwersja Google Ads: raz na zamówienie (zapis z koszyka znika zaraz potem)
+    if (!failed && snap && n) {
+      ruch('purchase', { v: Math.round(snap.value * 100), nr: n });
+      adsConversion('purchase', { value: snap.value, currency: 'PLN', transaction_id: n });
     }
     if (!failed) sessionStorage.removeItem('darthub-checkout');
   } catch {}

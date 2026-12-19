@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { PRODUCTS, SHOP_ONLY_PRODUCTS, HIDDEN_PRODUCTS, ACCESSORIES, formatPrice, findProduct, isBuyable, RING_SPECS, CONSOLE_SPECS, CONSOLE_MOUNT_NOTE } from '../../data/products.js';
-import { SITE, VAT_NOTE } from '../../data/site.js';
+import { SITE, VAT_NOTE, SHIPPING } from '../../data/site.js';
 export function getStaticPaths() {
   return [
     ...PRODUCTS.map((p) => ({ params: { slug: p.id }, props: { p } })),
@@ -16,24 +16,55 @@ const v0 = p.variants[0];
 const offerVariants = p.variants.filter(isBuyable).length ? p.variants.filter(isBuyable) : p.variants;
 const others = PRODUCTS.filter((x) => x.id !== p.id);
 const url = new URL(`/produkt/${p.id}`, Astro.site).href;
-const jsonLd = {
+// Dane dla Google (wyniki z ceną, karty produktów, Google Merchant): każdy wariant, który da się teraz kupić, jako osobna
+// oferta z dostawą (InPost 20 zł, 1–5 dni roboczych + 0–1 dzień obsługi) i zwrotem (14 dni, koszt odesłania po stronie kupującego).
+const shippingDetails = {
+  '@type': 'OfferShippingDetails',
+  shippingRate: { '@type': 'MonetaryAmount', value: (SHIPPING.paczkomat.price / 100).toFixed(2), currency: 'PLN' },
+  shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'PL' },
+  deliveryTime: {
+    '@type': 'ShippingDeliveryTime',
+    handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
+    transitTime: { '@type': 'QuantitativeValue', minValue: SHIPPING.paczkomat.days[0], maxValue: SHIPPING.paczkomat.days[1], unitCode: 'DAY' },
+  },
+};
+const returnPolicy = {
+  '@type': 'MerchantReturnPolicy',
+  applicableCountry: 'PL',
+  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+  merchantReturnDays: 14,
+  returnMethod: 'https://schema.org/ReturnByMail',
+  returnFees: 'https://schema.org/ReturnShippingFees',
+};
+const jsonLd = [{
   '@context': 'https://schema.org',
   '@type': 'Product',
   name: p.name,
   description: p.description,
   image: p.images.map((i) => new URL(i, Astro.site).href),
   brand: { '@type': 'Brand', name: p.brand || 'Darthub' },
-  offers: {
-    '@type': 'AggregateOffer',
+  sku: p.id,
+  offers: offerVariants.filter((v) => Number.isInteger(v.price)).map((v) => ({
+    '@type': 'Offer',
+    sku: `${p.id}-${v.id}`,
+    name: v.name ? `${p.name} – ${v.name}` : p.name,
+    price: (v.price / 100).toFixed(2),
     priceCurrency: 'PLN',
-    lowPrice: (Math.min(...offerVariants.map((v) => v.price)) / 100).toFixed(2),
-    highPrice: (Math.max(...offerVariants.map((v) => v.price)) / 100).toFixed(2),
-    offerCount: offerVariants.length,
-    availability: 'https://schema.org/InStock',
-    url,
+    availability: isBuyable(v) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+    itemCondition: 'https://schema.org/NewCondition',
+    url: p.variants.length > 1 ? `${url}?wariant=${v.id}` : url,
     seller: { '@type': 'Organization', name: 'Darthub' },
-  },
-};
+    shippingDetails,
+    hasMerchantReturnPolicy: returnPolicy,
+  })),
+}, {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Sklep', item: new URL('/sklep', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: p.name, item: url },
+  ],
+}];
 ---
 <Base noindex={HIDDEN_PRODUCTS.includes(p)} title={p.seoTitle || p.name} description={`${p.short} ${VAT_NOTE} Wysyłka InPost 1–5 dni.`} image={p.images[0]} jsonLd={jsonLd}>
   <section class="section" style="padding-top:40px">
@@ -147,6 +178,10 @@ const jsonLd = {
   const add = document.getElementById('add') as HTMLButtonElement;
   document.querySelectorAll<HTMLInputElement>('input[name=variant]').forEach((r) =>
     r.addEventListener('change', () => { price.textContent = r.dataset.price!; }));
+  // ?wariant=<id> (linki z Google Merchant / reklam produktowych): od razu ta wersja i jej cena
+  { const w = new URLSearchParams(location.search).get('wariant');
+    const r = w ? document.querySelector<HTMLInputElement>(`input[name=variant][value="${CSS.escape(w)}"]`) : null;
+    if (r) { r.checked = true; price.textContent = r.dataset.price!; } }
   document.querySelectorAll<HTMLButtonElement>('[data-q]').forEach((b) =>
     b.addEventListener('click', () => { qty.value = String(Math.min(10, Math.max(1, (+qty.value || 1) + +b.dataset.q!))); }));
   const viewed = gaItem(id, add.dataset.defaultVariant!, 1);

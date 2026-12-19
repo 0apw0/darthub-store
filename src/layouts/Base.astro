@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, VAT_NOTE, GA_ID, SOCIAL, PAYU_LIVE } from '../data/site.js';
+import { SITE, VAT_NOTE, GA_ID, ADS_ID, SOCIAL, PAYU_LIVE } from '../data/site.js';
 import { UPDATE_PUBLISHED } from '../data/aktualizacja.js';
 const { title, jsonLd, noindex = false, image = '/img/zestaw.jpg', description = 'Elektroniczna tarcza do darta od polskiego producenta: ring detekcyjny z oświetleniem LED i konsola z pionowym ekranem na własnym oprogramowaniu Darthub. Do domu i do pubu. Od 1399 zł, bez abonamentu, faktura (zwolnienie z VAT).' } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site).href;
@@ -25,7 +25,7 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
   {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   <link rel="icon" href="/favicon.png" />
   {GA_ID && (
-    <script is:inline define:vars={{ GA_ID }}>
+    <script is:inline define:vars={{ GA_ID, ADS_ID }}>
       // Google Analytics 4 w trybie zgody: skrypt Google ładuje się dopiero po kliknięciu „Akceptuję”.
       window.dhGAID = GA_ID;
       window.dataLayer = window.dataLayer || [];
@@ -34,13 +34,15 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
       window.dhStartGA = function () {
         if (window.dhGA) return;
         window.dhGA = true;
-        gtag('consent', 'update', { analytics_storage: 'granted' });
+        // Google Ads (gdy ustawione ADS_ID): po zgodzie pomiar konwersji z reklam; personalizacja reklam zostaje wyłączona.
+        gtag('consent', 'update', ADS_ID ? { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted' } : { analytics_storage: 'granted' });
         var s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
         document.head.appendChild(s);
         gtag('js', new Date());
         gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+        if (ADS_ID) gtag('config', ADS_ID, { allow_ad_personalization_signals: false });
       };
       try { if (localStorage.getItem('darthub-consent') === 'granted') window.dhStartGA(); } catch (e) {}
     </script>
@@ -123,7 +125,9 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
   </footer>
   {GA_ID && (
     <div id="cc" class="cc" hidden role="dialog" aria-label="Zgoda na pliki cookies">
-      <p>Używam plików cookies Google Analytics, żeby wiedzieć, ile osób odwiedza sklep i co je interesuje. Bez reklam i bez sprzedawania danych. <a href="/polityka-prywatnosci#cookies">Szczegóły</a></p>
+      <p>{ADS_ID
+        ? 'Używam plików cookies Google (Analytics i Ads), żeby wiedzieć, ile osób odwiedza sklep, co je interesuje i która reklama przyprowadziła kupujących. Bez personalizacji reklam i bez sprzedawania danych.'
+        : 'Używam plików cookies Google Analytics, żeby wiedzieć, ile osób odwiedza sklep i co je interesuje. Bez reklam i bez sprzedawania danych.'} <a href="/polityka-prywatnosci#cookies">Szczegóły</a></p>
       <div class="cc-b">
         <button type="button" class="btn ghost" data-cc="denied">Odrzuć</button>
         <button type="button" class="btn" data-cc="granted">Akceptuję</button>
@@ -139,7 +143,7 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
           var b = e.target.closest('[data-cc]');
           if (!b) return;
           var v = b.getAttribute('data-cc');
-          try { localStorage.setItem('darthub-consent', v); } catch (e) {}
+          try { localStorage.setItem('darthub-consent', v); if (v !== 'granted') localStorage.removeItem('darthub-zrodlo'); } catch (e) {}
           cc.hidden = true;
           if (v === 'granted') return window.dhStartGA();
           if (window.dhGA) {
@@ -164,8 +168,10 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
   <script>
     import { refreshCount } from '../scripts/cart.js';
     import { initClickTracking } from '../scripts/analytics.js';
+    import { pageView } from '../scripts/ruch.js';
     refreshCount();
     initClickTracking();
+    pageView();
   </script>
 <script is:inline>(()=>{const r=matchMedia("(prefers-reduced-motion: reduce)");const v=[...document.querySelectorAll("video.loopvid")];if(r.matches)v.forEach(x=>{x.removeAttribute("autoplay");x.pause()});if("IntersectionObserver"in window&&!r.matches){const o=new IntersectionObserver(e=>e.forEach(i=>i.isIntersecting?i.target.play().catch(()=>{}):i.target.pause()));v.forEach(x=>o.observe(x))}})()</script>
 </body>
