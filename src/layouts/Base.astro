@@ -167,5 +167,6 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
     refreshCount();
     initClickTracking();
   </script>
+<script is:inline>(()=>{const r=matchMedia("(prefers-reduced-motion: reduce)");const v=[...document.querySelectorAll("video.loopvid")];if(r.matches)v.forEach(x=>{x.removeAttribute("autoplay");x.pause()});if("IntersectionObserver"in window&&!r.matches){const o=new IntersectionObserver(e=>e.forEach(i=>i.isIntersecting?i.target.play().catch(()=>{}):i.target.pause()));v.forEach(x=>o.observe(x))}})()</script>
 </body>
 </html>

@@ -5,7 +5,7 @@ const IMG = '/img/konsola-ui/';
 export const shot = (name) => `${IMG}${name}.webp`;
 
 // Krótki film z działania interfejsu (MP4 w public/video/). Pusty = sekcja z filmem ukryta.
-export const SOFTWARE_VIDEO = '';
+export const SOFTWARE_VIDEO = '/video/pokaz-ekrany.mp4';
 
 // Skrót na stronę główną.
 export const HIGHLIGHTS = [
