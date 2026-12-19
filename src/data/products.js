@@ -188,18 +188,15 @@ export const formatPrice = (grosze) =>
 export const PROMO = {
   on: true,
   name: 'Promocja świąteczna',
-  banner: 'Promocja świąteczna: pełny zestaw 200 zł taniej',
+  banner: 'Promocja świąteczna: pełny zestaw 100 zł taniej',
   start: '2026-12-19T00:00:00+01:00',
   end: '2026-12-31T23:59:59+01:00',
   kodStacks: false,
   prices: {
-    'pelny-zestaw:zwykla': 119900,
-    'pelny-zestaw:dotykowa': 179900,
-    'pelny-zestaw:zwykla-tarcza': 189900,
-    'pelny-zestaw:dotykowa-tarcza': 249900,
-    'konsola:zwykla': 79900,
-    'konsola:dotykowa': 139900,
-    'ring-detekcyjny:standard': 44900,
+    'pelny-zestaw:zwykla': 129900,
+    'pelny-zestaw:dotykowa': 189900,
+    'pelny-zestaw:zwykla-tarcza': 199900,
+    'pelny-zestaw:dotykowa-tarcza': 259900,
   },
   lowest30: {},
 };
