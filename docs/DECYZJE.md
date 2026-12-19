@@ -119,3 +119,7 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 
 ## Ruchome przebitki z filmu pokazowego (2026-12-19)
 - Właściciel zatwierdził film pokazowy 1080p (`/mnt/project-files/animacja-produktu/final/film-pokazowy-1080p.mp4`) na stronę jako krótkie pętle, nie cały film wszędzie. Pętle (bez dźwięku, autoplay, bez paska podpisów z filmu, 1280×720, 1–2 MB) w `public/video/pokaz-*.mp4` z kadrem `*.jpg`: nagłówek strony głównej (ring zapala się + obrót wokół zestawu), /oprogramowanie „Zobacz, jak to działa” (ekrany konsoli), /dla-firm nad pakietami (telewizor przy tarczy + pub z dwoma stanowiskami). Pod każdą: „Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.” Przy „ogranicz ruch” w systemie pętle stoją; poza ekranem są pauzowane.
+
+## DartHub Klub na stronie dla firm (2026-12-19)
+- Właściciel: panel DartHub Klub (zdalne zarządzanie wszystkimi konsolami lokalu z telefonu lub komputera) to mocny argument dla lokali, ma być na /dla-firm (sekcja `#klub`). Opisujemy tylko to, co działa: ustawienia wszystkim naraz lub jednej (głośność, jasność, język, wygląd, PIN obsługi, ponowne uruchomienie), grupy konsol, zmiany czekają na koniec gry i na powrót sieci. Ceny panelu nie podajemy (nieustalona).
+- Turniej na kilku tarczach naraz NIE jest zbudowany: na stronie wyłącznie z etykietą „Wkrótce”. Usuń etykietę dopiero, gdy wejdzie do wydania dla klientów.
