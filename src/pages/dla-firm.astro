@@ -98,20 +98,35 @@ const perks = [
         </ul>
       </div>
 
-      <div class="card soon">
-        <div>
-          <span class="badge wk">Wkrótce</span>
-          <h3>Turniej na kilku tarczach naraz</h3>
-          <p class="muted">Organizator ustawia turniej raz, w panelu klubu: wybiera tarcze, wpisuje graczy, system pucharowy albo każdy z każdym. Mecze same trafiają na wolne tarcze, na konsoli pojawia się „Twój mecz na tym torze”, a wynik sam wraca do drabinki. Nikt nie biega z kartką. Dziś konsola prowadzi turniej z drabinką na jednej tarczy, wersję na całą salę przygotowujemy.</p>
-        </div>
-        <div class="tmock" aria-hidden="true">
-          <div class="tb"><b>Tor 1</b><span class="p">Ania – Kasia</span></div>
-          <div class="tb"><b>Tor 2</b><span class="p">Marek – Tomek</span></div>
-          <div class="tb"><b>Tor 3</b><span class="w">Ola – Piotr</span></div>
-          <div class="tb"><b>VIP</b><span class="w">Kuba – Bartek</span></div>
-          <div class="tq">Następny: Ewa – Zosia → pierwsza wolna tarcza</div>
-        </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="turniej">
+    <div class="wrap">
+      <span class="badge wk">Wkrótce · DartHub Klub</span>
+      <h2 style="margin-top:12px">Turniej na całą salę. Mecze same znajdują wolną tarczę</h2>
+      <p class="muted" style="max-width:46em">Organizator ustawia turniej raz, w panelu klubu na telefonie albo komputerze. Panel losuje drabinkę, wysyła mecze na wolne tarcze i sam zbiera wyniki. Nikt nie biega z kartką, a goście widzą na telewizorze, kto gra na którym torze.</p>
+      <ol class="tsteps">
+        <li><b>Ustawiasz</b><span>Tarcze (np. całą „Salę główną”), gracze, system pucharowy albo każdy z każdym, 301 lub 501.</span></li>
+        <li><b>Losowanie</b><span>Panel losuje drabinkę, a pierwsze mecze od razu trafiają na wolne tarcze.</span></li>
+        <li><b>Gra</b><span>Na konsoli pojawia się „Twój mecz na tym torze”. Gracze klikają GRAJ, kamery liczą jak zwykle.</span></li>
+        <li><b>Wynik</b><span>Wynik sam wraca do drabinki, a zwolniona tarcza dostaje następny mecz.</span></li>
+      </ol>
+      <figure class="tfig">
+        <img src="/img/turniej/panel.webp" width="2800" height="1180" loading="lazy" alt="Makieta panelu DartHub Klub w trakcie turnieju: stan każdej tarczy, kolejka meczów i drabinka" />
+        <figcaption class="muted">Panel klubu w trakcie turnieju: każda tarcza i jej mecz na żywo, kolejka i drabinka. Mecz można przenieść na inną tarczę albo wpisać wynik ręcznie.</figcaption>
+      </figure>
+      <div class="tpair">
+        <figure><Konsola src="/img/konsola-ui/turniej-tor.webp" alt="Makieta ekranu konsoli Darthub: Twój mecz na tym torze, Ola kontra Piotr, przycisk GRAJ" /><figcaption class="muted">Konsola, która dostała mecz: kto gra, w co i jeden przycisk.</figcaption></figure>
+        <figure class="tvf"><div class="tvframe"><img src="/img/turniej/tv.webp" width="1280" height="720" loading="lazy" alt="Makieta ekranu telewizora z drabinką turnieju i listą meczów na torach" /></div><figcaption class="muted">Telewizor nad barem: drabinka i to, kto teraz gra na którym torze.</figcaption>
+          <ul class="kpts" style="margin-top:22px">
+            <li><b>Tarcza traci sieć w trakcie meczu?</b> Mecz gra się do końca, a wynik idzie do panelu, gdy sieć wróci.</li>
+            <li><b>Gracze nie podeszli?</b> Mecz wraca do kolejki i trafia na inną tarczę.</li>
+            <li><b>Walkower albo pomyłka?</b> Organizator wpisuje lub cofa wynik w panelu.</li>
+          </ul>
+        </figure>
       </div>
+      <p class="muted" style="font-size:.85rem;margin-top:20px">Funkcja w przygotowaniu, ekrany to makiety. Już dziś każda konsola Darthub poprowadzi turniej z drabinką na jednej tarczy. Wersja na wiele tarcz przyjdzie na konsole z aktualizacją.</p>
     </div>
   </section>
 
@@ -233,14 +248,18 @@ const perks = [
 .kpts{list-style:none;padding:0;margin:0;display:grid;gap:14px}
 .kpts li{padding-left:18px;position:relative;color:var(--muted)}.kpts li b{color:var(--text)}
 .kpts li:before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--blue2)}
-.soon{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;padding:26px;margin-top:36px;border-style:dashed}
-@media(max-width:860px){.soon{grid-template-columns:1fr}}
-.soon h3{margin:10px 0 8px}.soon p{margin:0}
 .badge.wk{background:rgba(242,180,65,.15);color:#f2b441;border-color:rgba(242,180,65,.4)}
-.tmock{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tb{background:#121f36;border:1px solid #243656;border-radius:10px;padding:10px;display:grid;gap:2px;font-size:.85rem}
-.tb .p{color:#6a9be6}.tb .w{color:#3ecf8e}
-.tq{grid-column:1/-1;font-size:.8rem;color:var(--muted);padding:8px 10px;border:1px dashed #243656;border-radius:10px}
+.tsteps{list-style:none;counter-reset:t;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){.tsteps{grid-template-columns:1fr 1fr}}@media(max-width:480px){.tsteps{grid-template-columns:1fr}}
+.tsteps li{counter-increment:t;align-content:start;background:var(--card,#1d2129);border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 58px;position:relative;display:grid;gap:4px}
+.tsteps li:before{content:counter(t);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:#477ccb;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.tsteps span{color:var(--muted);font-size:.92rem}
+.tfig{margin:32px 0 0}.tfig img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid #243656;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.tfig figcaption,.tpair figcaption{font-size:.85rem;margin-top:10px}
+.tpair{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:40px;align-items:start;margin-top:36px}
+@media(max-width:760px){.tpair{grid-template-columns:1fr}.tpair>figure:first-child{max-width:280px;margin:0 auto}}
+.tpair figure{margin:0}
+.tvframe{background:#111;border-radius:14px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.5)}.tvframe img{display:block;width:100%;height:auto;border-radius:6px}
 .perks{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:24px}
 .perk{padding:24px}.perk svg{color:var(--blue2);margin-bottom:12px}.perk p{margin:0}
 .pkgs{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:24px;align-items:stretch}
