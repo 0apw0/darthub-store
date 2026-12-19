@@ -184,6 +184,19 @@ const gallery = [1,2,3,4,5,6,7,8].map((n) => `/img/klienci/${n}.jpg`);
 .cmp .us{background:rgba(63,130,220,.1)}
 .cmp thead .us{color:var(--blue2)}
 .cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+@media(max-width:640px){
+  .cmp-wrap{overflow:visible;border:0;border-radius:0}
+  .cmp{min-width:0;background:none}
+  .cmp thead{display:none}
+  .cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:auto}
+  .cmp tr{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+  .cmp tbody th{width:auto;padding:12px 14px 6px;border:0;color:var(--text,#fff);font-weight:700;font-size:1rem}
+  .cmp td{padding:8px 14px 10px;border:0;font-size:.92rem}
+  .cmp td::before{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin-bottom:2px;color:var(--muted)}
+  .cmp td.us::before{content:"Darthub";color:var(--blue2)}
+  .cmp td:not(.us)::before{content:"Systemy premium"}
+  .cmp td:not(.us){color:var(--muted)}
+}
 .small-note{font-size:.85rem;margin-top:10px}
 .b2b-teaser{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:32px;background:linear-gradient(135deg,rgba(63,130,220,.18),var(--card))}
 .b2b-teaser h2{margin-top:10px}
