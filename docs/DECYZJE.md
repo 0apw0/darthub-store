@@ -48,7 +48,7 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 - **Wersja DIY** jest widoczna **tylko na liście /sklep** (`SHOP_ONLY_PRODUCTS`). Nie dodawaj jej na stronę główną, do FAQ ani do linków krzyżowych.
 
 ## Promocja świąteczna (2026-12-19)
-- Właściciel: pełny zestaw **100 zł taniej** od zwykłej ceny (1299 / 1899 / 1999 / 2599 zł), do **31.12.2026 23:59**. Ring, konsola, tarcza i DIY bez promocji.
+- Właściciel: tylko pełny zestaw **z tarczą** 100 zł taniej od zwykłej ceny (standardowa 1999 zamiast 2099, dotykowa 2599 zamiast 2699), do **31.12.2026 23:59**. Pozostałe wersje, ring, konsola, tarcza i DIY bez promocji.
 - Konfiguracja: `PROMO` w `src/data/products.js`. Po końcu strona i serwer same wracają do zwykłych cen; licznik na pasku jest prawdziwy.
 - **Nigdy nie podnosimy ceny przed promocją**, żeby „udawać” obniżkę (dyrektywa Omnibus, UOKiK). Przy promocji pokazujemy najniższą cenę z 30 dni przed obniżką. Po końcu nie włączamy od razu tej samej promocji.
 - Kody twórców nie sumują się z promocją: klient dostaje korzystniejszą cenę (`kodStacks: false`).

@@ -188,13 +188,11 @@ export const formatPrice = (grosze) =>
 export const PROMO = {
   on: true,
   name: 'Promocja świąteczna',
-  banner: 'Promocja świąteczna: pełny zestaw 100 zł taniej',
+  banner: 'Promocja świąteczna: pełny zestaw z tarczą 100 zł taniej',
   start: '2026-12-19T00:00:00+01:00',
   end: '2026-12-31T23:59:59+01:00',
   kodStacks: false,
   prices: {
-    'pelny-zestaw:zwykla': 129900,
-    'pelny-zestaw:dotykowa': 189900,
     'pelny-zestaw:zwykla-tarcza': 199900,
     'pelny-zestaw:dotykowa-tarcza': 259900,
   },
