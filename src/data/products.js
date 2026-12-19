@@ -34,9 +34,9 @@ export const PRODUCTS = [
     images: ['/img/zestaw.jpg', '/img/zestaw-2.jpg', '/img/konsola.jpg', '/img/ring-kamera.jpg'],
     variants: [
       { id: 'zwykla', name: 'z konsolą standardową', price: 139900, ...STD('dotykowa') },
-      { id: 'dotykowa', name: 'z konsolą dotykową', price: 199900 },
+      { id: 'dotykowa', name: 'z konsolą dotykową', price: 199900, recommended: true },
       { id: 'zwykla-tarcza', name: 'z konsolą standardową + tarcza Blade 6, lotki i opona', price: 209900, ...STD('dotykowa-tarcza') },
-      { id: 'dotykowa-tarcza', name: 'z konsolą dotykową + tarcza Blade 6, lotki i opona', price: 269900 },
+      { id: 'dotykowa-tarcza', name: 'z konsolą dotykową + tarcza Blade 6, lotki i opona', price: 269900, recommended: true },
     ],
     features: [
       'Ring z 3 kamerami – automatyczne rozpoznawanie rzutów',
@@ -82,7 +82,7 @@ export const PRODUCTS = [
     images: ['/img/konsola.jpg', '/img/konsola-bok.jpg', '/img/konsola-tyl.jpg', '/img/konsola-zwykla.jpg'],
     variants: [
       { id: 'zwykla', name: 'standardowa', price: 89900, ...STD('dotykowa') },
-      { id: 'dotykowa', name: 'dotykowa', price: 150000 },
+      { id: 'dotykowa', name: 'dotykowa', price: 150000, recommended: true },
     ],
     features: [
       'Duży pionowy ekran – wynik widoczny z linii rzutu',
@@ -171,6 +171,7 @@ const ALL = [...PRODUCTS, ...SHOP_ONLY_PRODUCTS, ...HIDDEN_PRODUCTS, ...ACCESSOR
 
 export const findProduct = (id) => ALL.find((p) => p.id === id);
 export const findVariant = (p, v) => p?.variants.find((x) => x.id === v);
+// recommended: true = wersja polecana (dotykowa): zaznaczona od razu na stronie produktu, z plakietką „Polecana”.
 // Czy wariant można teraz kupić (ma cenę i nie jest chwilowo niedostępny).
 export const isBuyable = (v) => Number.isInteger(v?.price) && !v.unavailable;
 export const UNAVAILABLE_MSG = 'Konsola standardowa jest chwilowo niedostępna. Wersja dotykowa jest dostępna od ręki – zamień ją w koszyku albo zadzwoń lub napisz, a ustalimy termin.';
@@ -188,13 +189,14 @@ export const formatPrice = (grosze) =>
 export const PROMO = {
   on: true,
   name: 'Promocja świąteczna',
-  banner: 'Promocja świąteczna: pełny zestaw z tarczą 100 zł taniej',
+  banner: 'Promocja świąteczna: konsola dotykowa 100 zł taniej, też w zestawie',
   start: '2026-12-19T00:00:00+01:00',
   end: '2026-12-31T23:59:59+01:00',
   kodStacks: false,
   prices: {
-    'pelny-zestaw:zwykla-tarcza': 199900,
+    'pelny-zestaw:dotykowa': 189900,
     'pelny-zestaw:dotykowa-tarcza': 259900,
+    'konsola:dotykowa': 140000,
   },
   lowest30: {},
 };
