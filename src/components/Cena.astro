@@ -1,0 +1,12 @@
+---
+// Cena z promocją: przekreślona zwykła + promocyjna. Po końcu promocji (klasa promo-off na <html>, skrypt w Base)
+// zostaje sama zwykła cena, bez przebudowy strony. `vs` = kilka wariantów → „od” najniższej ceny.
+import { formatPrice, promoPrice, promoShown } from '../data/products.js';
+const { p, vs = p.variants, from = vs.length > 1 } = Astro.props;
+const priced = vs.filter((v) => Number.isInteger(v.price));
+const old = Math.min(...priced.map((v) => v.price));
+const now = promoShown() ? Math.min(...priced.map((v) => promoPrice(p, v) ?? v.price)) : old;
+---
+{now < old
+  ? <span class="cena">{from ? 'od ' : ''}<s class="cena-old">{formatPrice(old)}</s> <span class="cena-new">{formatPrice(now)}</span></span>
+  : <span class="cena">{from ? 'od ' : ''}{formatPrice(old)}</span>}

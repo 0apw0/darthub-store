@@ -70,7 +70,7 @@ import { formatPrice } from '../data/products.js';
 
 <script>
   import { getCart, setQty, addToCart } from '../scripts/cart.js';
-  import { findProduct, findVariant, formatPrice, UNAVAILABLE_MSG } from '../data/products.js';
+  import { findProduct, findVariant, formatPrice, UNAVAILABLE_MSG, PROMO, priceNow, promoLive } from '../data/products.js';
   import { SHIPPING, SITE } from '../data/site.js';
   import { track, gaItems, gaValue, gaIds } from '../scripts/analytics.js';
   import { savedKod, saveKod, KOD_RX, pageViewDone, visitSource } from '../scripts/ruch.js';
@@ -127,7 +127,7 @@ import { formatPrice } from '../data/products.js';
         saveKod(kod.code);
         ($('kodIn') as HTMLInputElement).value = kod.code;
         ($('kodBox') as HTMLDetailsElement).open = true;
-        kodMsg(kod.pct ? `Kod ${kod.code} działa: −${String(kod.pct).replace('.', ',')}% na produkty.` : `Kod ${kod.code} zapisany przy zamówieniu.`, true);
+        kodMsg(kod.pct ? `Kod ${kod.code} działa: −${String(kod.pct).replace('.', ',')}% na produkty.${!PROMO.kodStacks && promoLive() ? ' Nie łączy się z promocją: liczymy korzystniejszą cenę.' : ''}` : `Kod ${kod.code} zapisany przy zamówieniu.`, true);
         track('kod', { code: kod.code }, { own: true });
       } else {
         kod = null; saveKod('');
@@ -147,19 +147,25 @@ import { formatPrice } from '../data/products.js';
     let sub = 0;
     $('lines').innerHTML = cart.map((l: any) => {
       const p = findProduct(l.id)!, v = findVariant(p, l.variant)!;
-      sub += v.price * l.qty;
+      const u = priceNow(p, v);
+      sub += u * l.qty;
       return `<div class="card line">
         <img src="${p.images[0] || '/favicon.png'}" alt="">
-        <div class="ln"><a href="/produkt/${p.id}"><b>${p.name}</b></a>${v.name ? `<div class="muted">${v.name}</div>` : ''}<div class="muted">${formatPrice(v.price)} / szt.</div></div>
+        <div class="ln"><a href="/produkt/${p.id}"><b>${p.name}</b></a>${v.name ? `<div class="muted">${v.name}</div>` : ''}<div class="muted">${u < v.price ? `<s>${formatPrice(v.price)}</s> <b class="cena-new">${formatPrice(u)}</b> / szt. · ${PROMO.name}` : `${formatPrice(v.price)} / szt.`}</div></div>
         <div class="qty"><button data-id="${p.id}" data-v="${v.id}" data-d="-1" aria-label="Mniej">−</button><span>${l.qty}</span><button data-id="${p.id}" data-v="${v.id}" data-d="1" aria-label="Więcej">+</button></div>
-        <div class="lp">${formatPrice(v.price * l.qty)}</div>
+        <div class="lp">${formatPrice(u * l.qty)}</div>
         <button class="rm" data-id="${p.id}" data-v="${v.id}" data-d="-99" aria-label="Usuń">✕</button>
         ${v.unavailable ? offBox(p, v) : ''}
       </div>`;
     }).join('');
     const ship = SHIPPING[delivery()].price;
     // rabat z kodu: liczony tak samo jak na serwerze (każda sztuka zaokrąglona do grosza); serwer i tak liczy sam
-    const disc = kod ? cart.reduce((s: number, l: any) => { const v = findVariant(findProduct(l.id), l.variant)!; return s + (v.price - Math.round(v.price * (100 - kod.pct) / 100)) * l.qty; }, 0) : 0;
+    // kod a promocja: bez PROMO.kodStacks liczy się lepsza z dwóch cen (jak na serwerze)
+    const disc = kod ? cart.reduce((s: number, l: any) => {
+      const p = findProduct(l.id)!, v = findVariant(p, l.variant)!, u = priceNow(p, v);
+      const k = Math.round((PROMO.kodStacks ? u : v.price) * (100 - kod.pct) / 100);
+      return s + Math.max(0, u - k) * l.qty;
+    }, 0) : 0;
     $('discRow').hidden = !disc;
     $('discLabel').textContent = kod ? `Rabat (kod ${kod.code}, −${String(kod.pct).replace('.', ',')}%)` : 'Rabat';
     $('disc').textContent = '−' + formatPrice(disc);
@@ -249,7 +255,7 @@ import { formatPrice } from '../data/products.js';
   :global(.line img){width:64px;height:64px;grid-area:i} :global(.line .ln){grid-area:n} :global(.line .qty){grid-area:q;justify-self:start}
   :global(.line .lp){grid-area:p} :global(.line .rm){grid-area:r}}
 .ship{padding:22px;margin-top:20px;display:grid;gap:10px}
-.ship[hidden]{display:none}
+.ship[hidden],.row[hidden]{display:none}
 .ship h3{margin:0 0 4px}
 .opt{cursor:pointer;position:relative}
 .opt input{position:absolute;opacity:0}

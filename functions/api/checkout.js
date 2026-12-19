@@ -1,6 +1,7 @@
 import { stripe } from '../_lib/stripe.js';
 import { gaServerMode } from '../_lib/ga.js';
 import { applyKod, json, orderNumber, parseCheckout } from '../_lib/order.js';
+import { PROMO } from '../../src/data/products.js';
 import { payuAllowed, createPayuOrder, parseBuyer } from '../_lib/payu.js';
 
 // Jeden endpoint, dwie bramki: body.method === 'payu' → PayU (BLIK, przelewy, karty, Apple/Google Pay),
@@ -72,7 +73,7 @@ export async function onRequestPost({ request, env }) {
       { key: 'nip', label: { type: 'custom', custom: 'NIP do faktury (opcjonalnie)' }, type: 'text', optional: true, text: { maximum_length: 20 } },
     ],
     metadata: { order_number: nr, delivery, paczkomat, summary: summary.slice(0, 480), ga_cid: gaCid, ga_sid: gaSid, ga_items: gaItems,
-      kod, rabat: discount ? String(discount) : '', zrodlo },
+      kod, rabat: discount ? String(discount) : '', zrodlo, promocja: c.promo ? PROMO.name : '' },
     payment_intent_data: { description: `Zamówienie ${nr}`, metadata: { order_number: nr, delivery, paczkomat } },
     custom_text: {
       submit: { message: delivery === 'paczkomat' ? `Paczka trafi do paczkomatu ${paczkomat}. Telefon jest potrzebny do powiadomienia SMS od InPost.` : 'Paczkę dostarczy kurier InPost na podany adres.' },
