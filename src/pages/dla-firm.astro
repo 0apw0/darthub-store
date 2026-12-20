@@ -106,7 +106,7 @@ const perks = [
       <span class="badge wk">Wkrótce · DartHub Klub</span>
       <h2 style="margin-top:12px">Turniej na całą salę. Mecze same znajdują wolną tarczę</h2>
       <p class="muted" style="max-width:46em">Organizator ustawia turniej raz, w panelu klubu na telefonie albo komputerze. Panel losuje drabinkę, wysyła mecze na wolne tarcze i sam zbiera wyniki. Nikt nie biega z kartką, a goście widzą na telewizorze, kto gra na którym torze.</p>
-      <figure class="tfig tpub"><img src="/img/turniej/pub-a.jpg" width="1600" height="900" loading="lazy" alt="Wizualizacja sali z czterema stanowiskami Darthub: najbliższa konsola wywołuje mecz turnieju, na tylnej ścianie telewizor z drabinką" /><figcaption class="muted">Wizualizacja. Najbliższa konsola wywołuje mecz turnieju, a telewizor na tylnej ścianie pokazuje drabinkę i to, kto gra na którym torze.</figcaption></figure>
+      <figure class="tfig tpub"><video class="loopvid" poster="/video/turniej.jpg" autoplay muted loop playsinline preload="metadata" width="1600" height="900" aria-label="Wizualizacja sali z czterema stanowiskami Darthub: kamera przesuwa się wzdłuż tarcz do telewizora z drabinką turnieju, w którym zmienia się wynik"><source src="/video/turniej.webm" type="video/webm" /><source src="/video/turniej.mp4" type="video/mp4" /></video><figcaption class="muted">Wizualizacja. Najbliższa konsola wywołuje mecz turnieju, a telewizor na tylnej ścianie pokazuje drabinkę i to, kto gra na którym torze.</figcaption></figure>
       <ol class="tsteps">
         <li><b>Ustawiasz</b><span>Tarcze (np. całą „Salę główną”), gracze, system pucharowy albo każdy z każdym, 301 lub 501.</span></li>
         <li><b>Losowanie</b><span>Panel losuje drabinkę, a pierwsze mecze od razu trafiają na wolne tarcze.</span></li>
@@ -255,7 +255,7 @@ const perks = [
 .tsteps li{counter-increment:t;align-content:start;background:var(--card,#1d2129);border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 58px;position:relative;display:grid;gap:4px}
 .tsteps li:before{content:counter(t);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:#477ccb;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
 .tsteps span{color:var(--muted);font-size:.92rem}
-.tfig{margin:32px 0 0}.tpub{margin:28px 0 0}.tfig img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid #243656;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.tfig{margin:32px 0 0}.tpub{margin:28px 0 0}.tfig img,.tfig video{display:block;width:100%;height:auto;border-radius:18px;border:1px solid #243656;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .tfig figcaption,.tpair figcaption{font-size:.85rem;margin-top:10px}
 .tpair{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:40px;align-items:start;margin-top:36px}
 @media(max-width:760px){.tpair{grid-template-columns:1fr}.tpair>figure:first-child{max-width:280px;margin:0 auto}}
