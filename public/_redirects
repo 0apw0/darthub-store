@@ -1,0 +1,3 @@
+# Krótki adres strony wyniku na telewizorze (konsola pokazuje „darthubpl.com/tv”).
+/tv    /gra/?tv=1    302
+/tv/   /gra/?tv=1    302
