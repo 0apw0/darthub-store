@@ -20,6 +20,10 @@ const src = file || embed(SITE.installVideo);
   ) : (
     <p class="muted">Film pojawi się tu wkrótce.</p>
   )}
+  <div class="card tip">
+    <h2>Wskazówka: groty lotek</h2>
+    <p>Do gry używaj lotek z <strong>czarnymi albo innymi kolorowymi, matowymi grotami</strong>. Błyszczące, srebrne groty odbijają tarczę i zlewają się z nią, więc kamery gorzej widzą, gdzie wbiła się lotka.</p>
+  </div>
   <h2>Potrzebujesz pomocy?</h2>
   <p>Jeśli coś nie działa, <a href="/kontakt">napisz do nas</a> – pomożemy przy konfiguracji.</p>
   <p><a class="btn" href="/produkt/ring-detekcyjny">Zobacz ring detekcyjny</a></p>
@@ -29,5 +33,8 @@ const src = file || embed(SITE.installVideo);
 .video-f{margin:24px 0}
 .video-f .video{margin:0 0 8px}
 .video-f figcaption{font-size:14px}
+.tip{padding:16px 20px;margin:24px 0}
+.tip h2{margin:0 0 8px;font-size:1.15em}
+.tip p{margin:0}
 .video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
