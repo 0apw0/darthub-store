@@ -180,6 +180,9 @@ export const findVariant = (p, v) => p?.variants.find((x) => x.id === v);
 // recommended: true = wersja polecana (dotykowa): zaznaczona od razu na stronie produktu, z plakietką „Polecana”.
 // Czy wariant można teraz kupić (ma cenę i nie jest chwilowo niedostępny).
 export const isBuyable = (v) => Number.isInteger(v?.price) && !v.unavailable;
+// Krótka etykieta przy wersji i przy cenie „od”, gdy najtańsza wersja jest chwilowo niedostępna.
+export const UNAVAILABLE_TAG = 'Chwilowo niedostępna';
+export const fromUnavailable = (p) => { const vs = p.variants.filter((v) => Number.isInteger(v.price)); const min = Math.min(...vs.map((v) => v.price)); return vs.length > 1 && vs.some((v) => v.unavailable && v.price === min); };
 export const UNAVAILABLE_MSG = 'Konsola standardowa jest chwilowo niedostępna. Wersja dotykowa jest dostępna od ręki – zamień ją w koszyku albo zadzwoń lub napisz, a ustalimy termin.';
 export const formatPrice = (grosze) =>
   (grosze / 100).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/,00$/, '') + ' zł';

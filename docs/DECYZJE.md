@@ -58,6 +58,8 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 ## Konsola standardowa chwilowo niedostępna (od 2026-12-10)
 - Brak monitorów: `STANDARD_CONSOLE_AVAILABLE = false` w `src/data/products.js` (PR 14).
 - Na stronie produktu wersje ze standardową konsolą wyglądają normalnie i można je dodać do koszyka (tak chce właściciel).
+- (2026-12-22, zmiana) Właściciel: wersja standardowa ma już na stronie produktu etykietę **„Chwilowo niedostępna”** (i komunikat po jej wybraniu). Cena „od” zostaje liczona od wersji standardowej; przy każdej takiej cenie jest dopisek, że standardowa jest chwilowo niedostępna. Koszyk i serwer blokują ją jak dotąd.
+- (2026-12-22) Właściciel: **bez rat** w sklepie. Pakiety dla firm zostają z „Wycena indywidualna”. Produkt powstaje w Katowicach (potwierdzone). Prawdziwego filmu z rzutu na razie nie ma (`SITE.proofVideo` puste).
 - Dopiero koszyk mówi, że są niedostępne, proponuje „Zamień na dotykową” i kontakt, a zamówienie blokuje koszyk i serwer.
 - Zmień na `true` **dopiero, gdy właściciel powie**, że monitory wróciły.
 

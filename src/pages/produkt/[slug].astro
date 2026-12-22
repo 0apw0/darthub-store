@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { PRODUCTS, SHOP_ONLY_PRODUCTS, HIDDEN_PRODUCTS, ACCESSORIES, formatPrice, findProduct, isBuyable, RING_SPECS, CONSOLE_SPECS, CONSOLE_MOUNT_NOTE, PROMO, promoShown, promoPrice, lowest30 } from '../../data/products.js';
+import { PRODUCTS, SHOP_ONLY_PRODUCTS, HIDDEN_PRODUCTS, ACCESSORIES, formatPrice, findProduct, isBuyable, RING_SPECS, CONSOLE_SPECS, CONSOLE_MOUNT_NOTE, PROMO, promoShown, promoPrice, lowest30, UNAVAILABLE_TAG, UNAVAILABLE_MSG } from '../../data/products.js';
 import Cena from '../../components/Cena.astro';
 import { ACCURACY, SITE, VAT_NOTE, SHIPPING } from '../../data/site.js';
 import { REVIEWS, REVIEWS_RATING } from '../../data/reviews.js';
@@ -102,8 +102,8 @@ const jsonLd = [{
               <legend>{p.id === 'pelny-zestaw' ? 'Wybierz wersję' : 'Wersja konsoli'}</legend>
               {p.variants.map((v, i) => (
                 <label class="var">
-                  <input type="radio" name="variant" value={v.id} data-price={priceHtml(v)} data-omni={omni(v)} checked={v === v0} />
-                  <span><b>{v.name.charAt(0).toUpperCase() + v.name.slice(1)}{v.recommended && <i class="rec">Polecana</i>}{v.hint && <small>{v.hint}</small>}</b><em set:html={priceHtml(v)} /></span>
+                  <input type="radio" name="variant" value={v.id} data-price={priceHtml(v)} data-omni={omni(v)} data-off={v.unavailable ? '1' : undefined} checked={v === v0} />
+                  <span><b>{v.name.charAt(0).toUpperCase() + v.name.slice(1)}{v.recommended && <i class="rec">Polecana</i>}{v.unavailable && <i class="rec off">{UNAVAILABLE_TAG}</i>}{v.hint && <small>{v.hint}</small>}</b><em set:html={priceHtml(v)} /></span>
                 </label>
               ))}
             </fieldset>
@@ -112,6 +112,7 @@ const jsonLd = [{
             <div class="qty"><button type="button" data-q="-1" aria-label="Mniej">−</button><input id="qty" type="number" min="1" max="10" value="1" aria-label="Ilość" /><button type="button" data-q="1" aria-label="Więcej">+</button></div>
             <button class="btn big" id="add" data-default-variant={v0.id}>Dodaj do koszyka</button>
           </div>
+          {p.variants.some((v) => v.unavailable) && <p class="offnote" id="offNote" hidden={!v0.unavailable}>{UNAVAILABLE_MSG}</p>}
           {SITE.phone && <p class="askbuy">Pytanie przed zakupem? Zadzwoń: <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a></p>}
           <div class="added" id="added" hidden>✓ Dodano do koszyka. <a href="/koszyk">Przejdź do koszyka →</a></div>
           <ul class="trustbox">
@@ -202,7 +203,7 @@ const jsonLd = [{
   const add = document.getElementById('add') as HTMLButtonElement;
   const omni = document.getElementById('omni');
   const stick = document.getElementById('stick')!, stickPrice = document.getElementById('stickPrice')!;
-  const showPrice = (r: HTMLInputElement) => { price.innerHTML = r.dataset.price!; stickPrice.innerHTML = r.dataset.price!; if (omni) { omni.textContent = r.dataset.omni || ''; omni.hidden = !r.dataset.omni; } };
+  const showPrice = (r: HTMLInputElement) => { price.innerHTML = r.dataset.price!; stickPrice.innerHTML = r.dataset.price!; { const o = document.getElementById('offNote'); if (o) o.hidden = !r.dataset.off; } if (omni) { omni.textContent = r.dataset.omni || ''; omni.hidden = !r.dataset.omni; } };
   document.querySelectorAll<HTMLInputElement>('input[name=variant]').forEach((r) =>
     r.addEventListener('change', () => showPrice(r)));
   // ?wariant=<id> (linki z Google Merchant / reklam produktowych): od razu ta wersja i jej cena
@@ -274,6 +275,9 @@ const jsonLd = [{
 .buy .btn{flex:1;min-width:0;white-space:nowrap}
 .askbuy{margin:10px 0 0;font-size:.92rem;color:var(--muted)}.askbuy a{font-weight:600;white-space:nowrap}
 .added{margin-top:14px;color:var(--ok)}
+.rec.off{background:rgba(255,190,60,.16);color:#ffd27a}
+.var:has(input[data-off]) span{opacity:.75}
+.offnote{margin:12px 0 0;font-size:.9rem;background:rgba(255,190,60,.1);border:1px solid rgba(255,190,60,.35);color:#ffd27a;padding:10px 14px;border-radius:12px}
 .rec{font-style:normal;font-size:.72rem;font-weight:600;background:rgba(63,130,220,.18);color:var(--blue2);border-radius:999px;padding:.15em .7em;margin-left:8px;vertical-align:2px;white-space:nowrap}
 .omni{color:var(--muted);font-size:.85rem;margin:-10px 0 10px}
 .promo-box{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;background:rgba(255,77,77,.1);border:1px solid rgba(255,107,107,.45);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:.95rem}

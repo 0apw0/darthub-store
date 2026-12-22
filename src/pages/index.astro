@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Cena from '../components/Cena.astro';
-import { PRODUCTS, findProduct, RING_SPECS, CONSOLE_SPECS, promoShown, promoPrice } from '../data/products.js';
+import { PRODUCTS, findProduct, RING_SPECS, CONSOLE_SPECS, promoShown, promoPrice, fromUnavailable } from '../data/products.js';
 import { SITE, VAT_NOTE, SOCIAL, ACCURACY } from '../data/site.js';
 import { REVIEWS, REVIEWS_RATING } from '../data/reviews.js';
 import Konsola from '../components/Konsola.astro';
@@ -40,7 +40,7 @@ const MIEJSCA = [['dom-salon', 'W salonie', 'Zestaw Darthub na ścianie w saloni
       </div>
       <figure class="hero-fig"><video class="hero-img loopvid" src="/video/pokaz-hero.mp4" poster="/video/pokaz-hero.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Pełny zestaw Darthub: ring z kamerami i oświetleniem LED zapala się na ścianie, obok konsola i telewizor z wynikiem"></video><figcaption>Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.</figcaption></figure>
       <div class="h-bot">
-        <p class="h-price"><span class="muted">Komplet: ring z kamerami + konsola z ekranem</span><b><Cena p={zestaw} /></b>{promoDotyk && <span class="h-promo promo-only">🎄 Z ekranem dotykowym teraz <Cena p={zestaw} vs={[zDotyk]} from={false} /></span>}</p>
+        <p class="h-price"><span class="muted">Komplet: ring z kamerami + konsola z ekranem</span><b><Cena p={zestaw} /></b>{promoDotyk && <span class="h-promo promo-only">🎄 Z ekranem dotykowym teraz <Cena p={zestaw} vs={[zDotyk]} from={false} /></span>}{fromUnavailable(zestaw) && <small class="muted h-off">Wersja standardowa chwilowo niedostępna, dotykowa dostępna od ręki.</small>}</p>
         <div class="cta" id="hero-cta">
           <a class="btn big" href="/produkt/pelny-zestaw">Zobacz zestaw</a>
           <a class="btn ghost big" href="#jak-to-dziala">Jak to działa?</a>
@@ -108,11 +108,11 @@ const MIEJSCA = [['dom-salon', 'W salonie', 'Zestaw Darthub na ścianie w saloni
       <div class="grid3 pick">
         <a class="card pk top" href="/produkt/pelny-zestaw">
           <img src="/img/zestaw.jpg" alt="Pełny zestaw Darthub: ring i konsola" loading="lazy" />
-          <div class="pk-b"><div class="bdg">{promoDotyk && <span class="badge promo-badge promo-only">Promocja</span>}<span class="badge">Najczęściej wybierany</span></div><small>Mam tarczę, chcę resztę</small><h3>Pełny zestaw</h3><p class="muted">Ring z kamerami i konsola z ekranem. Zawieszasz i grasz.</p><div class="price"><Cena p={zestaw} /></div><span class="btn">Zobacz zestaw</span></div>
+          <div class="pk-b"><div class="bdg">{promoDotyk && <span class="badge promo-badge promo-only">Promocja</span>}<span class="badge">Najczęściej wybierany</span></div><small>Mam tarczę, chcę resztę</small><h3>Pełny zestaw</h3><p class="muted">Ring z kamerami i konsola z ekranem. Zawieszasz i grasz.</p><div class="price"><Cena p={zestaw} /></div>{fromUnavailable(zestaw) && <small class="muted">Wersja standardowa chwilowo niedostępna.</small>}<span class="btn">Zobacz zestaw</span></div>
         </a>
         <a class="card pk" href="/produkt/pelny-zestaw?wariant=dotykowa-tarcza">
           <img src="/img/tarcza-blade6.jpg" alt="Tarcza Winmau Blade 6 z oponą i lotkami" loading="lazy" />
-          <div class="pk-b"><small>Zaczynam od zera</small><h3>Zestaw z tarczą i lotkami</h3><p class="muted">Pełny zestaw oraz tarcza Winmau Blade 6, opona i lotki. Całe stanowisko w jednej paczce.</p><div class="price"><Cena p={zestaw} vs={zTarcza} /></div><span class="btn ghost">Zobacz</span></div>
+          <div class="pk-b"><small>Zaczynam od zera</small><h3>Zestaw z tarczą i lotkami</h3><p class="muted">Pełny zestaw oraz tarcza Winmau Blade 6, opona i lotki. Całe stanowisko w jednej paczce.</p><div class="price"><Cena p={zestaw} vs={zTarcza} /></div>{fromUnavailable(zestaw) && <small class="muted">Wersja standardowa chwilowo niedostępna.</small>}<span class="btn ghost">Zobacz</span></div>
         </a>
         <a class="card pk" href="/produkt/ring-detekcyjny">
           <img src={ring.images[0]} alt="Ring detekcyjny Darthub" loading="lazy" />
@@ -192,6 +192,7 @@ const MIEJSCA = [['dom-salon', 'W salonie', 'Zestaw Darthub na ścianie w saloni
 .blue{color:var(--blue2)}
 .rating{display:inline-block;color:var(--muted)!important;font-size:.92rem;margin-bottom:14px}.rating b{color:var(--text)}
 .lead{font-size:1.15rem;color:var(--muted);max-width:32em;margin:0}
+.h-off{font-size:.82rem}.pk-b small.muted{color:var(--muted);font-weight:400}
 .h-promo{font-size:.95rem;font-weight:600}.bdg{display:flex;flex-wrap:wrap;gap:6px}
 .h-price{display:grid;gap:2px;margin:24px 0 0}.h-price b{font-size:1.9rem;line-height:1.2}.h-price .muted{font-size:.92rem}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 18px}
