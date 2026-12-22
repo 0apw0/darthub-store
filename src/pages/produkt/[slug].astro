@@ -101,7 +101,7 @@ const jsonLd = [{
               {p.variants.map((v, i) => (
                 <label class="var">
                   <input type="radio" name="variant" value={v.id} data-price={priceHtml(v)} data-omni={omni(v)} checked={v === v0} />
-                  <span><b>{v.name.charAt(0).toUpperCase() + v.name.slice(1)}{v.recommended && <i class="rec">Polecana</i>}</b><em set:html={priceHtml(v)} /></span>
+                  <span><b>{v.name.charAt(0).toUpperCase() + v.name.slice(1)}{v.recommended && <i class="rec">Polecana</i>}{v.hint && <small>{v.hint}</small>}</b><em set:html={priceHtml(v)} /></span>
                 </label>
               ))}
             </fieldset>
@@ -133,8 +133,8 @@ const jsonLd = [{
           </div>
         <div class="side">
           <div class="card box"><h3>W zestawie</h3><ul>{p.inBox.map((f) => <li>{f}</li>)}</ul></div>
-          {['konsola', 'pelny-zestaw'].includes(p.id) && <div class="card box"><h3>Wymiary i montaż konsoli</h3><dl class="specs">{CONSOLE_SPECS.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl><p class="muted" style="margin:12px 0 0;font-size:.9rem">{CONSOLE_MOUNT_NOTE}</p></div>}
-          {p.specs === 'ring' && <div class="card box"><h3>Wymiary ringu</h3><dl class="specs">{RING_SPECS.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl></div>}
+          {p.specs === 'ring' && <details class="card box fold"><summary>Wymiary ringu</summary><dl class="specs">{RING_SPECS.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl></details>}
+          {['konsola', 'pelny-zestaw'].includes(p.id) && <details class="card box fold"><summary>Wymiary i montaż konsoli</summary><dl class="specs">{CONSOLE_SPECS.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl><p class="muted" style="margin:12px 0 0;font-size:.9rem">{CONSOLE_MOUNT_NOTE}</p></details>}
         </div>
       </div>
 
@@ -172,6 +172,7 @@ const jsonLd = [{
       ))}</div>
     </div>
   </section>
+  <div class="stick" id="stick" hidden><span><small>{p.name}</small><b id="stickPrice" set:html={priceHtml(v0)} /></span><button class="btn" id="stickAdd" type="button">Dodaj do koszyka</button></div>
 </Base>
 
 <script>
@@ -188,7 +189,8 @@ const jsonLd = [{
   const qty = document.getElementById('qty') as HTMLInputElement;
   const add = document.getElementById('add') as HTMLButtonElement;
   const omni = document.getElementById('omni');
-  const showPrice = (r: HTMLInputElement) => { price.innerHTML = r.dataset.price!; if (omni) { omni.textContent = r.dataset.omni || ''; omni.hidden = !r.dataset.omni; } };
+  const stick = document.getElementById('stick')!, stickPrice = document.getElementById('stickPrice')!;
+  const showPrice = (r: HTMLInputElement) => { price.innerHTML = r.dataset.price!; stickPrice.innerHTML = r.dataset.price!; if (omni) { omni.textContent = r.dataset.omni || ''; omni.hidden = !r.dataset.omni; } };
   document.querySelectorAll<HTMLInputElement>('input[name=variant]').forEach((r) =>
     r.addEventListener('change', () => showPrice(r)));
   // ?wariant=<id> (linki z Google Merchant / reklam produktowych): od razu ta wersja i jej cena
@@ -207,6 +209,12 @@ const jsonLd = [{
     document.getElementById('added')!.hidden = false;
     add.textContent = '✓ Dodano';
     setTimeout(() => (add.textContent = 'Dodaj do koszyka'), 1800);
+  });
+  // Pasek z ceną i przyciskiem na telefonie, gdy główny przycisk „Dodaj do koszyka” jest poza ekranem.
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { stick.hidden = e.isIntersecting; }).observe(add);
+  document.getElementById('stickAdd')!.addEventListener('click', (ev) => {
+    add.click(); const b = ev.currentTarget as HTMLButtonElement; b.textContent = '✓ Dodano';
+    setTimeout(() => { location.href = '/koszyk'; }, 500);
   });
   const main = document.getElementById('mainImg') as HTMLImageElement;
   document.querySelectorAll<HTMLButtonElement>('.th').forEach((t) => t.addEventListener('click', () => {
@@ -232,6 +240,10 @@ const jsonLd = [{
 .var{display:block;cursor:pointer;position:relative}
 .var input{position:absolute;opacity:0}
 .var span{display:flex;justify-content:space-between;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;transition:.15s}
+.var small{display:block;font-weight:400;color:var(--muted);font-size:.85rem;margin-top:2px}
+.fold summary{cursor:pointer;font-weight:700;font-size:1.1rem}.fold[open] summary{margin-bottom:14px}
+.stick{display:none}
+@media(max-width:860px){.stick{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(30,30,32,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line)}.stick[hidden]{display:none}.stick span{display:grid;min-width:0}.stick small{color:var(--muted);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stick b{font-size:1.1rem}.stick .btn{padding:.7em 1.3em;white-space:nowrap}:global(.ftr){padding-bottom:96px}}
 .var em{font-style:normal;color:var(--muted);white-space:nowrap}
 .var input:checked + span{border-color:var(--blue);background:rgba(63,130,220,.1)}
 .var input:focus-visible + span{outline:2px solid var(--blue2)}

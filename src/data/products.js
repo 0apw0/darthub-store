@@ -33,10 +33,10 @@ export const PRODUCTS = [
     badge: 'Najczęściej wybierany',
     images: ['/img/zestaw.jpg', '/img/zestaw-2.jpg', '/img/konsola.jpg', '/img/ring-kamera.jpg'],
     variants: [
-      { id: 'zwykla', name: 'z konsolą standardową', price: 139900, ...STD('dotykowa') },
-      { id: 'dotykowa', name: 'z konsolą dotykową', price: 199900, recommended: true },
-      { id: 'zwykla-tarcza', name: 'z konsolą standardową + tarcza Blade 6, lotki i opona', price: 209900, ...STD('dotykowa-tarcza') },
-      { id: 'dotykowa-tarcza', name: 'z konsolą dotykową + tarcza Blade 6, lotki i opona', price: 269900, recommended: true },
+      { id: 'zwykla', name: 'z konsolą standardową', hint: 'Sterujesz małą klawiaturą z zestawu', price: 139900, ...STD('dotykowa') },
+      { id: 'dotykowa', name: 'z konsolą dotykową', hint: 'Sterujesz palcem na ekranie', price: 199900, recommended: true },
+      { id: 'zwykla-tarcza', name: 'z konsolą standardową + tarcza Blade 6, lotki i opona', hint: 'Całe stanowisko, sterowanie klawiaturą', price: 209900, ...STD('dotykowa-tarcza') },
+      { id: 'dotykowa-tarcza', name: 'z konsolą dotykową + tarcza Blade 6, lotki i opona', hint: 'Całe stanowisko, sterowanie palcem na ekranie', price: 269900, recommended: true },
     ],
     features: [
       'Ring z 3 kamerami – automatyczne rozpoznawanie rzutów',
@@ -81,8 +81,8 @@ export const PRODUCTS = [
     badge: '',
     images: ['/img/konsola.jpg', '/img/konsola-bok.jpg', '/img/konsola-tyl.jpg', '/img/konsola-zwykla.jpg'],
     variants: [
-      { id: 'zwykla', name: 'standardowa', price: 89900, ...STD('dotykowa') },
-      { id: 'dotykowa', name: 'dotykowa', price: 150000, recommended: true },
+      { id: 'zwykla', name: 'standardowa', hint: 'Sterujesz małą klawiaturą z zestawu', price: 89900, ...STD('dotykowa') },
+      { id: 'dotykowa', name: 'dotykowa', hint: 'Sterujesz palcem na ekranie', price: 150000, recommended: true },
     ],
     features: [
       'Duży pionowy ekran – wynik widoczny z linii rzutu',
@@ -171,6 +171,7 @@ const ALL = [...PRODUCTS, ...SHOP_ONLY_PRODUCTS, ...HIDDEN_PRODUCTS, ...ACCESSOR
 
 export const findProduct = (id) => ALL.find((p) => p.id === id);
 export const findVariant = (p, v) => p?.variants.find((x) => x.id === v);
+// hint = jedno zdanie pod nazwą wersji na stronie produktu (dla kogoś, kto nie zna różnicy).
 // recommended: true = wersja polecana (dotykowa): zaznaczona od razu na stronie produktu, z plakietką „Polecana”.
 // Czy wariant można teraz kupić (ma cenę i nie jest chwilowo niedostępny).
 export const isBuyable = (v) => Number.isInteger(v?.price) && !v.unavailable;
