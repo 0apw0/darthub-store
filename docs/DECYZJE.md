@@ -1,7 +1,7 @@
 # Decyzje i zasady biznesowe (Darthub)
 
 Źródło prawdy dla wszystkich projektów Claude. Gdy właściciel zmieni zdanie, popraw ten plik i dopisz datę.
-Ostatnia aktualizacja: 2026-12-19.
+Ostatnia aktualizacja: 2026-12-22.
 
 ## Produkt i oprogramowanie
 - Produkty Darthub działają na **własnym oprogramowaniu Darthub**. Autodarts to przeszłość: nigdy nie pisz, że produkt działa na Autodarts albo od niego zależy.
@@ -130,3 +130,9 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 - (2026-12-19, uzupełnienie) Właściciel: turniej na kilku tarczach ma mieć na /dla-firm własną, efektowną sekcję (`#turniej`), choć nie jest gotowy. Zawsze z etykietą „Wkrótce” i dopiskiem, że ekrany to makiety. Makiety: `public/img/turniej/panel.webp`, `tv.webp`, `konsola-ui/turniej-tor.webp` (generator `/mnt/project-files/strona-funkcje/turniej/gen.js`). Render pubu z drabinką na TV dojdzie z wątku animacji.
 - (2026-12-21) Właściciel: klienci mają używać lotek z czarnymi lub kolorowymi, matowymi grotami, nie błyszczących srebrnych (odbijają tarczę, kamery ich nie widzą). Wskazówka jest w FAQ („Jakich lotek używać?”) i na /instrukcja-montazu.
 - (2026-12-21) Właściciel: adres strony wyniku na telewizorze ma być prostszy. Konsola pokazuje `darthubpl.com/tv`, a `public/_redirects` przekierowuje go na `/gra/?tv=1` (strona TV w Workerze). Przekierowanie zadziała po scaleniu do `main` (wdrożenie Pages).
+
+## Prosta strona główna (2026-12-22)
+- Właściciel (po uwadze znajomego, że na stronie jest za dużo informacji): strona główna ma być **prosta**, zrozumiała dla kogoś, kto nic nie wie o temacie, a szczegóły mają być dostępne dla dociekliwych. Cel numer jeden: klient ma kupić.
+- Układ (`src/pages/index.astro`): nagłówek z jednym zdaniem „co to jest”, ceną i **jednym głównym przyciskiem do pełnego zestawu** → trzy kroki → cztery korzyści → opinie → „Co wybrać?” (trzy drogi zamiast listy wszystkich produktów) → zdjęcia → „Chcesz wiedzieć więcej?” (rozwijane pytania, wymiary, skuteczność, porównanie) → przycisk na końcu. Na telefonie na dole ekranu jest pasek z ceną i przyciskiem (także na stronie produktu: „Dodaj do koszyka”).
+- Zasada na przyszłość: nowa informacja na stronie głównej idzie do rozwijanej sekcji „Chcesz wiedzieć więcej?” albo na podstronę (/oprogramowanie, /faq, /dla-firm), a nie jako kolejna sekcja. Firmy mają na stronie głównej tylko link do /dla-firm.
+- Pytania FAQ są w `src/data/faq.js` (`FAQ` = cała strona /faq, `HOME_FAQ` = wybrane na stronę główną). Krótki opis wersji (dotykowa / standardowa) to pole `hint` w `products.js`.
