@@ -1,6 +1,6 @@
 ---
 import Cena from './Cena.astro';
-import { promoShown, promoPrice } from '../data/products.js';
+import { promoShown, promoPrice, fromUnavailable } from '../data/products.js';
 const { p } = Astro.props;
 const promo = promoShown() && p.variants.some((v) => promoPrice(p, v));
 ---
@@ -17,6 +17,7 @@ const promo = promoShown() && p.variants.some((v) => promoPrice(p, v));
       <h3>{p.name}</h3>
       <p class="muted" style="margin:0">{p.short}</p>
       <div class="price"><Cena p={p} /></div>
+      {fromUnavailable(p) && <small class="muted" style="margin-top:-6px">Wersja standardowa chwilowo niedostępna, dotykowa dostępna.</small>}
       <span class="btn" style="margin-top:6px">Zobacz produkt</span>
     </div>
   </a>
