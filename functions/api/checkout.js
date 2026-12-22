@@ -5,7 +5,7 @@ import { PROMO } from '../../src/data/products.js';
 import { payuAllowed, createPayuOrder, parseBuyer } from '../_lib/payu.js';
 
 // Jeden endpoint, dwie bramki: body.method === 'payu' → PayU (BLIK, przelewy, karty, Apple/Google Pay),
-// w przeciwnym razie Stripe Checkout (karta, Apple Pay, Google Pay; BLIK wyłączony w panelu Stripe).
+// w przeciwnym razie Stripe Checkout (BLIK, karta, Apple Pay, Google Pay; metody włącza się w panelu Stripe).
 export async function onRequestPost({ request, env }) {
   let body;
   try { body = await request.json(); } catch { return json({ error: 'Nieprawidłowe dane.' }, 400); }

@@ -28,7 +28,7 @@ import { formatPrice } from '../data/products.js';
           <div class="card ship" id="payBox">
             <h3>Płatność</h3>
             <label class="opt" id="optPayu" hidden><input type="radio" name="method" value="payu" /><span><b>BLIK, szybki przelew, karta</b><em>PayU · Apple Pay i Google Pay też</em></span></label>
-            <label class="opt"><input type="radio" name="method" value="stripe" checked /><span><b>Karta, Apple Pay, Google Pay</b><em>Stripe</em></span></label>
+            <label class="opt"><input type="radio" name="method" value="stripe" checked /><span><b>BLIK, karta, Apple Pay, Google Pay</b><em>Stripe</em></span></label>
             <p class="muted small" id="stripeHint">Adres i telefon podasz w następnym kroku.</p>
           </div>
           <div class="card ship" id="buyerBox" hidden>
@@ -62,7 +62,7 @@ import { formatPrice } from '../data/products.js';
           <ul class="ctrust"><li>✓ 14 dni na zwrot bez podania przyczyny</li><li>✓ 12 miesięcy gwarancji Darthub</li><li>✓ Pomoc przy uruchomieniu, także zdalnie</li></ul>
           <p id="offNote" class="err" hidden>Konsola standardowa jest chwilowo niedostępna. Zamień ją na dotykową albo usuń z koszyka, żeby złożyć zamówienie.</p>
           <p id="err" class="err" hidden></p>
-          <p class="muted small"><span id="payNote">Płatność obsługuje Stripe: karta, Apple Pay, Google Pay.</span> Cena całkowita. Wystawiam fakturę (zwolnienie z VAT).</p>
+          <p class="muted small"><span id="payNote">Płatność obsługuje Stripe: BLIK, karta, Apple Pay, Google Pay.</span> Cena całkowita. Wystawiam fakturę (zwolnienie z VAT).</p>
         </aside>
       </div>
     </div>
@@ -87,7 +87,7 @@ import { formatPrice } from '../data/products.js';
     $('buyerBox').hidden = !payu;
     $('stripeHint').hidden = payu;
     $('addrHint').hidden = delivery() !== 'paczkomat';
-    $('payNote').textContent = payu ? 'Płatność obsługuje PayU S.A.: BLIK, szybki przelew, karta, Apple Pay, Google Pay.' : 'Płatność obsługuje Stripe: karta, Apple Pay, Google Pay.';
+    $('payNote').textContent = payu ? 'Płatność obsługuje PayU S.A.: BLIK, szybki przelew, karta, Apple Pay, Google Pay.' : 'Płatność obsługuje Stripe: BLIK, karta, Apple Pay, Google Pay.';
   }
   // PayU pokazujemy tylko, gdy serwer ma skonfigurowane klucze.
   const payuTest = new URLSearchParams(location.search).get('payu') === 'test';

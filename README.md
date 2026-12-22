@@ -17,7 +17,7 @@ npm run preview                   # http://localhost:8788
 
 ## Going live (one time)
 1. **Stripe** (dashboard.stripe.com, test mode first):
-   - Settings → Payment methods: cards, Apple Pay, Google Pay. Keep BLIK OFF in Stripe (BLIK goes through PayU).
+   - Settings → Payment methods: BLIK, cards, Apple Pay, Google Pay (BLIK switched ON in Stripe on 2026-12-22; if PayU goes live, decide which gateway offers BLIK).
    - Developers → API keys: copy the `sk_test_...` key.
    - Developers → Webhooks → Add endpoint: `https://YOUR-DOMAIN/api/stripe-webhook`,
      events `checkout.session.completed`, `checkout.session.async_payment_succeeded` and `checkout.session.async_payment_failed`. Copy `whsec_...`.
@@ -30,7 +30,7 @@ npm run preview                   # http://localhost:8788
 5. Once your NIP arrives and the Stripe account is activated: swap the keys for `sk_live_...` and the live webhook.
 
 ## PayU (BLIK, fast transfers, cards, Apple/Google Pay)
-Checkout lets the customer pick PayU or Stripe. BLIK is OFF in Stripe and only offered through PayU.
+Checkout lets the customer pick PayU or Stripe. Since 2026-12-22 BLIK is also ON in Stripe.
 - Code: `functions/_lib/payu.js`, `functions/api/checkout.js` (`method: "payu"`), `functions/api/payu-notify.js` (notifications), `functions/api/payment-methods.js` (basket asks which gateways are on).
 - Payment methods are NOT listed in code: PayU shows whatever is enabled for the POS in the PayU panel.
 - `notifyUrl` (`/api/payu-notify`) and `continueUrl` (`/zamowienie/sukces?nr=...&p=payu`) are sent with every order, so nothing has to be typed into the PayU panel.
