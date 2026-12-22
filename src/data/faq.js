@@ -7,7 +7,10 @@ export const FAQ = [
   ['Czy muszę zakładać konto albo płacić abonament?', 'Nie. Konsola działa od razu po włączeniu, bez konta i logowania. Wszystkie gry, statystyki i aktualizacje są w cenie.'],
   ['Czy konsola potrzebuje internetu?', 'Do gry nie: liczenie punktów działa na samej konsoli. Wi-Fi przydaje się do automatycznych aktualizacji i pomocy zdalnej.'],
   ['Czym różni się konsola standardowa od dotykowej?', 'Obie mają ten sam pionowy ekran i głośnik, działają w trybie kiosk (podłączasz i grasz) i nie mają wentylatorów. Wersję dotykową obsługujesz palcem bezpośrednio na ekranie.'],
-  ['Czy potrzebuję komputera?', 'Do pełnego zestawu – nie, wszystko działa na konsoli. Sam ring podłączasz do własnego komputera – działa z oprogramowaniem Darthub i jest kompatybilny z programami takimi jak Autodarts.'],
+  ['Czy potrzebuję komputera?', 'Do pełnego zestawu – nie, wszystko działa na konsoli. Sam ring to sprzęt bez oprogramowania: podłączasz go do własnego komputera i używasz z własnym programem; jest kompatybilny z programami takimi jak Autodarts.'],
+  ['Czy mogę kupić samo oprogramowanie Darthub?', 'Nie. Oprogramowanie Darthub jest częścią konsoli Darthub i działa tylko na niej. Dostajesz je razem z konsolą albo pełnym zestawem, z darmowymi aktualizacjami.'],
+  ['Czy obsługa jest trudna?', 'Nie. Przy pierwszym włączeniu konsola prowadzi krok po kroku: język, Wi-Fi i ustawienie kamer. Potem wybierasz grę, dodajesz graczy i rzucasz. Zasady każdej gry są opisane jednym zdaniem na ekranie.'],
+  ['Gdzie powstaje Darthub?', 'W Polsce, w Katowicach. Ring i konsolę projektujemy sami, obudowy drukujemy w 3D i wszystko składamy oraz testujemy na miejscu. Oprogramowanie konsoli też piszemy sami.'],
   ['Jak zamontować konsolę?', 'Na dwa sposoby. Możesz zawiesić ją na dwóch wkrętach M4 wkręconych w ścianę: z tyłu obudowy są dwa otwory typu „dziurka od klucza”, w które wchodzą łby wkrętów. Wkręty wkręcasz poziomo, 20,1 cm od siebie. Możesz też użyć dowolnego uchwytu VESA 100 (śruby M4), np. ramienia albo stojaka. Konsola ma 23,3 × 43,7 × 4 cm.'],
   ['Jakie wymiary ma ring?', 'Ring ma 74,8 cm średnicy zewnętrznej (78,2 cm razem z nóżkami) i 33,2 cm głębokości, licząc od ściany do przodu kamer. Wymiary są też na stronie produktu.'],
   ['Ile miejsca potrzebuję?', 'Na ścianie: ring ma 78,2 cm średnicy razem z nóżkami, a konsola 23,3 × 43,7 cm i wisi obok tarczy. Do rzutu potrzebujesz 2,37 m od tarczy do linii rzutu, a środek tarczy wisi 1,73 m nad podłogą. To standardowe wymiary gry w darta.'],
@@ -24,9 +27,11 @@ export const FAQ = [
 // Pytania pokazywane na stronie głównej w sekcji „Chcesz wiedzieć więcej?” (dokładny tekst pytania z listy wyżej).
 export const HOME_FAQ = [
   'Czy potrzebuję komputera?',
+  'Czy obsługa jest trudna?',
   'Czy konsola potrzebuje internetu?',
   'Na jakiej tarczy działa?',
   'Czym różni się konsola standardowa od dotykowej?',
   'Czy mogę zwrócić produkt?',
   'Jaką gwarancję dajecie?',
+  'Gdzie powstaje Darthub?',
 ].map((q) => FAQ.find((x) => x[0] === q)).filter(Boolean);

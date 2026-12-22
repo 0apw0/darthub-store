@@ -5,7 +5,8 @@ Ostatnia aktualizacja: 2026-12-22.
 
 ## Produkt i oprogramowanie
 - Produkty Darthub działają na **własnym oprogramowaniu Darthub**. Autodarts to przeszłość: nigdy nie pisz, że produkt działa na Autodarts albo od niego zależy.
-- Ring łączy się z komputerem klienta i działa z oprogramowaniem Darthub.
+- (2026-12-22, zmiana) Właściciel: **nie sprzedajemy oprogramowania**. Oprogramowanie Darthub jest tylko na konsolach Darthub. Sam ring to sprzęt bez oprogramowania: klient podłącza go do własnego komputera i własnego programu. Nigdzie nie pisz, że ring „działa z oprogramowaniem Darthub” ani że oprogramowanie można kupić lub pobrać osobno. W menu strona /oprogramowanie nazywa się „Funkcje konsoli”.
+- (2026-12-22) Właściciel po rozmowie z marketingowcem: podkreślamy, że produkt powstaje w Polsce i że jest bardzo prosty w obsłudze (konsola prowadzi krok po kroku). Sformułowanie: **„Projektowane, drukowane w 3D i składane w Polsce”**. Nie piszemy „w pełni polski produkt” ani „100% polski”: kamery, ekran i elektronika są kupowane, więc takie hasło dałoby się podważyć.
 - Jedyna dozwolona wzmianka: ring jest **„kompatybilny z programami takimi jak Autodarts”** (tylko zgodność, nie zależność).
 - Konsola działa w trybie kiosk na oprogramowaniu Darthub.
 - Nie obiecuj gry online, dopóki właściciel nie potwierdzi, że oprogramowanie to ma.
