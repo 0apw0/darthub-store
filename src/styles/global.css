@@ -53,6 +53,7 @@ h1{font-size:clamp(2rem,5vw,3.4rem)} h2{font-size:clamp(1.5rem,3.4vw,2.3rem)} h3
 .ftr h4{color:var(--text);margin:0 0 10px}
 .ftr .legal{font-size:.85rem;margin-top:12px}
 .ftr .pay{font-size:.88rem;margin:0}
+@media(max-width:600px){.ftr{padding:32px 0 24px}.ftr .cols{grid-template-columns:1fr 1fr;gap:20px 16px}.ftr .cols>div:first-child{grid-column:1/-1}.ftr-about{display:none}}
 /* product card */
 .pcard{overflow:hidden;display:flex;flex-direction:column;transition:.2s}
 .pcard:hover{border-color:var(--blue);transform:translateY(-3px)}

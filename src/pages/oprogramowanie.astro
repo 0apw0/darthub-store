@@ -50,6 +50,8 @@ const jsonLd = {
     </section>
   )}
 
+  <nav class="toc" aria-label="Na tej stronie"><div class="wrap">{SECTIONS.map((s) => <a href={`#${s.id}`}>{s.badge}</a>)}<a href="#aktualizacje">Aktualizacje</a><a href="#pub">Dla lokali</a></div></nav>
+
   {SECTIONS.map((s, i) => (
     <section class:list={['section', { alt: i % 2 === 1 }]} id={s.id}>
       <div class:list={['wrap row', { flip: i % 2 === 1 }]}>
@@ -124,6 +126,11 @@ const jsonLd = {
 </Base>
 
 <style>
+.toc{position:sticky;top:64px;z-index:10;background:rgba(30,30,32,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+.toc a{flex:none;color:var(--text);font-size:.88rem;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:.3em .9em;text-decoration:none}
+.toc a:hover{border-color:var(--blue)}
+:global(section[id]){scroll-margin-top:120px}
 .acc{display:flex;gap:14px;align-items:center;margin:18px 0 0;max-width:36em}.acc b{font-size:2.4rem;line-height:1;color:var(--blue2)}.acc span{display:grid;gap:4px;font-weight:600}.acc small{font-weight:400;color:var(--muted);font-size:.8rem}
 @media(max-width:520px){.acc{flex-direction:column;align-items:flex-start;gap:6px}}
 .blue{color:var(--blue2)}

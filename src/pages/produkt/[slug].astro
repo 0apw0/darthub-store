@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { PRODUCTS, SHOP_ONLY_PRODUCTS, HIDDEN_PRODUCTS, ACCESSORIES, formatPrice, findProduct, isBuyable, RING_SPECS, CONSOLE_SPECS, CONSOLE_MOUNT_NOTE, PROMO, promoShown, promoPrice, lowest30 } from '../../data/products.js';
 import Cena from '../../components/Cena.astro';
 import { ACCURACY, SITE, VAT_NOTE, SHIPPING } from '../../data/site.js';
+import { REVIEWS, REVIEWS_RATING } from '../../data/reviews.js';
 export function getStaticPaths() {
   return [
     ...PRODUCTS.map((p) => ({ params: { slug: p.id }, props: { p } })),
@@ -90,6 +91,7 @@ const jsonLd = [{
         <div class="info" data-product={p.id}>
           {p.badge && <span class="badge">{p.badge}</span>}
           <h1>{p.name}</h1>
+          {!HIDDEN_PRODUCTS.includes(p) && <a class="rating" href="#opinie"><span class="stars">★★★★★</span> <b>{REVIEWS_RATING.average}</b> w Google · {REVIEWS_RATING.count} opinii</a>}
           <p class="lead">{p.short}</p>
           <div class="price" id="price" set:html={priceHtml(v0)} />
           {anyPromo && <p class="omni promo-only" id="omni">{omni(v0)}</p>}
@@ -143,6 +145,16 @@ const jsonLd = [{
           <video src={SITE.proofVideo} autoplay muted loop playsinline preload="metadata" aria-label="Rzut trzema lotkami i natychmiastowe liczenie punktów"></video>
           <div><h2>Zobacz, jak to działa</h2><p class="muted">Trzy lotki, wynik od razu na pionowym ekranie. Bez wpisywania, bez kartki, bez liczenia w pamięci.</p></div>
         </div>
+      )}
+
+      {!HIDDEN_PRODUCTS.includes(p) && (
+        <section class="revs" id="opinie">
+          <h2>Co mówią klienci</h2>
+          <p class="muted" style="margin:0 0 14px"><span class="stars">★★★★★</span> <b>{REVIEWS_RATING.average}</b> w Google · <a href={SITE.googleReviewsUrl} target="_blank" rel="noopener">wszystkie opinie →</a></p>
+          <div class="rslider">{REVIEWS.slice(0, 6).map((r) => (
+            <figure class="rcard"><b>{r.name}</b><div class="stars sm">{'★'.repeat(r.stars)}</div><blockquote>{r.text}</blockquote></figure>
+          ))}</div>
+        </section>
       )}
 
       <section class="xsell">
@@ -210,8 +222,8 @@ const jsonLd = [{
     add.textContent = '✓ Dodano';
     setTimeout(() => (add.textContent = 'Dodaj do koszyka'), 1800);
   });
-  // Pasek z ceną i przyciskiem na telefonie, gdy główny przycisk „Dodaj do koszyka” jest poza ekranem.
-  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { stick.hidden = e.isIntersecting; }).observe(add);
+  // Pasek z ceną i przyciskiem na telefonie, dopiero gdy klient przewinie stronę poniżej głównego przycisku „Dodaj do koszyka”.
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { stick.hidden = e.isIntersecting || e.boundingClientRect.top > 0; }).observe(add);
   document.getElementById('stickAdd')!.addEventListener('click', (ev) => {
     add.click(); const b = ev.currentTarget as HTMLButtonElement; b.textContent = '✓ Dodano';
     setTimeout(() => { location.href = '/koszyk'; }, 500);
@@ -240,6 +252,13 @@ const jsonLd = [{
 .var{display:block;cursor:pointer;position:relative}
 .var input{position:absolute;opacity:0}
 .var span{display:flex;justify-content:space-between;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;transition:.15s}
+.rating{display:inline-block;color:var(--muted)!important;font-size:.9rem;margin:-4px 0 10px}.rating b{color:var(--text)}
+.stars{color:#ffc542;letter-spacing:2px}.stars.sm{font-size:.85rem}
+.revs{margin-top:64px;scroll-margin-top:80px}
+.rslider{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+.rcard{flex:0 0 280px;scroll-snap-align:start;margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.rcard blockquote{margin:8px 0 0;font-size:.93rem;line-height:1.5;color:var(--muted)}
+@media(max-width:600px){.rcard{flex-basis:80%}}
 .var small{display:block;font-weight:400;color:var(--muted);font-size:.85rem;margin-top:2px}
 .fold summary{cursor:pointer;font-weight:700;font-size:1.1rem}.fold[open] summary{margin-bottom:14px}
 .stick{display:none}
