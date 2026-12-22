@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { SITE } from '../../data/site.js';
 ---
 <Base noindex title="Dziękujemy za zamówienie">
   <section class="section">
@@ -9,7 +10,17 @@ import Base from '../../layouts/Base.astro';
         <h1>Dziękujemy za zamówienie!</h1>
         <p class="muted" id="okText">Płatność została przyjęta. Potwierdzenie wysłaliśmy na Twój adres e-mail. Paczkę nadamy w ciągu 1–5 dni roboczych, a numer śledzenia dostaniesz od InPost.</p>
         <p id="num" class="muted"></p>
-        <a class="btn" href="/">Wróć na stronę główną</a>
+        <div class="card next">
+          <h2>Co dalej?</h2>
+          <ol>
+            <li><b>Potwierdzenie</b> masz w skrzynce e-mail. Jeśli go nie widzisz, zajrzyj do spamu.</li>
+            <li><b>Numer przesyłki</b> dostaniesz od InPost, gdy nadamy paczkę.</li>
+            <li><b>Zanim paczka dojdzie</b>, obejrzyj krótki film z montażu i przygotuj miejsce na ścianie.</li>
+            <li><b>Lotki:</b> najlepiej z czarnymi albo kolorowymi, matowymi grotami. Błyszczące srebrne kamery widzą gorzej.</li>
+          </ol>
+          <div class="nb">{SITE.installVideo && <a class="btn" href="/instrukcja-montazu">▶ Film z montażu</a>}<a class="btn ghost" href="/kontakt">Mam pytanie</a></div>
+        </div>
+        <p style="margin-top:18px"><a href="/">Wróć na stronę główną</a></p>
       </div>
       <div id="fail" hidden>
         <div style="font-size:3.5rem">⚠️</div>
@@ -50,3 +61,9 @@ import Base from '../../layouts/Base.astro';
   } catch {}
   if (n && /^[A-Z0-9-]{6,20}$/.test(n)) document.getElementById('num')!.textContent = `Numer zamówienia: ${n}`;
 </script>
+<style>
+.next{text-align:left;padding:22px 24px;margin-top:24px}
+.next h2{font-size:1.25rem}
+.next ol{padding-left:20px;margin:0 0 16px;display:grid;gap:8px;color:var(--muted)}.next ol b{color:var(--text)}
+.nb{display:flex;flex-wrap:wrap;gap:10px}
+</style>

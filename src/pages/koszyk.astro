@@ -59,6 +59,7 @@ import { formatPrice } from '../data/products.js';
           </details>
           <label class="terms"><input type="checkbox" id="terms" /> <span>Akceptuję <a href="/regulamin" target="_blank">regulamin</a> i <a href="/polityka-prywatnosci" target="_blank">politykę prywatności</a>.</span></label>
           <button class="btn big" id="go" style="width:100%">Zamawiam i płacę</button>
+          <ul class="ctrust"><li>✓ 14 dni na zwrot bez podania przyczyny</li><li>✓ 12 miesięcy gwarancji Darthub</li><li>✓ Pomoc przy uruchomieniu, także zdalnie</li></ul>
           <p id="offNote" class="err" hidden>Konsola standardowa jest chwilowo niedostępna. Zamień ją na dotykową albo usuń z koszyka, żeby złożyć zamówienie.</p>
           <p id="err" class="err" hidden></p>
           <p class="muted small"><span id="payNote">Płatność obsługuje Stripe: karta, Apple Pay, Google Pay.</span> Cena całkowita. Wystawiam fakturę (zwolnienie z VAT).</p>
@@ -238,6 +239,7 @@ import { formatPrice } from '../data/products.js';
 </script>
 
 <style>
+.ctrust{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:4px;font-size:.88rem;color:var(--muted)}
 .emptybox{padding:40px;text-align:center}
 .layout{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:start;margin-top:24px}
 @media(max-width:900px){.layout{grid-template-columns:1fr}}

@@ -57,7 +57,57 @@ const perks = [
     </div>
   </section>
 
-  <section class="section" id="logo" style="padding-top:0">
+  <section class="section alt" id="pakiety">
+    <div class="wrap">
+      <h2>Gotowe pakiety pod klucz</h2>
+      <p class="muted">Wyposażenie strefy rozrywki w hotelu, pubie czy klubie – dostarczamy komplet, Ty wieszasz i włączasz.</p>
+      <figure class="pub2f"><video class="pub2 loopvid" src="/video/pokaz-pub.mp4" poster="/video/pokaz-pub.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Dwa stanowiska Darthub w pubie, nad każdą tarczą telewizor z wynikiem"></video><figcaption class="muted">Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.</figcaption></figure>
+      <div class="pkgs">
+        {B2B_PACKAGES.map((p) => (
+          <article class:list={['card pkg', { featured: p.featured }]}>
+            {p.featured && <span class="badge">Najczęściej wybierany</span>}
+            <h3>{p.name}</h3>
+            <p class="seats">{p.seats}</p>
+            <p class="pprice">{p.price ? zl(p.price) : 'Wycena indywidualna'}</p>
+            <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
+            <a class="btn" href="#test" data-pkg={p.name}>{p.price ? 'Zamów / zapytaj' : 'Poproś o wycenę'}</a>
+          </article>
+        ))}
+      </div>
+      <p class="note-vat">{VAT_NOTE.replace('Cena całkowita.', 'Podane ceny są cenami całkowitymi.')}</p>
+    </div>
+  </section>
+
+  <section class="section" id="test">
+    <div class="wrap test">
+      <div>
+        <span class="badge">Bez ryzyka</span>
+        <h2>Przetestuj w swoim lokalu przez 14 dni bez zobowiązań</h2>
+        <p>Przywozimy kompletne stanowisko na <b>wolnostojącym stojaku</b> – zero wiercenia w ścianach. Goście grają, Ty sprawdzasz, jak to wpływa na ruch i sprzedaż. Jeśli się nie sprawdzi, zabieramy sprzęt.</p>
+        <p class="muted">Oferta testu dotyczy lokali w Katowicach i do 20 km od Katowic. Z innych miast – napisz, ustalimy szczegóły.</p>
+        <div class="direct">
+          {SITE.phone && <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>📞 {SITE.phone}</a>}
+          <a href={`mailto:${SITE.email}?subject=Darthub%20dla%20firm`}>✉️ {SITE.email}</a>
+        </div>
+      </div>
+      <form class="card lead" id="leadForm" novalidate>
+        <h3>Zamów test lub wycenę</h3>
+        <label>Nazwa firmy / lokalu<input name="firma" required maxlength="120" autocomplete="organization" /></label>
+        <label>Miasto<input name="miasto" required maxlength="80" autocomplete="address-level2" /></label>
+        <label>Telefon lub e-mail<input name="kontakt" required maxlength="120" autocomplete="email" /></label>
+        <label>Liczba stanowisk
+          <select name="stanowiska"><option>1</option><option selected>2</option><option>3</option><option>4+</option><option>Nie wiem jeszcze</option></select>
+        </label>
+        <label>Pakiet / wiadomość (opcjonalnie)<input name="wiadomosc" id="pkgField" maxlength="500" /></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn big" type="submit">Wyślij zgłoszenie</button>
+        <p class="formmsg" id="formMsg" role="status"></p>
+        <p class="muted tiny">Odpowiadam osobiście, zwykle tego samego dnia. Dane wykorzystam tylko do kontaktu w sprawie oferty (<a href="/polityka-prywatnosci">polityka prywatności</a>).</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="logo">
     <div class="wrap">
       <span class="badge">Twoja marka</span>
       <h2 style="margin-top:12px">Konsola w barwach Twojego lokalu</h2>
@@ -130,56 +180,6 @@ const perks = [
         </figure>
       </div>
       <p class="muted" style="font-size:.85rem;margin-top:20px">Funkcja w przygotowaniu, ekrany to makiety. Już dziś każda konsola Darthub poprowadzi turniej z drabinką na jednej tarczy. Wersja na wiele tarcz przyjdzie na konsole z aktualizacją.</p>
-    </div>
-  </section>
-
-  <section class="section alt" id="pakiety">
-    <div class="wrap">
-      <h2>Gotowe pakiety pod klucz</h2>
-      <p class="muted">Wyposażenie strefy rozrywki w hotelu, pubie czy klubie – dostarczamy komplet, Ty wieszasz i włączasz.</p>
-      <figure class="pub2f"><video class="pub2 loopvid" src="/video/pokaz-pub.mp4" poster="/video/pokaz-pub.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Dwa stanowiska Darthub w pubie, nad każdą tarczą telewizor z wynikiem"></video><figcaption class="muted">Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.</figcaption></figure>
-      <div class="pkgs">
-        {B2B_PACKAGES.map((p) => (
-          <article class:list={['card pkg', { featured: p.featured }]}>
-            {p.featured && <span class="badge">Najczęściej wybierany</span>}
-            <h3>{p.name}</h3>
-            <p class="seats">{p.seats}</p>
-            <p class="pprice">{p.price ? zl(p.price) : 'Wycena indywidualna'}</p>
-            <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
-            <a class="btn" href="#test" data-pkg={p.name}>{p.price ? 'Zamów / zapytaj' : 'Poproś o wycenę'}</a>
-          </article>
-        ))}
-      </div>
-      <p class="note-vat">{VAT_NOTE.replace('Cena całkowita.', 'Podane ceny są cenami całkowitymi.')}</p>
-    </div>
-  </section>
-
-  <section class="section" id="test">
-    <div class="wrap test">
-      <div>
-        <span class="badge">Bez ryzyka</span>
-        <h2>Przetestuj w swoim lokalu przez 14 dni bez zobowiązań</h2>
-        <p>Przywozimy kompletne stanowisko na <b>wolnostojącym stojaku</b> – zero wiercenia w ścianach. Goście grają, Ty sprawdzasz, jak to wpływa na ruch i sprzedaż. Jeśli się nie sprawdzi, zabieramy sprzęt.</p>
-        <p class="muted">Oferta testu dotyczy lokali w Katowicach i do 20 km od Katowic. Z innych miast – napisz, ustalimy szczegóły.</p>
-        <div class="direct">
-          {SITE.phone && <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>📞 {SITE.phone}</a>}
-          <a href={`mailto:${SITE.email}?subject=Darthub%20dla%20firm`}>✉️ {SITE.email}</a>
-        </div>
-      </div>
-      <form class="card lead" id="leadForm" novalidate>
-        <h3>Zamów test lub wycenę</h3>
-        <label>Nazwa firmy / lokalu<input name="firma" required maxlength="120" autocomplete="organization" /></label>
-        <label>Miasto<input name="miasto" required maxlength="80" autocomplete="address-level2" /></label>
-        <label>Telefon lub e-mail<input name="kontakt" required maxlength="120" autocomplete="email" /></label>
-        <label>Liczba stanowisk
-          <select name="stanowiska"><option>1</option><option selected>2</option><option>3</option><option>4+</option><option>Nie wiem jeszcze</option></select>
-        </label>
-        <label>Pakiet / wiadomość (opcjonalnie)<input name="wiadomosc" id="pkgField" maxlength="500" /></label>
-        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <button class="btn big" type="submit">Wyślij zgłoszenie</button>
-        <p class="formmsg" id="formMsg" role="status"></p>
-        <p class="muted tiny">Odpowiadam osobiście, zwykle tego samego dnia. Dane wykorzystam tylko do kontaktu w sprawie oferty (<a href="/polityka-prywatnosci">polityka prywatności</a>).</p>
-      </form>
     </div>
   </section>
 

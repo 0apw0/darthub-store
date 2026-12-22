@@ -7,7 +7,7 @@ const promo = promoShown();
 const promoEndTxt = new Date(PROMO_END).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', timeZone: 'Europe/Warsaw' });
 const { title, jsonLd, noindex = false, image = '/img/zestaw.jpg', description = 'Elektroniczna tarcza do darta od polskiego producenta: ring detekcyjny z oświetleniem LED i konsola z pionowym ekranem na własnym oprogramowaniu Darthub. Do domu i do pubu. Od 1399 zł, bez abonamentu, faktura (zwolnienie z VAT).' } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site).href;
-const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie punktów w darta | Ring z LED i konsola';
+const full = title ? `${title} | Darthub` : 'Darthub – tarcza do darta, która sama liczy punkty | Ring z kamerami i konsola';
 ---
 <!doctype html>
 <html lang="pl">
@@ -120,7 +120,7 @@ const full = title ? `${title} | Darthub` : 'Darthub – automatyczne liczenie p
       <div class="cols">
         <div>
           <img src="/img/logo.jpg" alt="Darthub" style="height:30px;width:auto;margin-bottom:12px" />
-          <p>Polski producent sprzętu do darta: konsole z automatycznym liczeniem punktów (własne oprogramowanie), ringi detekcyjne z LED i akcesoria. Projektuję, składam i wspieram osobiście.</p>
+          <p class="ftr-about">Polski producent sprzętu do darta: konsole z automatycznym liczeniem punktów (własne oprogramowanie), ringi detekcyjne z LED i akcesoria. Projektuję, składam i wspieram osobiście.</p>
           <p class="legal">{SITE.companyName}<br />{SITE.address}<br />NIP: {SITE.nip} · REGON: {SITE.regon}<br />{VAT_NOTE}</p>
         </div>
         <div><h4>Sklep</h4><ul>
