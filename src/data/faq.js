@@ -19,7 +19,7 @@ export const FAQ = [
   ['Jakich lotek używać?', 'Najlepiej z czarnymi albo innymi kolorowymi, matowymi grotami. Unikaj błyszczących, srebrnych grotów: odbijają tarczę, zlewają się z nią i kamery gorzej widzą, gdzie dokładnie wbiła się lotka. Z matowym grotem liczenie jest najpewniejsze.'],
   ['Na jakiej tarczy działa?', 'Ring montujesz wokół standardowej tarczy sizalowej (np. Winmau Blade). Napisz do nas, jeśli masz nietypową tarczę.'],
   ['Ile trwa wysyłka?', 'Nadajemy w ciągu 1–5 dni roboczych InPostem – do paczkomatu albo kurierem. Koszt to 20 zł.'],
-  ['Jak mogę zapłacić?', PAYU_LIVE ? 'BLIK, szybki przelew, karta płatnicza, Apple Pay i Google Pay. Płatności obsługują PayU i Stripe.' : 'Karta płatnicza, Apple Pay i Google Pay. Płatności obsługuje Stripe.'],
+  ['Jak mogę zapłacić?', PAYU_LIVE ? 'BLIK, szybki przelew, karta płatnicza, Apple Pay i Google Pay. Płatności obsługują PayU i Stripe.' : 'BLIK, karta płatnicza, Apple Pay i Google Pay. Płatności obsługuje Stripe.'],
   ['Czy mogę zwrócić produkt?', 'Tak, masz 14 dni na odstąpienie od umowy bez podania przyczyny. Szczegóły w zakładce Zwroty, reklamacje i gwarancja.'],
   ['Jaką gwarancję dajecie?', 'Na ring, konsolę i pełny zestaw dajemy 12 miesięcy własnej gwarancji Darthub: w razie wady naprawiamy albo wymieniamy urządzenie, a przesyłkę pokrywamy my. Gwarancja nie obejmuje uszkodzeń z winy użytkownika (mechanicznych, zalania, używania niezgodnie z instrukcją). Niezależnie od gwarancji przez 2 lata odpowiadamy za zgodność towaru z umową – gwarancja niczego tu nie ogranicza.'],
   ['Czy wystawiacie faktury?', 'Tak. Cena na stronie jest ceną całkowitą – wystawiam fakturę (zwolnienie z VAT). Dane do faktury (NIP, nazwa firmy) możesz podać przy zamówieniu albo wysłać mailem po zakupie.'],

@@ -67,7 +67,7 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 - Tylko Polska. InPost Paczkomat albo kurier InPost, **20 zł**.
 
 ## Płatności
-- Na żywo: **tylko Stripe** (karta, Apple Pay, Google Pay). **BLIK wyłączony** w Stripe.
+- Na żywo: **tylko Stripe** (BLIK, karta, Apple Pay, Google Pay). **BLIK włączony w Stripe 2026-12-22** przez właściciela (wcześniej wyłączony), strona wymienia go wszędzie przy płatnościach.
 - **PayU ukryte** dla klientów (`PAYU_LIVE = false`, PR 9). Kod i klucze zostają. Weryfikacja PayU czeka na właściciela.
 - `PAYU_TEST = true` (PR 11): działa tylko link testowy właściciela `/koszyk?payu=test`.
 - PayU dla klientów włączamy **tylko, gdy właściciel o to poprosi**.
