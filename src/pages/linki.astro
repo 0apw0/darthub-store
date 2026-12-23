@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, SOCIAL } from '../data/site.js';
+import { REVIEWS, REVIEWS_RATING } from '../data/reviews.js';
+// Strona „wszystkie nasze profile + opinie Google”. Adres trafia do SMS-ów i wiadomości, więc ma być krótka i wygodna na telefonie.
+const profiles = SOCIAL.filter((s) => s.url && s.linki);
+const [main, ...rest] = profiles;
+const icons = {
+  Facebook: 'M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.2v3h2.5V21z',
+  Instagram: 'M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM16.2 3H7.8A4.8 4.8 0 0 0 3 7.8v8.4A4.8 4.8 0 0 0 7.8 21h8.4a4.8 4.8 0 0 0 4.8-4.8V7.8A4.8 4.8 0 0 0 16.2 3zm3.1 13.2a3.1 3.1 0 0 1-3.1 3.1H7.8a3.1 3.1 0 0 1-3.1-3.1V7.8a3.1 3.1 0 0 1 3.1-3.1h8.4a3.1 3.1 0 0 1 3.1 3.1z',
+  YouTube: 'M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z',
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  url: 'https://darthubpl.com/',
+  sameAs: [SITE.googleReviewsUrl, ...SOCIAL.filter((s) => s.url).map((s) => s.url)],
+};
+---
+<Base title="Darthub w sieci: Facebook, Instagram i opinie Google" description="Wszystkie profile Darthub w jednym miejscu: Facebook, Instagram, YouTube oraz opinie klientów w Google." jsonLd={jsonLd}>
+  <section class="section lk">
+    <div class="wrap lk-wrap">
+      <h1>Darthub w sieci</h1>
+      <p class="muted lead">Wszystkie nasze profile i opinie klientów w jednym miejscu.</p>
+
+      {main && (
+        <a class="lk-main" href={main.url} target="_blank" rel="noopener me" data-lk={main.name}>
+          <span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d={icons[main.name]} /></svg></span>
+          <span class="tx"><b>{main.cta}</b><span>{main.linki}</span></span>
+          <span class="ar" aria-hidden="true">→</span>
+        </a>
+      )}
+      {rest.map((s) => (
+        <a class="lk-row" href={s.url} target="_blank" rel="noopener me" data-lk={s.name}>
+          <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d={icons[s.name]} /></svg></span>
+          <span class="tx"><b>{s.cta}</b><span>{s.linki}</span></span>
+          <span class="ar" aria-hidden="true">→</span>
+        </a>
+      ))}
+
+      <div class="card lk-g" id="opinie">
+        <h2>Opinie w Google</h2>
+        <p class="lk-rate"><span class="stars">★★★★★</span> <b>{REVIEWS_RATING.average}</b> <span class="muted">· {REVIEWS_RATING.count} opinii</span></p>
+        <div class="lk-btns">
+          <a class="btn" href={SITE.googleReviewsUrl} target="_blank" rel="noopener" data-lk="Google">Zobacz opinie w Google</a>
+        </div>
+        <p class="muted tiny">Masz już nasz zestaw? Na tej samej stronie Google możesz zostawić swoją opinię. Bardzo nam to pomaga.</p>
+        <div class="lk-revs">
+          {REVIEWS.slice(0, 3).map((r) => (
+            <figure>
+              <figcaption><b>{r.name}</b> <span class="stars sm">{'★'.repeat(r.stars)}</span></figcaption>
+              <blockquote>{r.text}</blockquote>
+            </figure>
+          ))}
+        </div>
+      </div>
+
+      <div class="lk-shop">
+        <a class="btn ghost" href="/produkt/pelny-zestaw">Zobacz pełny zestaw</a>
+        <a class="btn ghost" href="/kontakt">Napisz do nas</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+.lk{padding-top:36px}
+.lk-wrap{max-width:560px;display:grid;gap:12px}
+.lk h1{margin:0;font-size:clamp(1.7rem,6vw,2.2rem);text-align:center}
+.lead{margin:0 0 10px;text-align:center}
+.lk-main,.lk-row{display:flex;align-items:center;gap:14px;border-radius:var(--r);padding:16px 18px;color:var(--text);text-decoration:none!important;transition:.15s;min-height:64px}
+.lk-main{background:var(--blue);color:#fff;padding:20px 18px;box-shadow:0 10px 30px rgba(63,130,220,.28)}
+.lk-main:hover{background:var(--blue2);transform:translateY(-1px)}
+.lk-row{background:var(--card);border:1px solid var(--line)}
+.lk-row:hover{border-color:var(--blue)}
+.ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.14)}
+.lk-row .ic{background:var(--bg2);color:var(--blue2)}
+.tx{display:grid;gap:2px;flex:1;min-width:0}
+.tx b{font-size:1.05rem;line-height:1.3}
+.lk-main .tx b{font-size:1.15rem}
+.tx span{font-size:.88rem;line-height:1.4;opacity:.85}
+.lk-row .tx span{color:var(--muted);opacity:1}
+.ar{flex:none;font-size:1.3rem;opacity:.8}
+.lk-g{padding:22px 18px;margin-top:14px;text-align:center}
+.lk-g h2{margin:0 0 4px;font-size:1.25rem}
+.lk-rate{margin:0 0 14px;font-size:1.15rem}
+.stars{color:#fbbc04;letter-spacing:1px}
+.stars.sm{font-size:.85rem}
+.lk-btns .btn{width:100%}
+.tiny{font-size:.85rem;margin:12px 0 0}
+.lk-revs{display:grid;gap:10px;margin-top:18px;text-align:left}
+.lk-revs figure{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lk-revs figcaption{font-size:.9rem;margin-bottom:4px}
+.lk-revs blockquote{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}
+.lk-shop{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.lk-shop .btn{padding:.8em .6em;font-size:.95rem;text-align:center}
+@media(max-width:360px){.lk-shop{grid-template-columns:1fr}}
+</style>

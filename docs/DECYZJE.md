@@ -1,7 +1,7 @@
 # Decyzje i zasady biznesowe (Darthub)
 
 Źródło prawdy dla wszystkich projektów Claude. Gdy właściciel zmieni zdanie, popraw ten plik i dopisz datę.
-Ostatnia aktualizacja: 2026-12-22.
+Ostatnia aktualizacja: 2026-12-23.
 
 ## Produkt i oprogramowanie
 - Produkty Darthub działają na **własnym oprogramowaniu Darthub**. Autodarts to przeszłość: nigdy nie pisz, że produkt działa na Autodarts albo od niego zależy.
@@ -82,6 +82,7 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 - Na stronach wsparcia kontakt to ostateczność: najwyżej jedna cicha linijka z linkiem do `/kontakt` na końcu.
 
 ## Opinie
+- (2026-12-23) Ocena i liczba opinii w `src/data/reviews.js` muszą zgadzać się z Google (stan 23.12: 4,8 z 12). Po każdej nowej opinii popraw obie liczby.
 - Opinie Google przez widżet Trustindex na stronie głównej w sekcji `#opinie`.
 
 ## Aktualizacja konsoli `/aktualizacja` (PR 12)
@@ -142,3 +143,8 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 - Zasada na przyszłość: nowa informacja na stronie głównej idzie do rozwijanej sekcji „Chcesz wiedzieć więcej?” albo na podstronę (/oprogramowanie, /faq, /dla-firm), a nie jako kolejna sekcja. Firmy mają na stronie głównej tylko link do /dla-firm.
 - Pytania FAQ są w `src/data/faq.js` (`FAQ` = cała strona /faq, `HOME_FAQ` = wybrane na stronę główną). Krótki opis wersji (dotykowa / standardowa) to pole `hint` w `products.js`.
 - (2026-12-22, raport strony) Poprawki po przeglądzie całej strony: opinie Google także na stronie produktu, pasek „Dodaj do koszyka” na telefonie dopiero poniżej głównego przycisku, „Co dalej?” na stronie podziękowania, zaufanie przy przycisku w koszyku, spis treści na /oprogramowanie, na /dla-firm pakiety i test zaraz po korzyściach. Raport z listą braków i decyzji dla właściciela: https://claude.ai/artifact/W81jKXHVop94fCmsvxRMGs
+
+## Profile w social mediach
+- (2026-12-23) Właściciel: główne profile to nowa strona „DartHub” na Facebooku (id 61597681513962) i Instagram @darthubpolska. Stara strona „Dart HUB” (id 61586353597253) i @darthubpl nie są już linkowane. Telefon wszędzie: 515 275 780.
+- (2026-12-23) Właściciel: stawiamy przede wszystkim na **Facebooka** („całe darty są na Facebooku”) i chcemy jednej podstrony ze wszystkimi profilami i opiniami Google. To strona **`/linki`** (`src/pages/linki.astro`): Facebook wyróżniony na górze, potem Instagram i YouTube, ocena z Google z przyciskiem do wizytówki i trzy opinie. Profile bierze z `SOCIAL` w `src/data/site.js` (te z polem `linki`; pierwszy jest wyróżniony). Adres trafia do SMS-ów i wiadomości do klientów, więc go nie zmieniamy.
+- Krótkie adresy w `public/_redirects`: `darthubpl.com/fb`, `/ig`, `/opinie` (Google). Po zmianie adresu profilu popraw je razem z `site.js`.

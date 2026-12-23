@@ -145,6 +145,7 @@ const full = title ? `${title} | Darthub` : 'Darthub – tarcza do darta, która
         <h4 style="margin-top:18px">Obserwuj nas</h4>
         <ul class="social">
           {SOCIAL.filter((s) => s.url).map((s) => <li><a href={s.url} target="_blank" rel="noopener me">{s.name}</a></li>)}
+          <li><a href="/linki">Wszystkie profile i opinie</a></li>
         </ul>
         <h4 style="margin-top:18px">Płatności i dostawa</h4>
         <p class="pay">BLIK · {PAYU_LIVE && 'Przelew · '}Karta · Apple Pay · Google Pay<br />InPost Paczkomat · Kurier InPost</p>

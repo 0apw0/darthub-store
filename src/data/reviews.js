@@ -1,5 +1,5 @@
-// Opinie z Google (stan na 27.11.2026). Nowe opinie dopisz na górze listy.
-export const REVIEWS_RATING = { average: '5,0', count: 10 };
+// Opinie z Google. Lista: stan na 27.11.2026, ocena i liczba: stan na 23.12.2026 (4,8 z 12 opinii). Nowe opinie dopisz na górze listy.
+export const REVIEWS_RATING = { average: '4,8', count: 12 };
 export const REVIEWS = [
   { name: 'Przemysław Kuszpiński', stars: 5, date: '2026-11', text: 'Dobry kontakt ze sprzedającym i towar zgodny z opisem. Polecam ✅' },
   { name: 'Mateusz Derucki', stars: 5, date: '2026-04', text: 'Jestem bardzo zadowolony, bardzo szybkie odpowiedzi, jakość wydruku na bardzo dobrym poziomie, w zestawie wszystkie potrzebne śrubki, nawet z kilkoma w zapasie, wysyłka niemalże natychmiastowa.' },
