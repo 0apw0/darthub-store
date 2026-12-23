@@ -82,6 +82,7 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 - Na stronach wsparcia kontakt to ostateczność: najwyżej jedna cicha linijka z linkiem do `/kontakt` na końcu.
 
 ## Opinie
+- (2026-12-23) Ocena i liczba opinii w `src/data/reviews.js` muszą zgadzać się z Google (stan 23.12: 4,8 z 12). Po każdej nowej opinii popraw obie liczby.
 - Opinie Google przez widżet Trustindex na stronie głównej w sekcji `#opinie`.
 
 ## Aktualizacja konsoli `/aktualizacja` (PR 12)

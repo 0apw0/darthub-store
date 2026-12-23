@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { SITE, VAT_NOTE, B2B_PACKAGES } from '../data/site.js';
 import Konsola from '../components/Konsola.astro';
 import { LOGO_EXAMPLES, shot } from '../data/oprogramowanie.js';
+import { REVIEWS_RATING } from '../data/reviews.js';
 const zl = (n) => n.toLocaleString('pl-PL') + ' zł';
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -187,7 +188,7 @@ const perks = [
     <div class="wrap">
       <h2>Jak to wygląda w praktyce</h2>
       <div class="gal">{[2, 6, 7, 8].map((n) => <img src={`/img/klienci/${n}.jpg`} alt="Stanowisko Darthub u klienta" loading="lazy" />)}</div>
-      <p style="margin-top:20px"><a href="/instrukcja-montazu">▶ Zobacz film z montażu</a> · <a href="/#opinie">Opinie klientów (5,0 w Google)</a></p>
+      <p style="margin-top:20px"><a href="/instrukcja-montazu">▶ Zobacz film z montażu</a> · <a href="/#opinie">Opinie klientów ({REVIEWS_RATING.average} w Google)</a></p>
     </div>
   </section>
 </Base>
