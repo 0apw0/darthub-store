@@ -1,11 +1,14 @@
 ---
 // Zrzut ekranu wstawiony w render konsoli Darthub (public/img/konsola-ui/ramka.webp, 642x1203).
 // Położenie ekranu w ramce (procenty) pochodzi z pliku konsola-ramka.json z renderu.
-const { src, alt = '', eager = false, class: cls = '' } = Astro.props;
+// video: ścieżka do krótkiej pętli .mp4 zamiast zrzutu (plakat = ten sam plik z .jpg).
+const { src, video = '', alt = '', eager = false, class: cls = '' } = Astro.props;
 ---
 <span class:list={['kon', cls]}>
   <img class="kon-f" src="/img/konsola-ui/ramka.webp" alt="" width="642" height="1203" loading={eager ? 'eager' : 'lazy'} />
-  <img class="kon-s" src={src} alt={alt} width="720" height="1280" loading={eager ? 'eager' : 'lazy'} />
+  {video
+    ? <video class="kon-s loopvid" src={video} poster={video.replace(/\.mp4$/, '.jpg')} autoplay muted loop playsinline preload="none" width="540" height="960" aria-label={alt}></video>
+    : <img class="kon-s" src={src} alt={alt} width="720" height="1280" loading={eager ? 'eager' : 'lazy'} />}
 </span>
 <style>
 .kon{display:block;position:relative;width:100%;aspect-ratio:642/1203;filter:drop-shadow(0 22px 36px rgba(0,0,0,.55))}
