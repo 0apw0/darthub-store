@@ -1,7 +1,24 @@
 ---
 import Page from '../layouts/Page.astro';
+import { SITE, SOCIAL } from '../data/site.js';
+// Krótkie adresy z wiadomości do klientów. Aplikacje (np. OLX na iPhonie) doklejają do linku spację, kropkę albo nawias
+// i otwierają np. /linki%20. Taki adres trafia tutaj, więc sprzątamy końcówkę i przenosimy klienta tam, gdzie miał trafić.
+const url = (name) => SOCIAL.find((s) => s.name === name)?.url || '/linki';
+const SHORT = { '/fb': url('Facebook'), '/ig': url('Instagram'), '/opinie': SITE.googleReviewsUrl, '/tv': '/gra/?tv=1' };
 ---
 <Page title="Pudło! Nie ma takiej strony">
+  <script is:inline define:vars={{ SHORT }}>
+    (function () {
+      try {
+        var p = location.pathname, c = p;
+        try { c = decodeURIComponent(p); } catch (e) {}
+        // spacje (także twarde i niewidoczne), kropki, przecinki, nawiasy, cudzysłowy i ukośniki na końcu; wielkie litery
+        c = c.replace(/[\s\u00a0\u200b-\u200d\ufeff.,;:!?)\]}>"'„”’*_\/-]+$/, '').toLowerCase() || '/';
+        if (SHORT[c]) { location.replace(SHORT[c]); return; }
+        if (c !== p) location.replace(c + location.search + location.hash);
+      } catch (e) {}
+    })();
+  </script>
   <p class="muted">Ta strona nie istnieje albo została przeniesiona.</p>
   <a class="btn" href="/">Strona główna</a>
 </Page>
