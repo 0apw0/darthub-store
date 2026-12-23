@@ -143,3 +143,6 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 - Zasada na przyszłość: nowa informacja na stronie głównej idzie do rozwijanej sekcji „Chcesz wiedzieć więcej?” albo na podstronę (/oprogramowanie, /faq, /dla-firm), a nie jako kolejna sekcja. Firmy mają na stronie głównej tylko link do /dla-firm.
 - Pytania FAQ są w `src/data/faq.js` (`FAQ` = cała strona /faq, `HOME_FAQ` = wybrane na stronę główną). Krótki opis wersji (dotykowa / standardowa) to pole `hint` w `products.js`.
 - (2026-12-22, raport strony) Poprawki po przeglądzie całej strony: opinie Google także na stronie produktu, pasek „Dodaj do koszyka” na telefonie dopiero poniżej głównego przycisku, „Co dalej?” na stronie podziękowania, zaufanie przy przycisku w koszyku, spis treści na /oprogramowanie, na /dla-firm pakiety i test zaraz po korzyściach. Raport z listą braków i decyzji dla właściciela: https://claude.ai/artifact/W81jKXHVop94fCmsvxRMGs
+
+## Profile w social mediach
+- (2026-12-23) Właściciel: główne profile to nowa strona „DartHub” na Facebooku (id 61597681513962) i Instagram @darthubpolska. Stara strona „Dart HUB” (id 61586353597253) i @darthubpl nie są już linkowane. Telefon wszędzie: 515 275 780.

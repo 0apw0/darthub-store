@@ -18,8 +18,8 @@ export const SITE = {
 
 // Profile w social mediach – pusty adres = link ukryty w stopce.
 export const SOCIAL = [
-  { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61586353597253' },
-  { name: 'Instagram', url: 'https://www.instagram.com/darthubpl/' },
+  { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61597681513962' },
+  { name: 'Instagram', url: 'https://www.instagram.com/darthubpolska/' },
   { name: 'YouTube', url: 'https://www.youtube.com/@darthubpl' },
   { name: 'TikTok', url: '' }, // TODO: https://www.tiktok.com/@darthubpl po dokończeniu w aplikacji
   { name: 'X', url: 'https://x.com/darthubpl' },
