@@ -17,10 +17,12 @@ export const SITE = {
 };
 
 // Profile w social mediach – pusty adres = link ukryty w stopce.
+// `linki` = opis na stronie /linki (bez niego profil jest tylko w stopce). Pierwszy z listy jest tam wyróżniony.
+// Po zmianie adresu Facebooka, Instagrama albo wizytówki Google popraw też krótkie adresy w public/_redirects (/fb, /ig, /opinie).
 export const SOCIAL = [
-  { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61597681513962' },
-  { name: 'Instagram', url: 'https://www.instagram.com/darthubpolska/' },
-  { name: 'YouTube', url: 'https://www.youtube.com/@darthubpl' },
+  { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61597681513962', linki: 'Nowości, filmy z gry i promocje. Tu jesteśmy najczęściej.', cta: 'Obserwuj na Facebooku' },
+  { name: 'Instagram', url: 'https://www.instagram.com/darthubpolska/', linki: 'Zdjęcia i krótkie filmy z zestawów.', cta: 'Zobacz Instagram' },
+  { name: 'YouTube', url: 'https://www.youtube.com/@darthubpl', linki: 'Filmy z montażu i z gry.', cta: 'Zobacz YouTube' },
   { name: 'TikTok', url: '' }, // TODO: https://www.tiktok.com/@darthubpl po dokończeniu w aplikacji
   { name: 'X', url: 'https://x.com/darthubpl' },
   { name: 'Pinterest', url: 'https://www.pinterest.com/darthubpl/' },

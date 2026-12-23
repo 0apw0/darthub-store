@@ -1,3 +1,8 @@
 # Krótki adres strony wyniku na telewizorze (konsola pokazuje „darthubpl.com/tv”).
 /tv    /gra/?tv=1    302
 /tv/   /gra/?tv=1    302
+
+# Krótkie adresy do SMS-ów i wiadomości. Te same adresy są w src/data/site.js (SOCIAL, googleReviewsUrl): zmieniaj w obu miejscach.
+/fb       https://www.facebook.com/profile.php?id=61597681513962    302
+/ig       https://www.instagram.com/darthubpolska/                  302
+/opinie   https://maps.app.goo.gl/2eoCKVs4TyumBHQW9                 302
