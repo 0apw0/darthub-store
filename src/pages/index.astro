@@ -79,11 +79,14 @@ const MIEJSCA = [['dom-salon', 'W salonie', 'Zestaw Darthub na ścianie w saloni
         <a class="btn ghost" href="/oprogramowanie">Ekrany konsoli</a>
         <p class="muted small-note">* {ACCURACY.source}</p>
       </div>
+      <div class="sw-right">
       <a class="sw-shots" href="/oprogramowanie" aria-label="Zobacz ekrany konsoli Darthub">
-        <Konsola src={shot('start')} alt="Ekran startowy konsoli Darthub z wyborem gry" />
-        <Konsola src={shot('gra-ciemna')} alt="Gra 501 na konsoli Darthub z wynikami trzech graczy" />
-        <Konsola src={shot('postepy')} alt="Statystyki i postępy gracza na konsoli Darthub" />
+        <Konsola video="/video/app/przejscia.mp4" alt="Konsola Darthub: wybór gry, dodanie graczy i start meczu" />
+        <Konsola video="/video/app/rzut-180.mp4" alt="Konsola Darthub: trzy lotki w potrójnej 20 i plansza 180" />
+        <Konsola video="/video/app/zwyciestwo.mp4" alt="Konsola Darthub: wygrana z konfetti i podsumowaniem meczu" />
       </a>
+      <p class="muted sw-note">Animacje z nowej aplikacji konsoli, którą kończymy testować. Trafi na konsole z aktualizacją.</p>
+      </div>
     </div>
   </section>
 
@@ -212,6 +215,7 @@ const MIEJSCA = [['dom-salon', 'W salonie', 'Zestaw Darthub na ścianie w saloni
 .sw-list li{display:grid;gap:2px;padding-left:28px;position:relative}
 .sw-list li::before{content:'✓';position:absolute;left:0;color:var(--blue2);font-weight:700}
 .sw .btn{margin:0 8px 8px 0}
+.sw-right{min-width:0}.sw-note{font-size:.82rem;margin:22px 0 0;text-align:center}
 .sw-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:center}
 .sw-shots :global(.kon:nth-child(2)){transform:scale(1.08);z-index:1}
 @media(max-width:860px){.sw{grid-template-columns:1fr;gap:28px}}
