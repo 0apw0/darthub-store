@@ -71,7 +71,7 @@ import { formatPrice } from '../data/products.js';
 
 <script>
   import { getCart, setQty, addToCart } from '../scripts/cart.js';
-  import { findProduct, findVariant, formatPrice, UNAVAILABLE_MSG, PROMO, priceNow, promoLive } from '../data/products.js';
+  import { findProduct, findVariant, formatPrice, UNAVAILABLE_MSG, PROMO, priceNow, promoLive, kodAmountPick } from '../data/products.js';
   import { SHIPPING, SITE } from '../data/site.js';
   import { track, gaItems, gaValue, gaIds } from '../scripts/analytics.js';
   import { savedKod, saveKod, KOD_RX, pageViewDone, visitSource } from '../scripts/ruch.js';
@@ -114,8 +114,16 @@ import { formatPrice } from '../data/products.js';
     </div>`;
   }
   // kod twórcy: z linku (?kod=…, zapamiętany przy koszyku) albo wpisany; sprawdzany na serwerze
-  let kod: { code: string; pct: number } | null = null;
+  let kod: { code: string; pct: number; amt: number; stacks: boolean } | null = null;   // amt = kod kwotowy w groszach (wtedy pct = 0)
   const kodMsg = (t: string, ok = false) => { const e = $('kodMsg'); e.textContent = t; e.hidden = !t; e.className = 'small ' + (ok ? 'ok' : 'err'); };
+  let lastDisc = 0;
+  // komunikat kodu kwotowego zależy od koszyka: rabat schodzi z jednej sztuki, promocja może być lepsza
+  const kodAmtMsg = () => {
+    const items = getCart().map((l: any) => { const p = findProduct(l.id), v = findVariant(p, l.variant); return Number.isInteger(v?.price) ? { unit: priceNow(p!, v!), price: v!.price } : null; }).filter(Boolean);
+    const zl = kod!.amt / 100;
+    return !items.length || kodAmountPick(items as any, kod!.amt, kod!.stacks) ? `Kod ${kod!.code} działa: −${zl} zł na jeden produkt w zamówieniu.`
+      : `Kod ${kod!.code} (−${zl} zł) nie obniża ceny tego koszyka: ${promoLive() && !kod!.stacks ? 'nie łączy się z promocją, a cena promocyjna jest już nie gorsza.' : 'produkt jest tańszy niż rabat.'}`;
+  };
   async function applyKod(raw: string, quiet = false) {
     const code = raw.trim().toUpperCase();
     if (!code) { kod = null; saveKod(''); kodMsg(''); render(); return; }
@@ -124,11 +132,11 @@ import { formatPrice } from '../data/products.js';
       const r = await fetch('/ruch/kod/' + encodeURIComponent(code));
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.ok) {
-        kod = { code: d.code, pct: Number(d.discount_pct) || 0 };
+        { const amt = Math.max(0, Math.round(Number(d.discount_gr) || 0)); kod = { code: d.code, amt, pct: amt ? 0 : Number(d.discount_pct) || 0, stacks: PROMO.kodStacks || d.stacks === true }; }
         saveKod(kod.code);
         ($('kodIn') as HTMLInputElement).value = kod.code;
         ($('kodBox') as HTMLDetailsElement).open = true;
-        kodMsg(kod.pct ? `Kod ${kod.code} działa: −${String(kod.pct).replace('.', ',')}% na produkty.${!PROMO.kodStacks && promoLive() ? ' Nie łączy się z promocją: liczymy korzystniejszą cenę.' : ''}` : `Kod ${kod.code} zapisany przy zamówieniu.`, true);
+        kodMsg(kod.amt ? kodAmtMsg() : kod.pct ? `Kod ${kod.code} działa: −${String(kod.pct).replace('.', ',')}% na produkty.${!kod.stacks && promoLive() ? ' Nie łączy się z promocją: liczymy korzystniejszą cenę.' : ''}` : `Kod ${kod.code} zapisany przy zamówieniu.`, true);
         track('kod', { code: kod.code }, { own: true });
       } else {
         kod = null; saveKod('');
@@ -162,13 +170,16 @@ import { formatPrice } from '../data/products.js';
     const ship = SHIPPING[delivery()].price;
     // rabat z kodu: liczony tak samo jak na serwerze (każda sztuka zaokrąglona do grosza); serwer i tak liczy sam
     // kod a promocja: bez PROMO.kodStacks liczy się lepsza z dwóch cen (jak na serwerze)
-    const disc = kod ? cart.reduce((s: number, l: any) => {
+    const amtPick = kod?.amt ? kodAmountPick(cart.map((l: any) => { const p = findProduct(l.id)!, v = findVariant(p, l.variant)!; return { unit: priceNow(p, v), price: v.price }; }), kod.amt, kod.stacks) : null;
+    const disc = kod?.amt ? (amtPick?.gain || 0) : kod ? cart.reduce((s: number, l: any) => {
       const p = findProduct(l.id)!, v = findVariant(p, l.variant)!, u = priceNow(p, v);
-      const k = Math.round((PROMO.kodStacks ? u : v.price) * (100 - kod.pct) / 100);
+      const k = Math.round((kod.stacks ? u : v.price) * (100 - kod.pct) / 100);
       return s + Math.max(0, u - k) * l.qty;
     }, 0) : 0;
     $('discRow').hidden = !disc;
-    $('discLabel').textContent = kod ? `Rabat (kod ${kod.code}, −${String(kod.pct).replace('.', ',')}%)` : 'Rabat';
+    $('discLabel').textContent = kod ? `Rabat (kod ${kod.code}, −${kod.amt ? kod.amt / 100 + ' zł' : String(kod.pct).replace('.', ',') + '%'})` : 'Rabat';
+    if (kod?.amt && !$('kodMsg').hidden && $('kodMsg').classList.contains('ok')) $('kodMsg').textContent = kodAmtMsg();
+    lastDisc = disc;
     $('disc').textContent = '−' + formatPrice(disc);
     $('sub').textContent = formatPrice(sub);
     $('shipc').textContent = formatPrice(ship);
@@ -219,7 +230,7 @@ import { formatPrice } from '../data/products.js';
     btn.disabled = true; btn.textContent = 'Przekierowuję do płatności…';
     const items = gaItems(getCart());
     const shipping = SHIPPING[d].price / 100;
-    const value = Math.round((gaValue(items) * (kod ? (100 - kod.pct) / 100 : 1) + shipping) * 100) / 100;
+    const value = Math.round((kod?.amt ? gaValue(items) - lastDisc / 100 : gaValue(items) * (kod ? (100 - kod.pct) / 100 : 1)) * 100 + shipping * 100) / 100;
     track('begin_checkout', { currency: 'PLN', value, items, shipping_tier: d });
     try {
       const ga = await gaIds();
