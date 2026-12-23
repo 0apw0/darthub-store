@@ -127,6 +127,7 @@ const MIEJSCA = [['dom-salon', 'W salonie', 'Zestaw Darthub na ścianie w saloni
   <section class="section alt" id="miejsca">
     <div class="wrap">
       <h2>Kawałek ściany wystarczy</h2>
+      <video class="miejsca-v loopvid" poster="/video/miejsca.jpg" autoplay muted loop playsinline preload="none" width="1280" height="720" aria-label="Zestaw Darthub w pięciu wnętrzach: salon, garaż, pub, hotel i biuro"><source src="/video/miejsca.webm" type="video/webm" /><source src="/video/miejsca.mp4" type="video/mp4" /></video>
       <div class="strip">{MIEJSCA.map(([f, t, alt]) => <figure><img src={`/img/miejsca/${f}.webp`} width="1600" height="900" loading="lazy" alt={alt} /><figcaption>{t}</figcaption></figure>)}</div>
       <p class="muted miejsca-n">Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.</p>
       <h3 id="klienci" class="kl-h">Zdjęcia od klientów</h3>
@@ -234,6 +235,7 @@ const MIEJSCA = [['dom-salon', 'W salonie', 'Zestaw Darthub na ścianie w saloni
 .strip figcaption{position:absolute;left:8px;bottom:8px;background:rgba(15,17,22,.78);color:#fff;font-weight:600;font-size:.82rem;padding:3px 10px;border-radius:999px}
 @media(max-width:860px){.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}.strip figure{flex:0 0 78%;scroll-snap-align:start}.strip img{aspect-ratio:16/9}}
 .miejsca-n{margin-top:10px;font-size:.85rem}
+.miejsca-v{display:block;width:100%;max-width:960px;height:auto;margin:24px auto 0;border-radius:16px;border:1px solid var(--line)}
 .kl-h{margin:36px 0 0;font-size:1.05rem;color:var(--muted);font-weight:600}
 .gallery{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:14px}
 .gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
