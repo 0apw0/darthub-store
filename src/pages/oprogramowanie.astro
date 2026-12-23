@@ -13,6 +13,12 @@ const jsonLd = {
   inLanguage: ['pl', 'en'],
   publisher: { '@type': 'Organization', name: 'Darthub', url: 'https://darthubpl.com/' },
 };
+const RUCH = [
+  ['rzut-180', 'Sto osiemdziesiąt!', 'Trzy lotki w potrójnej 20 i plansza „180!” na cały ekran.'],
+  ['zwyciestwo', 'Wygrana', 'Ostatnia lotka w podwójnej, konfetti i podsumowanie meczu.'],
+  ['przejscia', 'Od wyboru gry do pierwszego rzutu', 'Wybierasz grę, dodajesz graczy i zaczynacie. Kilka dotknięć.'],
+  ['za-duzo', 'Za dużo!', 'Konsola sama pilnuje zasad: wynik wraca, kolejka przechodzi dalej.'],
+];
 ---
 <Base
   title="Oprogramowanie konsoli Darthub – gry, treningi, statystyki i automatyczne aktualizacje"
@@ -37,6 +43,18 @@ const jsonLd = {
         <Konsola class="f2" src={shot('gra-ciemna')} eager />
         <Konsola class="f3" src={shot('postepy')} eager />
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="w-ruchu">
+    <div class="wrap">
+      <span class="badge">W ruchu</span>
+      <h2 style="margin-top:12px">Ekran, który reaguje na każdy rzut</h2>
+      <p class="muted" style="max-width:44em">Lotka pojawia się na tarczy w chwili trafienia, wynik schodzi na oczach, a wysoka kolejka i wygrana dostają własną oprawę. Tak wygląda nowa aplikacja konsoli.</p>
+      <div class="ruch">
+        {RUCH.map(([f, t, d]) => <figure><Konsola video={`/video/app/${f}.mp4`} alt={d} /><figcaption><b>{t}</b><span class="muted">{d}</span></figcaption></figure>)}
+      </div>
+      <p class="muted" style="font-size:.85rem;margin-top:14px">Animacje z nowej aplikacji konsoli, którą kończymy testować. Trafi na konsole z aktualizacją.</p>
     </div>
   </section>
 
@@ -176,4 +194,7 @@ const jsonLd = {
   .fan{height:min(125vw,540px)}
   .tvs{grid-template-columns:1fr}
 }
+.ruch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:28px}
+.ruch figure{margin:0}.ruch figcaption{display:grid;gap:2px;margin-top:10px;font-size:.92rem}.ruch figcaption span{font-size:.85rem}
+@media(max-width:860px){.ruch{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:10px;-webkit-overflow-scrolling:touch}.ruch figure{flex:0 0 62%;scroll-snap-align:start}}
 </style>
