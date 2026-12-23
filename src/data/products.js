@@ -222,5 +222,18 @@ export const promoPrice = (p, v) => {
 export const lowest30 = (p, v) => PROMO.lowest30[`${p?.id}:${v?.id}`] ?? v.price;
 // Cena, którą klient płaci teraz (serwer, koszyk, statystyki).
 export const priceNow = (p, v, now = Date.now()) => (promoLive(now) && promoPrice(p, v)) || v.price;
+// Kod kwotowy (np. −100 zł): rabat schodzi raz z zamówienia, z jednej sztuki tej pozycji, na której daje najwięcej.
+// Bez PROMO.kodStacks liczony od zwykłej ceny (klient dostaje lepszą z dwóch cen). Produkt nie droższy niż rabat odpada.
+// items: [{ unit (cena teraz), price (zwykła) }], amt w groszach. Zwraca { i, unit, gain } albo null.
+export const kodAmountPick = (items, amt, stacks = PROMO.kodStacks) => {
+  let best = null;
+  if (!(amt > 0)) return best;
+  items.forEach((l, i) => {
+    const base = stacks ? l.unit : l.price;
+    const gain = l.unit - (base - amt);
+    if (base > amt && gain > 0 && (!best || gain > best.gain)) best = { i, unit: base - amt, gain };
+  });
+  return best;
+};
 // Czy strona w ogóle ma pokazywać promocję (zbudowana przed jej końcem).
 export const promoShown = (now = Date.now()) => PROMO.on && now <= PROMO_END && Object.keys(PROMO.prices).length > 0;

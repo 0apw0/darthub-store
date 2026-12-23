@@ -103,6 +103,8 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 - Link twórcy: `darthubpl.com/kod/<kod>` (przekierowanie na stronę z `?kod=` i tagami UTM). Koszyk ma pole „Masz kod rabatowy?”; kod z linku wpisuje się sam (zapamiętany przy koszyku 30 dni).
 - Rabat liczy serwer (`functions/_lib/order.js` `applyKod`, pyta `https://dane.darthubpl.com/v1/kod/<KOD>`); kod nieaktywny lub brak odpowiedzi = płatność się nie zaczyna. Zamówienie ma w Stripe `metadata.kod` i `metadata.rabat` (grosze).
 - Warunki dla konkretnego twórcy (ile rabatu, ile prowizji) ustala tylko właściciel.
+- (2026-12-23) Właściciel chciał kod „na stówkę”: kod może mieć **rabat kwotowy w zł** zamiast procentu (panel: „albo rabat w zł”, maks. 300 zł; Worker zwraca `discount_gr`). Schodzi **raz z zamówienia, z jednej sztuki** tej pozycji, na której daje najwięcej (`kodAmountPick` w `products.js`); produkt nie droższy niż rabat go nie dostaje. Kod działa wiele razy, aż właściciel go wyłączy (nie ma kodów jednorazowych).
+- (2026-12-23) Kod może mieć w panelu zaznaczone **„łączy się z promocją”** (`stacks`): wtedy rabat schodzi także z ceny promocyjnej. Bez tego zostaje zasada „korzystniejsza z dwóch cen”. O zaznaczeniu przy każdym kodzie decyduje właściciel.
 
 ## Dane z konsol i panel `/panel` (2026-12-12)
 - Konsole wysyłają do chmury Darthub wszystko, co się da (gry, **imiona graczy**, czas gry, włączenia, problemy, poprawione lotki), za **jednym przełącznikiem zgody** (kreator, domyślnie TAK, oraz Ustawienia) z linkiem do polityki prywatności. Bez osobnych pytań o imiona.

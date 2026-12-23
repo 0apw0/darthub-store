@@ -1,5 +1,5 @@
 // Wspólna część dla Stripe i PayU: koszyk liczony na serwerze, numer zamówienia, dostawa.
-import { findProduct, UNAVAILABLE_MSG, PROMO, priceNow } from '../../src/data/products.js';
+import { findProduct, UNAVAILABLE_MSG, PROMO, priceNow, kodAmountPick } from '../../src/data/products.js';
 import { SHIPPING } from '../../src/data/site.js';
 
 export const json = (data, status = 200) =>
@@ -73,21 +73,32 @@ export async function applyKod(env, c, raw, fetchFn = fetch) {
     console.error('kod check', e.message);
     return { error: 'Nie udało się sprawdzić kodu rabatowego. Spróbuj za chwilę albo usuń kod.' };
   }
-  const pct = Math.max(0, Math.min(30, Number(d?.discount_pct) || 0));
+  // kod kwotowy (discount_gr, grosze, np. 10000 = 100 zł) albo procentowy; kwota ma pierwszeństwo
+  const amt = Math.max(0, Math.min(30000, Math.round(Number(d?.discount_gr) || 0)));
+  const pct = amt ? 0 : Math.max(0, Math.min(30, Number(d?.discount_pct) || 0));
   c.kod = d.code || kod;
-  // Kod a promocja: bez PROMO.kodStacks klient dostaje lepszą z dwóch cen (kod liczony od zwykłej ceny).
+  // łączenie z promocją: ustawione dla całego sklepu (PROMO.kodStacks) albo dla tego kodu w panelu (stacks)
+  const stacks = PROMO.kodStacks || d?.stacks === true;
+  const pick = kodAmountPick(c.lines.map((l) => ({ unit: l.unit, price: l.v.price })), amt, stacks);
+  if (pick) {
+    // rabat na jedną sztukę: przy większej liczbie sztuk pozycja dzieli się na „1 z rabatem” i resztę
+    const l = c.lines[pick.i];
+    const one = { ...l, qty: 1, unit: pick.unit, name: `${l.name.replace(/ \([^()]*\)$/, stacks ? '$&' : '')} (kod ${c.kod}, −${amt / 100} zł)` };
+    if (l.qty > 1) { l.qty -= 1; c.lines.splice(pick.i, 0, one); } else c.lines[pick.i] = one;
+  }
+  // Kod a promocja: bez łączenia klient dostaje lepszą z dwóch cen (kod liczony od zwykłej ceny).
   for (const l of c.lines) {
     if (!pct) continue;
-    const base = PROMO.kodStacks ? l.unit : l.v.price;
+    const base = stacks ? l.unit : l.v.price;
     const withKod = Math.round(base * (100 - pct) / 100);
     if (withKod >= l.unit) continue;
     l.unit = withKod;
-    l.name = `${l.name.replace(/ \([^()]*\)$/, PROMO.kodStacks ? '$&' : '')} (kod ${c.kod}, −${String(pct).replace('.', ',')}%)`;
+    l.name = `${l.name.replace(/ \([^()]*\)$/, stacks ? '$&' : '')} (kod ${c.kod}, −${String(pct).replace('.', ',')}%)`;
   }
   const sub = c.lines.reduce((s, l) => s + l.unit * l.qty, 0);
   c.discount = c.subtotal - sub;
   c.subtotal = sub;
   c.total = sub + c.ship.price;
-  c.summary = `${c.summary} [kod ${c.kod}${pct ? ` −${pct}%` : ''}]`;
+  c.summary = `${c.summary} [kod ${c.kod}${pick ? ` −${amt / 100} zł` : pct ? ` −${pct}%` : ''}]`;
   return null;
 }
