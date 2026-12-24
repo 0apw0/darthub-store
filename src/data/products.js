@@ -5,7 +5,7 @@
 // dodać do koszyka. Dopiero w koszyku jest informacja, że są niedostępne, propozycja zamiany na wersję
 // dotykową i kontakt; zamówienie blokuje koszyk i serwer.
 // Gdy znów będą monitory, zmień na true – wszystko wróci do normalnej sprzedaży.
-export const STANDARD_CONSOLE_AVAILABLE = false;
+export const STANDARD_CONSOLE_AVAILABLE = true;
 // swap = wariant dostępny, na który koszyk proponuje zamianę.
 const STD = (swap) => (STANDARD_CONSOLE_AVAILABLE ? {} : { unavailable: true, swap });
 
