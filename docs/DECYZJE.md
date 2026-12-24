@@ -55,6 +55,10 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 - **Nigdy nie podnosimy ceny przed promocją**, żeby „udawać” obniżkę (dyrektywa Omnibus, UOKiK). Przy promocji pokazujemy najniższą cenę z 30 dni przed obniżką. Po końcu nie włączamy od razu tej samej promocji.
 - Kody twórców nie sumują się z promocją: klient dostaje korzystniejszą cenę (`kodStacks: false`).
 
+## Konsola standardowa znów w sprzedaży (2026-12-24)
+- Właściciel (2026-12-24): włączyć sprzedaż wersji standardowej, bo monitory zamówi i dojdą w czasie produkcji konsoli. `STANDARD_CONSOLE_AVAILABLE = true`, etykiety i dopiski o niedostępności znikają same, cena bez zmian. Termin nadania na stronie (1–5 dni roboczych) bez zmian.
+- Poniższe zasady obowiązują tylko, gdy flaga znów będzie `false`.
+
 ## Konsola standardowa chwilowo niedostępna (od 2026-12-10)
 - Brak monitorów: `STANDARD_CONSOLE_AVAILABLE = false` w `src/data/products.js` (PR 14).
 - Na stronie produktu wersje ze standardową konsolą wyglądają normalnie i można je dodać do koszyka (tak chce właściciel).
