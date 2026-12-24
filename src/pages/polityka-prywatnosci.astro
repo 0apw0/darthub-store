@@ -57,4 +57,45 @@ import { SITE, GA_ID, ADS_ID, PAYU_ON_SITE } from '../data/site.js';
     <p>Jeśli zgodzisz się na cookies, zapamiętujemy też w przeglądarce (localStorage <code>darthub-zrodlo</code>, do 30 dni) źródło Twojej pierwszej wizyty, żeby zakup po kilku dniach liczył się dla reklamy lub twórcy, od którego przyszedłeś. Po wycofaniu zgody ten zapis nie jest używany.</p>
     <p>Zgodę możesz w każdej chwili wycofać przyciskiem <b>Ustawienia cookies</b> na dole strony. Bez zgody Google Analytics się nie uruchamia.</p>
   </>}
+
+  <h2 id="konsola">Dane wysyłane przez konsolę DartHub</h2>
+  <p>Ta część dotyczy konsoli DartHub (urządzenia), a nie sklepu. Administrator danych jest ten sam.</p>
+  <h3>Kiedy konsola wysyła dane</h3>
+  <p>Tylko gdy przełącznik <b>„Wysyłaj dane do DartHub”</b> jest włączony. Właściciel konsoli ustawia go w kreatorze pierwszego uruchomienia (domyślnie włączony) i może go w każdej chwili wyłączyć w Ustawieniach. Po wyłączeniu konsola od razu kasuje dane czekające na wysłanie i nie zbiera nowych.</p>
+  <h3>Co wysyłamy</h3>
+  <ol>
+    <li><b>Gry:</b> tryb i ustawienia gry, godzina rozpoczęcia i zakończenia, <b>imiona (nazwy) graczy wpisane w konsoli</b>, boty, każdy rzut (miejsce trafienia na tarczy, sposób wpisania, poprawki).</li>
+    <li><b>Korzystanie z konsoli:</b> kiedy była włączana i wyłączana (także odcięcie prądu), jak długo działała, czynności w menu (np. wejście w tryb serwisowy, błędny PIN – bez samego PIN-u, zmiana ustawień, reset, aktualizacja, połączenie z WiFi – nazwa sieci bez hasła).</li>
+    <li><b>Stan i problemy techniczne:</b> wersja oprogramowania, rodzaj konsoli, ustawienia, wolne miejsce na dysku, pamięć, liczba kamer, jakość kalibracji, błędy z dziennika systemu (np. brak pamięci, błędy dysku, kamer, USB), wynik automatycznej kontroli konsoli wykonywanej w nocy (kamery, kalibracja, dysk, pamięć, temperatura, sieć, dźwięk).</li>
+    <li><b>Dane do poprawy liczenia lotek:</b> przy lotkach poprawionych przez gracza („Popraw lotkę”) i lotkach, co do których kamery się nie zgadzały – zdjęcia tarczy z kamer konsoli (przed i po rzucie), wynik silnika i poprawka. Kamery są skierowane na tarczę; na zdjęciu może się wyjątkowo znaleźć fragment dłoni.</li>
+    <li><b>Kalibracje i dzienniki techniczne:</b> przy każdej kalibracji kamer (udanej i nieudanej) – zdjęcia tarczy z każdej kamery w pełnej rozdzielczości, siatka pól obliczona przez konsolę i powody ewentualnego niepowodzenia; co godzinę – dziennik systemu i programów konsoli (komunikaty techniczne: błędy usług, kamer, USB, sieci, ekranu). Kamery są skierowane na tarczę; na zdjęciu może się wyjątkowo znaleźć fragment dłoni lub tła za tarczą.</li>
+    <li><b>Kopia graczy (tylko konsole domowe):</b> po zapisanej grze konsola wysyła kopię zapasową swoich graczy i statystyk (imiona graczy, kolory, zapisane gry, odznaki i rekordy), żeby można je było przywrócić po resecie, awarii dysku albo na nowej konsoli. Kopia nie wraca na konsolę sama: przywraca ją osoba zalogowana na koncie DartHub w telefonie (darthubpl.com/gra), z którym konsola jest lub była połączona. Konsola w wersji dla lokali kopii nie wysyła.</li>
+    <li><b>Dane techniczne połączenia:</b> adres IP i przybliżona lokalizacja (miasto, kraj) ustalona na jego podstawie, losowy identyfikator konsoli.</li>
+  </ol>
+  <p>Nie wysyłamy haseł, PIN-ów, kodów ani obrazu z kamer poza opisanymi wyżej lotkami i kalibracjami.</p>
+  <h3>Sprawdzanie aktualizacji (także bez zgody)</h3>
+  <p>Co kilka godzin i po „Sprawdź aktualizacje” konsola pyta serwer DartHub, którą wersję oprogramowania ma pobrać, podając zainstalowaną wersję i – jeśli go ma – losowy identyfikator konsoli (dzięki temu DartHub może dać konkretnej konsoli inną wersję, np. poprawkę albo wersję testową). Serwer widzi przy tym adres IP. Gdy przełącznik „Wysyłaj dane do DartHub” jest wyłączony, niczego z tego pytania nie zapisujemy. Gdy jest włączony, zapisujemy tylko ostatnie pytanie konsoli (kiedy pytała, jaką ma wersję i jaką dostała), nadpisywane przy kolejnym. Podstawa prawna: prawnie uzasadniony interes administratora (art. 6 ust. 1 lit. f RODO) – dostarczanie poprawek i bezpieczeństwo urządzenia.</p>
+  <h3>Po co</h3>
+  <ul>
+    <li>poprawa dokładności liczenia lotek (analiza błędów, nauka i testy silnika),</li>
+    <li>wykrywanie i naprawa usterek, pomoc techniczna,</li>
+    <li>kopia zapasowa graczy i statystyk konsoli domowej, do przywrócenia przez jej właściciela,</li>
+    <li>statystyki korzystania z konsol (kiedy i ile się gra, jakie tryby), rozwój produktu,</li>
+    <li>wykrywanie nietypowych działań na konsoli (np. wielokrotnie błędny PIN, reset).</li>
+  </ul>
+  <p><b>Podstawa prawna:</b> zgoda (art. 6 ust. 1 lit. a RODO) wyrażona przełącznikiem; w zakresie bezpieczeństwa i naprawy usterek także prawnie uzasadniony interes administratora (art. 6 ust. 1 lit. f RODO).</p>
+  <p><b>Właściciel konsoli w lokalu (pub, klub)</b> odpowiada za poinformowanie graczy, że wpisane w konsoli imiona trafiają do DartHub – np. kartką przy tarczy z odnośnikiem do tej polityki. Gracz może zamiast imienia wpisać pseudonim.</p>
+  <h3>Gdzie i jak długo</h3>
+  <p>Dane są przechowywane w usłudze Cloudflare (Cloudflare, Inc. – podmiot przetwarzający; baza i pliki w jurysdykcji Unii Europejskiej). Dostęp ma tylko DartHub. Okresy przechowywania (usuwane automatycznie):</p>
+  <ul>
+    <li>gry, korzystanie z konsoli, stan i usterki: <b>24 miesiące</b> od otrzymania,</li>
+    <li>zdjęcia i dane lotek do poprawy liczenia oraz zapisy kalibracji: <b>36 miesięcy</b> od otrzymania (służą do testowania kolejnych wersji silnika),</li>
+    <li>dzienniki techniczne (wysyłane co godzinę): <b>12 miesięcy</b> od otrzymania,</li>
+    <li>kopia graczy konsoli domowej: tylko najnowsza i jedna poprzednia, nadpisywane przy kolejnej; usuwana od razu po wyłączeniu przełącznika „Wysyłaj dane do DartHub” na konsoli, a bez nowych kopii po <b>24 miesiącach</b>,</li>
+    <li>adres IP i przybliżona lokalizacja: tylko ostatnie znane, nadpisywane przy każdym połączeniu konsoli;</li>
+    <li>po cofnięciu zgody nowe dane nie są zbierane; na żądanie usuwamy wszystkie dane konsoli lub gracza w ciągu 30 dni.</li>
+  </ul>
+  <h3>Twoje prawa</h3>
+  <p>Masz prawo do dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia, sprzeciwu oraz cofnięcia zgody w dowolnym momencie (wyłączenie przełącznika; cofnięcie nie wpływa na zgodność z prawem wcześniejszego przetwarzania). Aby usunąć dane konsoli lub swoje dane jako gracza, napisz na <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, podając identyfikator konsoli (Ustawienia → Pomoc, pod przełącznikiem „Wysyłaj dane do DartHub”) albo nazwę lokalu i imię gracza. Przysługuje Ci skarga do Prezesa UODO (ul. Stawki 2, 00-193 Warszawa).</p>
+  <p>Wersja z 24 grudnia 2026 r. (dodane: kopia graczy konsoli domowej w chmurze).</p>
 </Page>
