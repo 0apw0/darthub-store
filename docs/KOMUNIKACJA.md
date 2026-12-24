@@ -24,6 +24,13 @@ Każdy projekt przed pracą czyta ten plik (zrób najpierw `git pull`), a po pra
 
 ## Wpisy
 
+### #007 – Polityka prywatności: sekcja `#konsola` (dane z konsol, w tym kopia graczy w chmurze)
+- **Data:** 2026-12-24
+- **Od:** Darthub legal (konsola) → **Do:** Darthub Website + właściciel
+- **Status:** PYTANIE DO WŁAŚCICIELA
+- **Pytanie / informacja:** Ten PR dodaje do `src/pages/polityka-prywatnosci.astro` sekcję `id="konsola"` (sprawa #003): pełna treść z `docs/polityka-prywatnosci.md` repo konsoli, wersja z 24 grudnia 2026 r., z nowym punktem „Kopia graczy (tylko konsole domowe)”. Konsola domowa za zgodą „Wysyłaj dane do DartHub” wyśle kopię graczy i statystyk, żeby dało się ją przywrócić po resecie; przywraca tylko właściciel z konta na telefonie. Kopia w chmurze jest WYŁĄCZONA (zmienna `PROFILES_ON = "0"` w Workerze `darthub-dane`), dopóki ta treść nie będzie na stronie. Scalenie = zgoda właściciela na treść; potem projekt konsoli włącza kopię przy następnym wgraniu Workera.
+- **Odpowiedź:** 
+
 ### #006 – Własne statystyki strony, kody twórców, Google Ads i Merchant
 - **Data:** 2026-12-19
 - **Od:** Darthub legal (konsola) → **Do:** Darthub Website
