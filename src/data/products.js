@@ -33,7 +33,7 @@ export const PRODUCTS = [
     badge: 'Najczęściej wybierany',
     images: ['/img/zestaw.jpg', '/img/zestaw-2.jpg', '/img/konsola.jpg', '/img/ring-kamera.jpg'],
     // Zdjęcia z telewizorem: tylko w galerii na stronie, nie w danych dla Google (telewizora nie ma w zestawie).
-    tvImages: ['/img/tv/obok-pion.webp', '/img/tv/salon-pion.webp'],
+    tvImages: ['/img/tv/obok-kwadrat.webp', '/img/tv/nad-kwadrat.webp', '/img/tv/salon-kwadrat.webp'],
     variants: [
       { id: 'zwykla', name: 'z konsolą standardową', hint: 'Sterujesz małą klawiaturą z zestawu', price: 139900, ...STD('dotykowa') },
       { id: 'dotykowa', name: 'z konsolą dotykową', hint: 'Sterujesz palcem na ekranie', price: 199900, recommended: true },
@@ -87,7 +87,7 @@ export const PRODUCTS = [
     badge: '',
     images: ['/img/konsola.jpg', '/img/konsola-bok.jpg', '/img/konsola-tyl.jpg', '/img/konsola-zwykla.jpg'],
     // Zdjęcia z telewizorem: tylko w galerii na stronie, nie w danych dla Google (telewizora nie ma w zestawie).
-    tvImages: ['/img/tv/obok-pion.webp', '/img/tv/salon-pion.webp'],
+    tvImages: ['/img/tv/obok-kwadrat.webp', '/img/tv/nad-kwadrat.webp', '/img/tv/salon-kwadrat.webp'],
     variants: [
       { id: 'zwykla', name: 'standardowa', hint: 'Sterujesz małą klawiaturą z zestawu', price: 89900, ...STD('dotykowa') },
       { id: 'dotykowa', name: 'dotykowa', hint: 'Sterujesz palcem na ekranie', price: 150000, recommended: true },

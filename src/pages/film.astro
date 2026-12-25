@@ -1,0 +1,17 @@
+---
+import Page from '../layouts/Page.astro';
+import Film from '../components/Film.astro';
+---
+<Page title="Darthub w 90 sekund" description="Film o zestawie Darthub: rzucasz, a konsola sama liczy punkty. Gry, statystyki, telefon, telewizor, turniej i panel dla lokali.">
+  <p>Rzucasz, a konsola liczy. Zobacz, jak wygląda gra w domu i w lokalu.</p>
+  <Film />
+  <p class="film-alt muted"><a class="poziom-l" href="/video/film-pion.mp4">Zobacz też krótką wersję pionową (25 s)</a><a class="pion-l" href="/video/film.mp4">Zobacz też pełny film (90 s)</a></p>
+  <p><a class="btn" href="/produkt/pelny-zestaw">Zobacz pełny zestaw</a> <a class="btn ghost" href="/oprogramowanie">Funkcje konsoli</a> <a class="btn ghost" href="/dla-firm">Dla firm</a></p>
+</Page>
+<style>
+.film-alt .pion-l{display:none}
+@media (max-width:640px) and (orientation:portrait){
+  .film-alt .poziom-l{display:none}
+  .film-alt .pion-l{display:inline}
+}
+</style>

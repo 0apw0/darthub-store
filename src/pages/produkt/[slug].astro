@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Konsola from '../../components/Konsola.astro';
+import Film from '../../components/Film.astro';
 import { PRODUCTS, SHOP_ONLY_PRODUCTS, HIDDEN_PRODUCTS, ACCESSORIES, formatPrice, findProduct, isBuyable, RING_SPECS, CONSOLE_SPECS, CONSOLE_MOUNT_NOTE, PROMO, promoShown, promoPrice, lowest30, UNAVAILABLE_TAG, UNAVAILABLE_MSG } from '../../data/products.js';
 import Cena from '../../components/Cena.astro';
 import { ACCURACY, SITE, VAT_NOTE, SHIPPING } from '../../data/site.js';
@@ -152,6 +153,10 @@ const jsonLd = [{
         </div>
       )}
 
+      {['pelny-zestaw', 'konsola'].includes(p.id) && (
+        <section class="pfilm" id="film"><h2>Zobacz, jak to działa</h2><Film /></section>
+      )}
+
       {!HIDDEN_PRODUCTS.includes(p) && (
         <section class="revs" id="opinie">
           <h2>Co mówią klienci</h2>
@@ -262,6 +267,7 @@ const jsonLd = [{
 .rating{display:inline-block;color:var(--muted)!important;font-size:.9rem;margin:-4px 0 10px}.rating b{color:var(--text)}
 .stars{color:#ffc542;letter-spacing:2px}.stars.sm{font-size:.85rem}
 .revs{margin-top:64px;scroll-margin-top:80px}
+.pfilm{margin-top:64px;scroll-margin-top:80px}
 .rslider{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch}
 .rcard{flex:0 0 280px;scroll-snap-align:start;margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .rcard blockquote{margin:8px 0 0;font-size:.93rem;line-height:1.5;color:var(--muted)}

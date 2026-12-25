@@ -5,6 +5,7 @@ import { PRODUCTS, findProduct, RING_SPECS, CONSOLE_SPECS, promoShown, promoPric
 import { SITE, VAT_NOTE, SOCIAL, ACCURACY } from '../data/site.js';
 import { REVIEWS, REVIEWS_RATING } from '../data/reviews.js';
 import Konsola from '../components/Konsola.astro';
+import Film from '../components/Film.astro';
 import { shot } from '../data/oprogramowanie.js';
 import { HOME_FAQ } from '../data/faq.js';
 const zestaw = PRODUCTS[0];
@@ -43,7 +44,7 @@ const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darth
         <p class="h-price"><span class="muted">Komplet: ring z kamerami + konsola z ekranem</span><b><Cena p={zestaw} /></b>{promoDotyk && <span class="h-promo promo-only">🎄 Z ekranem dotykowym teraz <Cena p={zestaw} vs={[zDotyk]} from={false} /></span>}{fromUnavailable(zestaw) && <small class="muted h-off">Wersja standardowa chwilowo niedostępna, dotykowa dostępna od ręki.</small>}</p>
         <div class="cta" id="hero-cta">
           <a class="btn big" href="/produkt/pelny-zestaw">Zobacz zestaw</a>
-          <a class="btn ghost big" href="#jak-to-dziala">Jak to działa?</a>
+          <a class="btn ghost big" href="#jak-to-dziala">▶ Zobacz film</a>
         </div>
         <ul class="trust"><li>✓ Polska myśl techniczna</li><li>✓ 14 dni na zwrot</li><li>✓ 12 miesięcy gwarancji</li><li>✓ Wysyłka InPost w 1–5 dni</li></ul>
         <p class="h-b2b">Prowadzisz pub albo hotel? <a href="/dla-firm">Oferta dla firm →</a></p>
@@ -53,7 +54,9 @@ const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darth
 
   <section class="section alt" id="jak-to-dziala">
     <div class="wrap">
-      <h2>Trzy kroki i grasz</h2>
+      <h2>Zobacz, jak to działa</h2>
+      <Film />
+      <h3 class="kroki-h">Trzy kroki i grasz</h3>
       <div class="grid3 steps">
         <div class="card"><span class="num">1</span><h3>Zawieś ring wokół tarczy</h3><p class="muted">Pasuje do zwykłej tarczy sizalowej. Także tej, którą już masz.</p></div>
         <div class="card"><span class="num">2</span><h3>Włącz konsolę do gniazdka</h3><p class="muted">Konsola prowadzi Cię krok po kroku. Nic nie instalujesz i nie zakładasz konta.</p></div>
@@ -209,6 +212,7 @@ const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darth
 .section{padding:60px 0}
 @media(max-width:700px){.section{padding:44px 0}}
 .more{margin:20px 0 0}
+.kroki-h{margin:32px 0 16px;font-size:1.3rem}
 .narrow{max-width:820px}
 .sw{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .sw-list{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:14px}

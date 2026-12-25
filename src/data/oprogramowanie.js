@@ -96,7 +96,7 @@ export const SECTIONS = [
       ['Ta sama chwila co na konsoli', 'lotka trafia w tarczę i od razu widać ją na obu ekranach.'],
     ],
     // Zdjęcia poziome (public/img/tv/): [plik, opis]
-    tv: [['obok', 'Stanowisko do darta: konsola, tarcza z ringiem i ekran z wynikiem zaraz obok tarczy'], ['nad', 'Stanowisko do darta: ekran z wynikiem zawieszony nad tarczą'], ['salon', 'Zestaw Darthub w salonie, obok na ścianie telewizor z wynikiem']],
+    tv: [['obok', 'Stanowisko do darta: konsola, tarcza z ringiem i ekran z wynikiem zaraz obok tarczy'], ['nad', 'Stanowisko do darta: ekran z wynikiem zawieszony nad tarczą'], ['salon-szafka', 'Zestaw Darthub w salonie, telewizor z wynikiem stoi na szafce']],
     note: 'Wizualizacja produktu, obraz na ekranach to prawdziwy interfejs. Telewizor nie wchodzi w skład zestawu. Konsola też musi mieć internet.',
     shots: [],
   },
