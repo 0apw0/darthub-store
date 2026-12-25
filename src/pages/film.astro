@@ -1,0 +1,26 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page title="Darthub w 90 sekund" description="Film o zestawie Darthub: rzucasz, a konsola sama liczy punkty. Gry, statystyki, telefon, telewizor, turniej i panel dla lokali.">
+  <p>Rzucasz, a konsola liczy. Zobacz, jak wygląda gra w domu i w lokalu.</p>
+  <figure class="film-f">
+    <video id="film" class="film poziom" src="/video/film.mp4" poster="/video/film.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="Film o zestawie Darthub: liczenie punktów, gry, statystyki, sterowanie z telefonu, wynik na telewizorze, turniej i panel lokalu"></video>
+    <video class="film pion" src="/video/film-pion.mp4" poster="/video/film-pion.jpg" controls playsinline preload="none" width="1080" height="1920" aria-label="Krótki film o zestawie Darthub w pionie"></video>
+    <figcaption class="muted">Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli. Film jest bez dźwięku.</figcaption>
+  </figure>
+  <p class="film-alt muted"><a class="poziom-l" href="/video/film.mp4">Pełny film (90 s)</a><a class="pion-l" href="/video/film-pion.mp4">Krótka wersja na telefon (25 s)</a></p>
+  <p><a class="btn" href="/produkt/pelny-zestaw">Zobacz pełny zestaw</a> <a class="btn ghost" href="/oprogramowanie">Funkcje konsoli</a> <a class="btn ghost" href="/dla-firm">Dla firm</a></p>
+</Page>
+<style>
+.film-f{margin:24px 0 12px}
+.film{display:block;width:100%;height:auto;border-radius:16px;background:#000}
+.film.pion{display:none;max-width:420px;margin:0 auto}
+.film-f figcaption{font-size:14px;margin-top:8px}
+.film-alt .pion-l{display:none}
+@media (max-width:640px) and (orientation:portrait){
+  .film.poziom{display:none}
+  .film.pion{display:block}
+  .film-alt .poziom-l{display:none}
+  .film-alt .pion-l{display:inline}
+}
+</style>
