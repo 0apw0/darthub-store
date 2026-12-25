@@ -28,7 +28,7 @@ const zDotyk = zestaw.variants.find((v) => v.id === 'dotykowa');
 const promoDotyk = promoShown() && promoPrice(zestaw, zDotyk);
 const zTarcza = zestaw.variants.filter((v) => v.id.endsWith('-tarcza'));
 // Trzy proste drogi zamiast listy wszystkich produktów (pełna lista jest w /sklep).
-const MIEJSCA = [['dom-salon', 'W salonie', 'Zestaw Darthub na ścianie w salonie'], ['dom-garaz', 'W garażu', 'Zestaw Darthub w garażu'], ['pub-bar', 'W pubie', 'Zestaw Darthub w pubie przy barze, nad tarczą telewizor z wynikiem'], ['hotel-recepcja', 'W hotelu', 'Zestaw Darthub w hotelu przy recepcji'], ['firma-biuro', 'W biurze', 'Zestaw Darthub w biurze w strefie relaksu']];
+const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darthub w salonie, obok na ścianie telewizor z wynikiem'], ['dom-garaz', 'W garażu', 'Zestaw Darthub w garażu'], ['pub-bar', 'W pubie', 'Zestaw Darthub w pubie przy barze, nad tarczą telewizor z wynikiem'], ['hotel-recepcja', 'W hotelu', 'Zestaw Darthub w hotelu przy recepcji'], ['firma-biuro', 'W biurze', 'Zestaw Darthub w biurze w strefie relaksu']];
 ---
 <Base jsonLd={jsonLd}>
   <section class="hero">
@@ -131,7 +131,7 @@ const MIEJSCA = [['dom-salon', 'W salonie', 'Zestaw Darthub na ścianie w saloni
     <div class="wrap">
       <h2>Kawałek ściany wystarczy</h2>
       <video class="miejsca-v loopvid" poster="/video/miejsca.jpg" autoplay muted loop playsinline preload="none" width="1280" height="720" aria-label="Zestaw Darthub w pięciu wnętrzach: salon, garaż, pub, hotel i biuro"><source src="/video/miejsca.webm" type="video/webm" /><source src="/video/miejsca.mp4" type="video/mp4" /></video>
-      <div class="strip">{MIEJSCA.map(([f, t, alt]) => <figure><img src={`/img/miejsca/${f}.webp`} width="1600" height="900" loading="lazy" alt={alt} /><figcaption>{t}</figcaption></figure>)}</div>
+      <div class="strip">{MIEJSCA.map(([f, t, alt]) => <figure><img src={f.startsWith('/') ? f : `/img/miejsca/${f}.webp`} width="1600" height="900" loading="lazy" alt={alt} /><figcaption>{t}</figcaption></figure>)}</div>
       <p class="muted miejsca-n">Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.</p>
       <h3 id="klienci" class="kl-h">Zdjęcia od klientów</h3>
       <div class="gallery">{gallery.map((src) => <img src={src} alt="Zestaw Darthub u klienta" loading="lazy" />)}</div>

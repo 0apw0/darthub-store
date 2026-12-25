@@ -32,6 +32,8 @@ export const PRODUCTS = [
     short: 'Ring detekcyjny + konsola. Wszystko, czego potrzebujesz do automatycznego liczenia punktów.',
     badge: 'Najczęściej wybierany',
     images: ['/img/zestaw.jpg', '/img/zestaw-2.jpg', '/img/konsola.jpg', '/img/ring-kamera.jpg'],
+    // Zdjęcia z telewizorem: tylko w galerii na stronie, nie w danych dla Google (telewizora nie ma w zestawie).
+    tvImages: ['/img/tv/obok-pion.webp', '/img/tv/salon-pion.webp'],
     variants: [
       { id: 'zwykla', name: 'z konsolą standardową', hint: 'Sterujesz małą klawiaturą z zestawu', price: 139900, ...STD('dotykowa') },
       { id: 'dotykowa', name: 'z konsolą dotykową', hint: 'Sterujesz palcem na ekranie', price: 199900, recommended: true },
@@ -45,6 +47,7 @@ export const PRODUCTS = [
       'Prosta obsługa – konsola prowadzi krok po kroku od pierwszego uruchomienia',
       'Projektowane, drukowane w 3D i składane w Polsce',
       'Kilkanaście gier i treningów: X01, Cricket, Shanghai, Killer, trener zakończeń i inne',
+      'Wynik także na Twoim telewizorze: otwierasz darthubpl.com/tv i przepisujesz kod (telewizor z przeglądarką i internetem)',
       'Automatyczne aktualizacje przez Wi-Fi – nowe gry i funkcje za darmo',
       'Bez konta, logowania i abonamentu',
       'Wybierz wersję konsoli: standardową lub dotykową',
@@ -83,6 +86,8 @@ export const PRODUCTS = [
     short: 'Ekran z głośnikiem do prowadzenia gry. Wersja standardowa lub dotykowa.',
     badge: '',
     images: ['/img/konsola.jpg', '/img/konsola-bok.jpg', '/img/konsola-tyl.jpg', '/img/konsola-zwykla.jpg'],
+    // Zdjęcia z telewizorem: tylko w galerii na stronie, nie w danych dla Google (telewizora nie ma w zestawie).
+    tvImages: ['/img/tv/obok-pion.webp', '/img/tv/salon-pion.webp'],
     variants: [
       { id: 'zwykla', name: 'standardowa', hint: 'Sterujesz małą klawiaturą z zestawu', price: 89900, ...STD('dotykowa') },
       { id: 'dotykowa', name: 'dotykowa', hint: 'Sterujesz palcem na ekranie', price: 150000, recommended: true },
@@ -93,6 +98,7 @@ export const PRODUCTS = [
       'Prosta obsługa – konsola prowadzi krok po kroku od pierwszego uruchomienia',
       'Projektowane, drukowane w 3D i składane w Polsce',
       'Kilkanaście gier i treningów, gra z botem, statystyki i postępy każdego gracza',
+      'Wynik także na Twoim telewizorze: otwierasz darthubpl.com/tv i przepisujesz kod (telewizor z przeglądarką i internetem)',
       'Automatyczne aktualizacje przez Wi-Fi – nowe gry i funkcje za darmo',
       'Bez konta, logowania i abonamentu',
       'Wygląd jasny lub ciemny, język polski i angielski',

@@ -85,6 +85,22 @@ export const SECTIONS = [
     shots: [['telefon-start', 'Telefon połączony z konsolą Darthub: wybór gry i graczy'], ['telefon-ustawienia', 'Ustawienia konsoli Darthub w telefonie: głośność, jasność i wygląd']],
   },
   {
+    id: 'telewizor',
+    badge: 'Telewizor',
+    title: 'Wynik na dużym telewizorze',
+    lead: 'Otwierasz na telewizorze darthubpl.com/tv, przepisujesz kod na konsolę i cały pokój widzi, kto rzuca i ile zostało.',
+    points: [
+      ['Czytelny z daleka', 'wielkie punkty, tarcza z wbitymi lotkami i wyniki pozostałych graczy.'],
+      ['Twój telewizor wystarczy', 'potrzebuje przeglądarki i internetu. Niczego nie instalujesz.'],
+      ['Bez kabla do konsoli', 'telewizor może wisieć obok tarczy, nad nią albo stać na szafce w salonie.'],
+      ['Ta sama chwila co na konsoli', 'lotka trafia w tarczę i od razu widać ją na obu ekranach.'],
+    ],
+    // Zdjęcia poziome (public/img/tv/): [plik, opis]
+    tv: [['obok', 'Stanowisko do darta: konsola, tarcza z ringiem i ekran z wynikiem zaraz obok tarczy'], ['nad', 'Stanowisko do darta: ekran z wynikiem zawieszony nad tarczą'], ['salon', 'Zestaw Darthub w salonie, obok na ścianie telewizor z wynikiem']],
+    note: 'Wizualizacja produktu, obraz na ekranach to prawdziwy interfejs. Telewizor nie wchodzi w skład zestawu. Konsola też musi mieć internet.',
+    shots: [],
+  },
+  {
     id: 'wyglad',
     badge: 'Po Twojemu',
     title: 'Pierwsze uruchomienie w kilka minut',
