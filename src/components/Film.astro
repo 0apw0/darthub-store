@@ -1,0 +1,19 @@
+---
+// Film reklamowy: w poziomie długi (91 s), na telefonie w pionie krótki (25 s).
+// Nie ładuje się sam (preload="none"), gra dopiero po kliknięciu.
+---
+<figure class="film-f">
+  <video class="film poziom" src="/video/film.mp4" poster="/video/film.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="Film o zestawie Darthub: liczenie punktów, gry, statystyki, sterowanie z telefonu, wynik na telewizorze, turniej i panel lokalu"></video>
+  <video class="film pion" src="/video/film-pion.mp4" poster="/video/film-pion.jpg" controls playsinline preload="none" width="1080" height="1920" aria-label="Krótki film o zestawie Darthub w pionie"></video>
+  <figcaption class="muted">Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli. Film jest bez dźwięku.</figcaption>
+</figure>
+<style>
+.film-f{margin:24px auto 12px;max-width:960px}
+.film{display:block;width:100%;height:auto;border-radius:16px;background:#000}
+.film.pion{display:none;max-width:420px;margin:0 auto}
+.film-f figcaption{font-size:14px;margin-top:8px;text-align:center}
+@media (max-width:640px) and (orientation:portrait){
+  .film.poziom{display:none}
+  .film.pion{display:block}
+}
+</style>
