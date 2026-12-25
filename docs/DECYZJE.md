@@ -114,6 +114,8 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 
 ## Dane z konsol i panel `/panel` (2026-12-12)
 - Konsole wysyłają do chmury Darthub wszystko, co się da (gry, **imiona graczy**, czas gry, włączenia, problemy, poprawione lotki), za **jednym przełącznikiem zgody** (kreator, domyślnie TAK, oraz Ustawienia) z linkiem do polityki prywatności. Bez osobnych pytań o imiona.
+- (2026-12-25, zmiana) Właściciel: zdjęcia klientów mają też **uczyć nasze sieci** i budować naszą bazę zdjęć, więc zgoda i polityka mają to mówić wprost. Od wersji konsoli z tym ekranem zamiast jednego przełącznika są **dwie osobne zgody**: „Działanie i usterki” i „Uczenie liczenia lotek”. **Nic nie jest zaznaczone z góry** (zgoda zaznaczona z góry jest nieważna), a obok „Zgadzam się na wszystko” jest tak samo duże „Nie wysyłaj nic”. Dopóki klient nie zaznaczy drugiej zgody, na jego zdjęciach nie uczymy; wyjątek: konsola 1190-4747 (zgoda przez telefon 2026-12-25).
+- Rozdział `#konsola` w polityce wolno opublikować **dopiero, gdy przeczyta go rodzic właściciela i właściciel powie „publikuj”**, a przed uczeniem na zdjęciach kolejnych klientów ma go sprawdzić prawnik od RODO. Miejsca do sprawdzenia: KOMUNIKACJA #003.
 - Polityka prywatności dostaje sekcję `#konsola` (szczegóły w KOMUNIKACJA #003; czeka na prawnika i zgodę właściciela).
 - Panel statystyk właściciela pod `darthubpl.com/panel`, obsługuje go Worker projektu konsoli, nie kod sklepu (KOMUNIKACJA #002).
 
