@@ -1,5 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
+// Rozdział „Dane z konsoli DartHub” (#konsola): ten sam tekst co docs/polityka-prywatnosci.md w repo darthub-console.
+// Zmiana sensu tekstu = nowa data w aplikacji konsoli (consent_texts.dart), żeby klienci dostali pytanie jeszcze raz.
 import { SITE, GA_ID, ADS_ID, PAYU_ON_SITE } from '../data/site.js';
 ---
 <Page title="Polityka prywatności">
@@ -42,7 +44,7 @@ import { SITE, GA_ID, ADS_ID, PAYU_ON_SITE } from '../data/site.js';
     <li>przeniesienia danych przetwarzanych na podstawie umowy lub zgody,</li>
     <li>sprzeciwu wobec przetwarzania opartego na naszym prawnie uzasadnionym interesie,</li>
     <li>wycofania zgody w dowolnym momencie (bez wpływu na zgodność z prawem przetwarzania przed jej wycofaniem),</li>
-    <li>wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).</li>
+    <li>wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stanisława Moniuszki 1A, 00-014 Warszawa).</li>
   </ul>
   <p><b>Jak skorzystać z praw:</b> napisz na <a href={`mailto:${SITE.email}`}>{SITE.email}</a> lub na adres {SITE.address}. Odpowiemy w ciągu miesiąca. Możemy poprosić o informacje potrzebne do potwierdzenia, że wniosek składasz Ty (np. numer zamówienia).</p>
 
@@ -57,4 +59,86 @@ import { SITE, GA_ID, ADS_ID, PAYU_ON_SITE } from '../data/site.js';
     <p>Jeśli zgodzisz się na cookies, zapamiętujemy też w przeglądarce (localStorage <code>darthub-zrodlo</code>, do 30 dni) źródło Twojej pierwszej wizyty, żeby zakup po kilku dniach liczył się dla reklamy lub twórcy, od którego przyszedłeś. Po wycofaniu zgody ten zapis nie jest używany.</p>
     <p>Zgodę możesz w każdej chwili wycofać przyciskiem <b>Ustawienia cookies</b> na dole strony. Bez zgody Google Analytics się nie uruchamia.</p>
   </>}
+
+  <h2 id="konsola">Dane z konsoli DartHub</h2>
+  <p>Ten rozdział dotyczy konsoli do darta DartHub. Administrator, kontakt i Twoje prawa są takie same jak w reszcie polityki.</p>
+  <h3>Kiedy konsola wysyła dane</h3>
+  <p>Konsola wysyła dane tylko wtedy, gdy jej właściciel się na to zgodził. Zgody są dwie i można dać tylko pierwszą:</p>
+  <ol>
+    <li><b>Działanie i usterki</b> – wysyłanie danych opisanych niżej.</li>
+    <li><b>Uczenie liczenia lotek</b> – używanie zdjęć tarczy i lotek do uczenia naszych sieci neuronowych i do budowy zbioru zdjęć.</li>
+  </ol>
+  <p>Bez zgody gra i liczenie lotek działają tak samo. Zgodę daje pełnoletni właściciel konsoli w kreatorze albo w Ustawienia → Pomoc. Zapisujemy datę zgody, wersję tekstu i wybór.</p>
+  <h3>Jakie dane wysyła konsola</h3>
+  <ol>
+    <li><b>Gry:</b> tryb i ustawienia gry, czas, imiona lub pseudonimy wpisane w konsoli, każdy rzut i poprawki.</li>
+    <li><b>Używanie konsoli:</b> włączenia i wyłączenia, czynności w menu (np. zmiana ustawień, reset, błędny PIN bez samego PIN-u), nazwa sieci Wi-Fi bez hasła.</li>
+    <li><b>Stan i usterki:</b> wersja oprogramowania, ustawienia, dysk, pamięć, kamery, jakość kalibracji, wynik nocnej kontroli i dzienniki techniczne wysyłane co godzinę.</li>
+    <li><b>Zdjęcia lotek:</b> zdjęcia tarczy przed rzutem i po rzucie, wynik i poprawka. Dotyczy lotek poprawionych przez gracza i takich, co do których kamery się nie zgadzały.</li>
+    <li><b>Zdjęcia z kalibracji:</b> zdjęcia tarczy z każdej kamery, obliczona siatka pól i wynik, także gdy kalibracja się nie udała.</li>
+    <li><b>Kopia graczy (tylko konsola domowa):</b> imiona, kolory, zapisane gry, odznaki i rekordy.</li>
+    <li><b>Połączenie:</b> adres IP, przybliżone miejsce (miasto, kraj) i losowy numer konsoli.</li>
+    <li><b>Opinie i zgłoszenia:</b> treść, którą sam wyślesz przez „Twoja opinia” albo „Coś nie liczy?”, i załączniki, na które się zgodzisz.</li>
+  </ol>
+  <p>Kamery są skierowane na tarczę. Na zdjęciu może się czasem znaleźć dłoń albo tło za tarczą. Nie wysyłamy dźwięku, haseł ani PIN-ów.</p>
+  <h3>Po co używamy danych</h3>
+  <p><b>Na podstawie zgody „Działanie i usterki”</b> (art. 6 ust. 1 lit. a RODO):</p>
+  <ul>
+    <li>szukanie i naprawianie błędów liczenia, kalibracji i samej konsoli,</li>
+    <li>pomoc techniczna,</li>
+    <li>statystyki używania konsol i planowanie nowych funkcji,</li>
+    <li>wykrywanie nietypowych działań, np. wielu błędnych PIN-ów,</li>
+    <li>kopia graczy i statystyk konsoli domowej, do przywrócenia przez właściciela.</li>
+  </ul>
+  <p><b>Na podstawie osobnej zgody „Uczenie liczenia lotek”</b> (art. 6 ust. 1 lit. a RODO) używamy zdjęć tarczy i lotek, siatek kalibracji, wyników i poprawek do tego, żeby:</p>
+  <ul>
+    <li>uczyć i douczać sieci neuronowe DartHub, które znajdują lotki, tarczę, druty i numery pól,</li>
+    <li>sprawdzać te sieci i porównywać kolejne wersje liczenia i kalibracji,</li>
+    <li>ręcznie oznaczać na zdjęciach groty, pola i błędy,</li>
+    <li>tworzyć zmienione i sztuczne zdjęcia do nauki, np. z wyglądem tarczy i lotek przeniesionym do grafiki 3D,</li>
+    <li>prowadzić zbiór zdjęć DartHub dla obecnych i przyszłych wersji oprogramowania DartHub.</li>
+  </ul>
+  <p>Do tego zbioru nie trafiają imiona graczy, nazwa Wi-Fi ani adres IP. Zdjęcie, na którym da się rozpoznać człowieka, usuwamy albo przycinamy do samej tarczy. Nie sprzedajemy zbioru, nie publikujemy tych zdjęć i nie używamy ich w reklamie. Gdybyśmy chcieli to zmienić, zapytamy o osobną zgodę.</p>
+  <h3>Zdjęcia wysłane przed zgodą na uczenie</h3>
+  <p>Zgoda na uczenie obejmuje też zdjęcia, które ta konsola wysłała wcześniej. Bez tej zgody nie uczymy na nich sieci.</p>
+  <h3>Sprawdzanie aktualizacji, także bez zgody</h3>
+  <p>Co kilka godzin konsola pyta serwer DartHub o nową wersję. Podaje zainstalowaną wersję i, jeśli go ma, losowy numer konsoli, a serwer widzi adres IP. Gdy wysyłanie danych jest wyłączone, nie zapisujemy tego pytania. Podstawa: nasz prawnie uzasadniony interes, czyli poprawki i bezpieczeństwo urządzenia (art. 6 ust. 1 lit. f RODO).</p>
+  <h3>Gracze w domu i w lokalu</h3>
+  <p>Zamiast imienia można wpisać pseudonim. Właściciel lokalu informuje graczy, że wpisane nazwy trafiają do DartHub, np. kartką przy tarczy. Gracz może poprosić nas o usunięcie swojego imienia bez pytania właściciela konsoli.</p>
+  <h3>Gdzie są dane i kto je widzi</h3>
+  <ul>
+    <li><b>Cloudflare, Inc.</b> przechowuje dane na nasze zlecenie w Unii Europejskiej.</li>
+    <li><b>Komputer firmowy DartHub</b> trzyma kopię zdjęć i zapisów kalibracji. Na nim uczymy i sprawdzamy sieci.</li>
+    <li><b>Anthropic (Claude)</b> – narzędzie AI, którym analizujemy błędy, dane i wybrane zdjęcia. Dane mogą trafić do USA.</li>
+  </ul>
+  <h3>Jak długo trzymamy dane</h3>
+  <table class="okresy">
+    <thead><tr><th>Dane</th><th>Okres</th></tr></thead>
+    <tbody>
+      <tr><td>Gry, używanie, stan i usterki</td><td>24 miesiące</td></tr>
+      <tr><td>Dzienniki techniczne i zgłoszenia „Coś nie liczy?”</td><td>12 miesięcy</td></tr>
+      <tr><td>Zdjęcia lotek i zapisy kalibracji</td><td>36 miesięcy</td></tr>
+      <tr><td>Zdjęcia w zbiorze do uczenia (po osobnej zgodzie)</td><td>do 5 lat od zrobienia zdjęcia</td></tr>
+      <tr><td>Kopia graczy</td><td>najnowsza i jedna poprzednia, do 24 miesięcy od ostatniej</td></tr>
+      <tr><td>Opinie</td><td>36 miesięcy</td></tr>
+      <tr><td>Adres IP i miejsce</td><td>tylko ostatnie znane</td></tr>
+      <tr><td>Zapis zgody</td><td>tak długo jak dane, a potem do przedawnienia roszczeń</td></tr>
+    </tbody>
+  </table>
+  <p>Po 5 latach zdjęcie ze zbioru usuwamy albo na stałe odcinamy od niego numer konsoli, datę i wszystkie nazwy. Takiego zdjęcia samej tarczy nie da się już z nikim powiązać i może zostać w zbiorze bez terminu.</p>
+  <h3>Jak wycofać zgodę i usunąć dane</h3>
+  <p>Każdą zgodę wyłączysz jednym przełącznikiem w Ustawienia → Pomoc.</p>
+  <ul>
+    <li><b>Wyłączenie uczenia:</b> od razu przestajemy brać nowe zdjęcia do zbioru. W ciągu 30 dni usuwamy ze zbioru zdjęcia z tej konsoli wraz z kopiami.</li>
+    <li><b>Wyłączenie wysyłania:</b> konsola od razu kasuje to, co czeka na wysłanie, i przestaje wysyłać. Zgłasza nam jeszcze tylko sam wybór, żebyśmy wiedzieli, co usunąć. W ciągu 30 dni usuwamy to, co wysłała. Opinie i zgłoszenia, które wysłałeś sam, usuwamy na Twoją prośbę.</li>
+  </ul>
+  <p>Możesz też napisać na <a href={`mailto:${SITE.email}`}>{SITE.email}</a> i podać numer konsoli z Ustawienia → Pomoc. Gracz może podać nazwę lokalu i wpisane imię.</p>
+  <p>Wycofanie zgody nie zmienia tego, co zrobiliśmy wcześniej zgodnie z prawem. Sieć nauczona przed wycofaniem działa dalej: zawiera wyliczone liczby, a nie zdjęcia. Do kolejnych treningów nie bierzemy już usuniętych zdjęć.</p>
+  <p>Nie mamy już czego usunąć tylko wtedy, gdy zdjęcie zostało wcześniej na stałe odcięte od konsoli.</p>
+  <p>Wersja rozdziału z 25 grudnia 2026 r.</p>
 </Page>
+
+<style>
+  .okresy { width: 100%; border-collapse: collapse; margin: 0 0 1em; }
+  .okresy th, .okresy td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); }
+</style>
