@@ -5,6 +5,7 @@ import { ADS_ID, ADS_LABELS } from '../data/site.js';
 import { ruch } from './ruch.js';
 
 export const gaOn = () => typeof window !== 'undefined' && window.dhGA === true;
+const adsOn = () => typeof window !== 'undefined' && window.dhAds === true;
 
 // nazwy zdarzeń GA4 → własne statystyki (formularz kontaktowy liczymy osobno od zapytań B2B)
 function ownEvent(name, params) {
@@ -25,7 +26,7 @@ export function track(name, params = {}, { own = true } = {}) {
 // Konwersja Google Ads (zakup / zapytanie). Tylko gdy w site.js jest ADS_ID z etykietą i klient dał zgodę.
 export function adsConversion(kind, params = {}) {
   const label = ADS_LABELS[kind];
-  if (!gaOn() || !ADS_ID || !label) return;
+  if (!adsOn() || !ADS_ID || !label) return;
   window.gtag('event', 'conversion', { send_to: `${ADS_ID}/${label}`, ...params });
 }
 

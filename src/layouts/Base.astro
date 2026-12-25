@@ -54,20 +54,31 @@ const full = title ? `${title} | Darthub` : 'Darthub – tarcza do darta, która
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
       gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+      // Google Ads (gdy ustawione ADS_ID): po zgodzie pomiar konwersji z reklam; personalizacja reklam zostaje wyłączona.
+      // Zgoda sprzed włączenia Google Ads (bez zapisu darthub-consent-ads) obejmuje tylko Analytics – o reklamy pytamy ponownie.
+      window.dhStartAds = function () {
+        if (!ADS_ID || window.dhAds) return;
+        window.dhAds = true;
+        gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted' });
+        gtag('config', ADS_ID, { allow_ad_personalization_signals: false });
+      };
       window.dhStartGA = function () {
         if (window.dhGA) return;
         window.dhGA = true;
-        // Google Ads (gdy ustawione ADS_ID): po zgodzie pomiar konwersji z reklam; personalizacja reklam zostaje wyłączona.
-        gtag('consent', 'update', ADS_ID ? { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted' } : { analytics_storage: 'granted' });
+        gtag('consent', 'update', { analytics_storage: 'granted' });
         var s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
         document.head.appendChild(s);
         gtag('js', new Date());
         gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
-        if (ADS_ID) gtag('config', ADS_ID, { allow_ad_personalization_signals: false });
       };
-      try { if (localStorage.getItem('darthub-consent') === 'granted') window.dhStartGA(); } catch (e) {}
+      try {
+        if (localStorage.getItem('darthub-consent') === 'granted') {
+          window.dhStartGA();
+          if (localStorage.getItem('darthub-consent-ads') === 'granted') window.dhStartAds();
+        }
+      } catch (e) {}
     </script>
   )}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -164,25 +175,30 @@ const full = title ? `${title} | Darthub` : 'Darthub – tarcza do darta, która
         <button type="button" class="btn" data-cc="granted">Akceptuję</button>
       </div>
     </div>
-    <script is:inline>
+    <script is:inline define:vars={{ ADS_ID }}>
       (function () {
         var cc = document.getElementById('cc');
-        var c = null;
-        try { c = localStorage.getItem('darthub-consent'); } catch (e) {}
-        if (!c) cc.hidden = false;
+        var c = null, a = null;
+        try { c = localStorage.getItem('darthub-consent'); a = localStorage.getItem('darthub-consent-ads'); } catch (e) {}
+        // Pytamy, gdy nie ma wyboru, albo gdy zgoda pochodzi sprzed włączenia Google Ads.
+        if (!c || (ADS_ID && c === 'granted' && !a)) cc.hidden = false;
         cc.addEventListener('click', function (e) {
           var b = e.target.closest('[data-cc]');
           if (!b) return;
           var v = b.getAttribute('data-cc');
-          try { localStorage.setItem('darthub-consent', v); if (v !== 'granted') localStorage.removeItem('darthub-zrodlo'); } catch (e) {}
+          try {
+            localStorage.setItem('darthub-consent', v);
+            if (ADS_ID) localStorage.setItem('darthub-consent-ads', v);
+            if (v !== 'granted') localStorage.removeItem('darthub-zrodlo');
+          } catch (e) {}
           cc.hidden = true;
-          if (v === 'granted') return window.dhStartGA();
+          if (v === 'granted') { window.dhStartGA(); window.dhStartAds(); return; }
           if (window.dhGA) {
-            // Wycofanie zgody: kasujemy cookies _ga i przeładowujemy stronę bez Google Analytics.
+            // Wycofanie zgody: kasujemy cookies _ga i _gcl i przeładowujemy stronę bez Google.
             var host = location.hostname.replace(/^www\./, '');
             document.cookie.split(';').forEach(function (k) {
               k = k.split('=')[0].trim();
-              if (k.indexOf('_ga') === 0) {
+              if (k.indexOf('_ga') === 0 || k.indexOf('_gcl') === 0) {
                 document.cookie = k + '=; Max-Age=0; path=/';
                 document.cookie = k + '=; Max-Age=0; path=/; domain=.' + host;
               }
