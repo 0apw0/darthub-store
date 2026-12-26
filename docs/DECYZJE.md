@@ -159,6 +159,7 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 ## Telewizor na stronie (2026-12-25)
 - Właściciel (2026-12-24/25): wynik na telewizorze to „fajny bajer” i ma być na zdjęciach i w ogłoszeniach. Klienci mają go od wersji 1.6 (2026.12.19). Zdjęcia: stanowisko z ekranem obok tarczy i nad nią oraz salon (`public/img/tv/`); opis: `/oprogramowanie#telewizor`, FAQ, galeria zestawu i konsoli.
 - Piszemy zawsze, czego to wymaga: telewizor z przeglądarką, internet na telewizorze i konsoli, adres darthubpl.com/tv i kod wpisany na konsoli. Przy zdjęciach z telewizorem na stronie produktu jest dopisek, że telewizor nie wchodzi w skład zestawu. Zdjęcia z telewizorem (`tvImages` w `products.js`) nie idą do danych dla Google.
+- (2026-12-26) Sceny z pubu ze starym ekranem telewizora (niebieska tarcza) zastępujemy tymi samymi ujęciami z obecnym ekranem. Na każdym stanowisku wynik na telewizorze, konsoli i lotki na tarczy muszą się zgadzać.
 - Wyboru układu ekranu telewizora i drabinki turnieju na telewizorze nie ogłaszamy, dopóki nie wyjdzie wersja 1.7.
 
 ## Film reklamowy (2026-12-25)
