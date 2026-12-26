@@ -11,9 +11,9 @@ const STD = (swap) => (STANDARD_CONSOLE_AVAILABLE ? {} : { unavailable: true, sw
 
 // Wymiary ringu (pokazywane na stronach produktów z ringiem i w FAQ).
 export const RING_SPECS = [
-  ['Średnica zewnętrzna', '74,8 cm'],
-  ['Średnica z nóżkami', '78,2 cm'],
-  ['Głębokość (od ściany do przodu kamer)', '33,2 cm'],
+  ['Średnica zewnętrzna', '76 cm'],
+  ['Średnica z nóżkami', '83,3 cm'],
+  ['Głębokość (od ściany do przodu kamer)', '34 cm'],
 ];
 // Wymiary i montaż konsoli (strony konsoli i pełnego zestawu, FAQ). Zmierzone na modelu 3D.
 export const CONSOLE_SPECS = [

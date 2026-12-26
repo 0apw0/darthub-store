@@ -28,6 +28,7 @@ Ostatnia aktualizacja: 2026-12-23.
 
 ## Wymiary ringu i hub USB (2026-12-16, wymiary poprawione 2026-12-18)
 - Ring: **74,8 cm średnicy zewnętrznej (78,2 cm z nóżkami), 33,2 cm od ściany do przodu kamer** (zmierzone na modelu 3D, właściciel potwierdził 2026-12-18; wcześniej 70 cm / 30 cm). Dane w `RING_SPECS` w `src/data/products.js`, pokazane na stronach produktów z ringiem i w FAQ.
+- (2026-12-26) **Nowy ring** (projekt 3D Builds) idzie do klientów od poniedziałku 28.12.2026, wcześniej wychodzi jeszcze jeden stary. Właściciel obejrzał próbki i kazał zamienić na stronie wszystkie zdjęcia i filmy ringu na nowy. Wymiary nowego ringu z modelu 3D: **76 cm średnicy zewnętrznej, 83,3 cm z nóżkami, 34 cm od ściany do przodu kamer** (zastępują wymiary z punktu wyżej). Zdjęcia są podmienione pod tymi samymi nazwami; model i opis: repo darthub-console, `animacja-podglad/ring3/`.
 - (2026-12-18) Właściciel kazał usunąć ze strony uwagę o hubie USB (film z hubem zastąpiła animacja). Nie ma jej już przy filmie, na stronach produktów ani w FAQ; przy ringu zostaje tylko „3 wolne porty USB”.
 
 ## Sklep
