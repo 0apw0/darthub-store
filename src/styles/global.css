@@ -85,9 +85,9 @@ label{font-weight:500}
 .cena-new{color:#ff6b6b}
 .promo-badge{background:rgba(255,77,77,.16);color:#ff8a8a}
 .promo-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 18px;background:linear-gradient(90deg,#b3202a,#d8343c);color:#fff!important;text-decoration:none!important;padding:9px 16px;font-size:.95rem;text-align:center}
-.promo-bar b{font-weight:700}.promo-bar .pb-end{opacity:.85}
+.promo-bar .pb-s{display:none}.promo-bar b{font-weight:700}.promo-bar .pb-end{opacity:.85}
 .promo-bar .pb-left b{font-variant-numeric:tabular-nums;background:rgba(0,0,0,.22);border-radius:6px;padding:1px 7px}
 .promo-bar .pb-go{font-weight:600;text-decoration:underline}
-@media(max-width:600px){.promo-bar{font-size:.82rem;gap:2px 10px;padding:7px 10px}.promo-bar .pb-go,.promo-bar .pb-end{display:none}}
+@media(max-width:600px){.promo-bar{font-size:.82rem;gap:2px 10px;padding:7px 10px}.promo-bar .pb-go,.promo-bar .pb-end,.promo-bar .pb-l{display:none}.promo-bar .pb-s{display:inline}}
 .promo-off .promo-only,.promo-off .cena-old+.cena-new{display:none!important}
 .promo-off .cena-old{color:inherit;font-weight:inherit;font-size:inherit;text-decoration:none;margin:0}
