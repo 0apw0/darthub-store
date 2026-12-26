@@ -1,0 +1,61 @@
+---
+// Krótka pętla bez dźwięku, która gra sama. Dotknięcie otwiera cały film z dźwiękiem na pełnym ekranie.
+// Pętle (pliki petla-*.mp4) robi tools/petle-filmowe.sh.
+//   petla / plakat – pętla i jej kadr; petlaPion / plakatPion – osobna pętla na telefon (opcjonalnie)
+//   film / filmPion – cały film w poziomie i wersja na telefon trzymany pionowo (opcjonalnie)
+const { petla, plakat = petla.replace(/\.mp4$/, '.jpg'), petlaPion = '', plakatPion = petlaPion.replace(/\.mp4$/, '.jpg'), film = '/video/film.mp4', filmPion = film === '/video/film.mp4' ? '/video/film-pion.mp4' : '', opis, etykieta = 'Obejrzyj film', class: cls = '' } = Astro.props;
+---
+<button type="button" class:list={['klip', cls, { 'klip-2': petlaPion }]} data-film={film} data-film-pion={filmPion || undefined} aria-label={`${etykieta}: ${opis}`}>
+  <video class="loopvid klip-v klip-d" src={petla} poster={plakat} muted loop playsinline preload="none"></video>
+  {petlaPion && <video class="loopvid klip-v klip-m" src={petlaPion} poster={plakatPion} muted loop playsinline preload="none"></video>}
+  <span class="klip-b"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>{etykieta}</span>
+</button>
+<style is:global>
+.klip{position:relative;display:block;width:100%;padding:0;border:0;background:#120c08;color:#fff;font:inherit;cursor:pointer;overflow:hidden}
+.klip-v{display:block;width:100%;height:100%;object-fit:cover}
+.klip .klip-m{display:none}
+.klip-b{position:absolute;right:12px;top:12px;display:inline-flex;align-items:center;gap:8px;background:rgba(15,17,22,.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 15px 8px 12px;font-weight:600;font-size:.88rem;transition:.15s}
+.klip:hover .klip-b{background:var(--blue)}
+.klip:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+@media(max-width:700px) and (orientation:portrait){.klip-2 .klip-d{display:none}.klip-2 .klip-m{display:block}}
+.kino{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000}
+.kino::backdrop{background:#000}
+.kino video{display:block;width:100%;height:100%;object-fit:contain}
+.kino button{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(15,17,22,.72);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;z-index:1}
+</style>
+<script>
+  import { track } from '../scripts/analytics.js';
+  let kino: HTMLDialogElement | null = null;
+  const zamknij = () => { if (kino?.open) kino.close(); };
+  function otworz(src: string) {
+    if (!kino) {
+      kino = document.createElement('dialog');
+      kino.className = 'kino';
+      kino.setAttribute('aria-label', 'Film');
+      kino.innerHTML = '<button type="button" aria-label="Zamknij film">×</button><video controls playsinline></video>';
+      kino.querySelector('button')!.addEventListener('click', zamknij);
+      // Zamknięcie (krzyżyk, Esc, „wstecz” w telefonie) zatrzymuje film i zostawia klienta na tej samej stronie.
+      kino.addEventListener('close', () => {
+        const v = kino!.querySelector('video')!;
+        v.pause(); v.removeAttribute('src'); v.load();
+        if (history.state?.kino) history.back();
+      });
+      addEventListener('popstate', zamknij);
+      document.body.append(kino);
+    }
+    const v = kino.querySelector('video')!;
+    v.src = src;
+    history.pushState({ kino: true }, '');
+    kino.showModal();
+    v.play().catch(() => {});
+    track('video_start', { video_title: src.split('/').pop() });
+  }
+  document.querySelectorAll<HTMLButtonElement>('.klip').forEach((k) => k.addEventListener('click', () => {
+    const pion = matchMedia('(max-width:700px) and (orientation:portrait)').matches && k.dataset.filmPion;
+    otworz(pion || k.dataset.film!);
+  }));
+  // Przyciski „Zobacz film” w tekście otwierają ten sam film co klip na stronie.
+  document.querySelectorAll<HTMLElement>('[data-kino]').forEach((b) => b.addEventListener('click', (e) => {
+    const k = document.querySelector<HTMLButtonElement>('.klip'); if (k) { e.preventDefault(); k.click(); }
+  }));
+</script>

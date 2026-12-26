@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { ACCURACY } from '../data/site.js';
 import Konsola from '../components/Konsola.astro';
+import Klip from '../components/Klip.astro';
 import { SECTIONS, BENEFITS, PUB, SOFTWARE_VIDEO, shot } from '../data/oprogramowanie.js';
 import { UPDATE, UPDATE_PUBLISHED } from '../data/aktualizacja.js';
 const jsonLd = {
@@ -28,14 +29,16 @@ const RUCH = [
 >
   <section class="sw-hero">
     <div class="wrap sw-hero-in">
-      <div>
+      <div class="sw-t">
         <span class="badge">Własne oprogramowanie Darthub</span>
         <h1>Konsola, która z każdą aktualizacją <span class="blue">gra lepiej</span></h1>
-        <p class="lead">Kilkanaście gier i treningów, statystyki każdego gracza i ekran, który czyta się z linii rzutu. Nowe wersje konsola pobiera sama przez Wi-Fi. Bez konta, bez logowania i bez abonamentu.</p>
+      </div>
+      <div class="sw-d">
+        <p class="lead">Kilkanaście gier i treningów, statystyki każdego gracza i ekran czytelny z linii rzutu. Bez konta i abonamentu, a nowe wersje pobierają się same.</p>
         <p class="acc"><b>{ACCURACY.pct}</b><span>rzutów policzonych bez żadnej poprawki<small>{ACCURACY.source}</small></span></p>
         <div class="cta">
           <a class="btn big" href="/produkt/pelny-zestaw">Zobacz pełny zestaw</a>
-          <a class="btn ghost big" href="#aktualizacje">Jak działają aktualizacje</a>
+          <a class="btn ghost big" href="/film" data-kino>▶ Zobacz film</a>
         </div>
       </div>
       <div class="fan" aria-hidden="true">
@@ -50,7 +53,7 @@ const RUCH = [
     <div class="wrap">
       <span class="badge">W ruchu</span>
       <h2 style="margin-top:12px">Ekran, który reaguje na każdy rzut</h2>
-      <p class="muted" style="max-width:44em">Lotka pojawia się na tarczy w chwili trafienia, wynik schodzi na oczach, a wysoka kolejka i wygrana dostają własną oprawę. Tak wygląda nowa aplikacja konsoli.</p>
+      <p class="muted" style="max-width:44em">Lotka pojawia się na tarczy w chwili trafienia, a wysoka kolejka i wygrana dostają własną oprawę.</p>
       <div class="ruch">
         {RUCH.map(([f, t, d]) => <figure><Konsola video={`/video/app/${f}.mp4`} alt={d} /><figcaption><b>{t}</b><span class="muted">{d}</span></figcaption></figure>)}
       </div>
@@ -62,7 +65,7 @@ const RUCH = [
     <section class="section alt">
       <div class="wrap vid">
         <h2>Zobacz, jak to działa</h2>
-        <video class="loopvid" src={SOFTWARE_VIDEO} poster={SOFTWARE_VIDEO.replace(/\.mp4$/, '.jpg')} autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Ekrany konsoli Darthub: wybór gry, treningi i mecz 501"></video>
+        <Klip class="vid-k" petla={SOFTWARE_VIDEO} opis="film o konsoli Darthub: gry, statystyki, telefon i telewizor" />
         <p class="muted" style="font-size:.85rem;margin-top:8px">Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.</p>
       </div>
     </section>
@@ -77,7 +80,7 @@ const RUCH = [
           <span class="badge">{s.badge}</span>
           <h2>{s.title}</h2>
           <p class="muted">{s.lead}</p>
-          <ul class="pts">{s.points.map(([b, d]) => <li><b>{b}</b>: {d}</li>)}</ul>
+          <details class="wiecej" open><summary>Pokaż szczegóły</summary><ul class="pts">{s.points.map(([b, d]) => <li><b>{b}</b>: {d}</li>)}</ul></details>
           {s.note && <p class="muted" style="font-size:.85rem;margin:16px 0 0">{s.note}</p>}
         </div>
         {s.tv && <div class="tvs">{s.tv.map(([f, alt]) => <a href={`/img/tv/${f}.webp`} target="_blank" rel="noopener"><img src={`/img/tv/${f}.webp`} alt={alt} width="1600" height="900" loading="lazy" /></a>)}</div>}
@@ -124,7 +127,7 @@ const RUCH = [
         <span class="badge">Dla pubów i klubów</span>
         <h2>{PUB.title}</h2>
         <p class="muted">{PUB.lead}</p>
-        <ul class="pts">{PUB.points.map(([b, d]) => <li><b>{b}</b>: {d}</li>)}</ul>
+        <details class="wiecej" open><summary>Pokaż szczegóły</summary><ul class="pts">{PUB.points.map(([b, d]) => <li><b>{b}</b>: {d}</li>)}</ul></details>
         <p><a class="btn ghost" href="/dla-firm">Oferta dla pubów i hoteli</a></p>
       </div>
       <div class="shots">
@@ -145,6 +148,11 @@ const RUCH = [
   </section>
 </Base>
 
+<script is:inline>
+  // Telefon: szczegóły każdej funkcji są zwinięte, żeby ekrany konsoli były blisko siebie.
+  if (matchMedia('(max-width:860px)').matches) document.querySelectorAll('.wiecej').forEach(function (d) { d.open = false; });
+</script>
+
 <style>
 .toc{position:sticky;top:64px;z-index:10;background:rgba(30,30,32,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .toc .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;-webkit-overflow-scrolling:touch}
@@ -159,7 +167,9 @@ const RUCH = [
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
 @media(max-width:520px){.cta .btn{flex:1 1 100%}}
 .sw-hero{padding:56px 0 48px;background:radial-gradient(900px 520px at 82% 30%,rgba(63,130,220,.24),transparent 62%);overflow:hidden}
-.sw-hero-in{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.sw-hero-in{display:grid;grid-template-columns:1.05fr 1fr;grid-template-areas:"t f" "d f";gap:0 40px;align-items:center}
+.sw-t{grid-area:t;align-self:end}.sw-t h1{margin-bottom:.4em}.sw-d{grid-area:d;align-self:start}.sw-d .lead{margin-top:0}.fan{grid-area:f}
+.wiecej summary{display:none}
 .scr{width:100%;height:auto;border-radius:18px;border:6px solid #0c0d0f;outline:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5);background:#0c0d0f}
 .fan{position:relative;height:560px}
 .fan :global(.kon){position:absolute;width:40%;top:50%;left:50%}
@@ -190,11 +200,17 @@ const RUCH = [
 .tvs img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .final{text-align:center}
 .vid{text-align:center}
-.vid video{display:block;width:min(960px,100%);height:auto;aspect-ratio:16/9;margin:16px auto 0;border-radius:20px;background:#120c08;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+:global(.vid-k){width:min(960px,100%);aspect-ratio:16/9;margin:16px auto 0;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 @media(max-width:860px){
-  .sw-hero-in,.row{grid-template-columns:1fr;gap:28px}
-  .row.flip .txt{order:0}
-  .fan{height:min(125vw,540px)}
+  .sw-hero{padding:20px 0 32px}
+  .sw-hero-in,.row{grid-template-columns:minmax(0,1fr);gap:18px}.sw-hero-in{grid-template-areas:"t" "f" "d"}
+  .sw-t h1{margin:10px 0 0;font-size:1.8rem}
+  .fan{height:min(82vw,540px)}
+  /* Najpierw ekran, potem opis. */
+  .row .txt,.row.flip .txt{order:2}.txt h2{margin-bottom:.3em}.txt p{margin:0}.txt p+p,.txt .wiecej+p{margin-top:14px}
+  .shots{max-width:420px;gap:14px}.shots a:nth-child(2){margin-top:0}
+  .wiecej{margin-top:12px}.wiecej summary{display:list-item;cursor:pointer;color:var(--blue2);font-weight:600}.wiecej .pts{margin-top:12px}
+  .section{padding:44px 0}
 }
 .ruch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:28px}
 .ruch figure{margin:0}.ruch figcaption{display:grid;gap:2px;margin-top:10px;font-size:.92rem}.ruch figcaption span{font-size:.85rem}

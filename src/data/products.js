@@ -32,8 +32,10 @@ export const PRODUCTS = [
     short: 'Ring detekcyjny + konsola. Wszystko, czego potrzebujesz do automatycznego liczenia punktów.',
     badge: 'Najczęściej wybierany',
     images: ['/img/zestaw.jpg', '/img/zestaw-2.jpg', '/img/konsola.jpg', '/img/ring-kamera.jpg'],
+    // Film w galerii (pętla, cały film po dotknięciu). miejsce = którym elementem galerii jest (0 = pierwszy).
+    film: { petla: '/video/petla-film.mp4', opis: 'film o zestawie Darthub', miejsce: 0 },
     // Zdjęcia z telewizorem: tylko w galerii na stronie, nie w danych dla Google (telewizora nie ma w zestawie).
-    tvImages: ['/img/tv/obok-kwadrat.webp', '/img/tv/nad-kwadrat.webp', '/img/tv/salon-kwadrat.webp'],
+    tvImages: ['/img/tv/salon-kwadrat.webp', '/img/tv/nad-kwadrat.webp', '/img/tv/obok-kwadrat.webp'],
     variants: [
       { id: 'zwykla', name: 'z konsolą standardową', hint: 'Sterujesz małą klawiaturą z zestawu', price: 139900, ...STD('dotykowa') },
       { id: 'dotykowa', name: 'z konsolą dotykową', hint: 'Sterujesz palcem na ekranie', price: 199900, recommended: true },
@@ -65,6 +67,7 @@ export const PRODUCTS = [
     short: 'Ring z 3 kamerami i oświetleniem LED do własnego komputera. Sam sprzęt, bez oprogramowania.',
     badge: 'Do własnego komputera',
     images: ['/img/ring.jpg', '/img/ring-kamera.jpg', '/img/ring-czesci.jpg'],
+    film: { petla: '/video/petla-montaz.mp4', film: '/video/montaz-ringu.mp4', opis: 'film ze składania ringu', etykieta: 'Film z montażu', miejsce: 1 },
     variants: [{ id: 'standard', name: '', price: 49900 }],
     features: [
       '3 kamery – rozpoznawanie rzutów z każdej strony tarczy',
@@ -86,6 +89,7 @@ export const PRODUCTS = [
     short: 'Ekran z głośnikiem do prowadzenia gry. Wersja standardowa lub dotykowa.',
     badge: '',
     images: ['/img/konsola.jpg', '/img/konsola-bok.jpg', '/img/konsola-tyl.jpg', '/img/konsola-zwykla.jpg'],
+    film: { petla: '/video/petla-film.mp4', opis: 'film o konsoli i zestawie Darthub', miejsce: 0 },
     // Zdjęcia z telewizorem: tylko w galerii na stronie, nie w danych dla Google (telewizora nie ma w zestawie).
     tvImages: ['/img/tv/obok-kwadrat.webp', '/img/tv/nad-kwadrat.webp', '/img/tv/salon-kwadrat.webp'],
     variants: [
@@ -205,6 +209,7 @@ export const PROMO = {
   on: true,
   name: 'Promocja świąteczna',
   banner: 'Promocja świąteczna: konsola dotykowa 100 zł taniej, też w zestawie',
+  bannerShort: 'Konsola dotykowa −100 zł', // telefon: jeden wiersz
   start: '2026-12-19T00:00:00+01:00',
   end: '2026-12-31T23:59:59+01:00',
   kodStacks: false,
