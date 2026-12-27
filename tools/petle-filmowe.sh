@@ -14,10 +14,11 @@ ffmpeg -v error -y -i $V/pokaz-hero.mp4 -i "$PION" -filter_complex "
 [1:v]trim=17.96:21.4,setpts=PTS-STARTPTS,crop=1080:1350:0:240,scale=720:900,fps=25,setsar=1[d];
 [a][b][c][d]concat=n=4:v=1[o]" -map "[o]" $ENC -crf 27 $V/petla-film.mp4
 ffmpeg -v error -y -ss 1.4 -i $V/petla-film.mp4 -frames:v 1 -q:v 4 $V/petla-film.jpg
-# 1:1: składanie ringu, 2,5 raza szybciej, bez paska z podpisami i bez konsoli.
+# 1:1: składanie ringu w przyspieszeniu, bez paska z podpisami i bez konsoli: segmenty, obręcz, stacje z kamerami, gotowy ring.
 ffmpeg -v error -y -i $V/montaz-ringu.mp4 -filter_complex "
-[0:v]trim=0:3,setpts=(PTS-STARTPTS)/2.5,crop=960:960:560:0,scale=720:720,fps=25,setsar=1[a];
-[0:v]trim=30:52,setpts=(PTS-STARTPTS)/3.2,crop=960:960:480:0,scale=720:720,fps=25,setsar=1[b];
-[0:v]trim=68:72.8,setpts=(PTS-STARTPTS)/2,crop=960:960:560:0,scale=720:720,fps=25,setsar=1[c];
-[a][b][c]concat=n=3:v=1[o]" -map "[o]" $ENC -crf 26 $V/petla-montaz.mp4
+[0:v]trim=13:20.4,setpts=(PTS-STARTPTS)/4,crop=960:960:480:0,scale=720:720,fps=25,setsar=1[a];
+[0:v]trim=21:36,setpts=(PTS-STARTPTS)/4.5,crop=960:960:480:0,scale=720:720,fps=25,setsar=1[b];
+[0:v]trim=43.2:66.5,setpts=(PTS-STARTPTS)/6,crop=960:960:480:0,scale=720:720,fps=25,setsar=1[c];
+[0:v]trim=141:148.2,setpts=(PTS-STARTPTS)/2.5,crop=960:960:792:0,scale=720:720,fps=25,setsar=1[d];
+[a][b][c][d]concat=n=4:v=1[o]" -map "[o]" $ENC -crf 26 $V/petla-montaz.mp4
 ffmpeg -v error -y -sseof -0.1 -i $V/petla-montaz.mp4 -frames:v 1 -q:v 4 $V/petla-montaz.jpg
