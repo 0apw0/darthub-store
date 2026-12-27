@@ -70,6 +70,7 @@ import { SITE, GA_ID, ADS_ID, PAYU_ON_SITE } from '../data/site.js';
   </ol>
   <p>Bez zgody gra i liczenie lotek działają tak samo. Zgodę daje pełnoletni właściciel konsoli w kreatorze albo w Ustawienia → Pomoc. Zapisujemy datę zgody, wersję tekstu i wybór.</p>
   <p><b>Konsole ze starszym programem</b> mają zamiast tego jeden przełącznik „Wysyłaj dane do DartHub”, w kreatorze włączony, dopóki właściciel go nie wyłączy. Na zdjęciach z tych konsol nie uczymy sieci, chyba że właściciel zgodził się na to osobno. Przełącznik wyłączysz w Ustawienia → Pomoc, a żeby usunąć wysłane wcześniej dane, napisz do nas. Usuniemy je w ciągu 30 dni. Po aktualizacji konsola zapyta o obie zgody od nowa.</p>
+  <p>Kilka połączeń technicznych działa także bez zgody. Opisujemy je niżej: aktualizacje, zdalną pomoc, zegar i starsze wersje programu.</p>
   <h3>Jakie dane wysyła konsola</h3>
   <ol>
     <li><b>Gry:</b> tryb i ustawienia gry, czas, imiona lub pseudonimy wpisane w konsoli, każdy rzut i poprawki.</li>
@@ -108,6 +109,17 @@ import { SITE, GA_ID, ADS_ID, PAYU_ON_SITE } from '../data/site.js';
   <p>Od wersji 1.7 włączona konsola jest stale połączona z serwerem DartHub, żebyśmy mogli zdalnie pomóc. Samo połączenie przekazuje losowy numer konsoli i adres IP, a nie gry ani zdjęcia.</p>
   <p>Gdy pomagamy, możemy otworzyć na konsoli wiersz poleceń. Widzimy wtedy jej pliki i ustawienia, także imiona graczy, i możemy je zmieniać. Zapisujemy, kiedy i na jak długo się połączyliśmy oraz z jakiego adresu IP i miejsca. Nie zapisujemy na serwerze wpisywanych poleceń ani ich wyników. Możemy przy tym użyć narzędzia AI Claude (Anthropic), a wtedy to, co przeczyta na konsoli, może trafić do USA.</p>
   <p>Podstawa: nasz prawnie uzasadniony interes, czyli pomoc techniczna i naprawa usterek (art. 6 ust. 1 lit. f RODO). Jeśli nie chcesz zdalnej pomocy, napisz na <a href={`mailto:${SITE.email}`}>{SITE.email}</a> i podaj numer konsoli, a wyłączymy to połączenie.</p>
+  <p>Do zdalnej pomocy używamy też programu RustDesk. Włączona konsola, także z wersją starszą niż 1.7, jest stale zgłoszona na publicznym serwerze RustDesk, który widzi jej numer RustDesk i adres IP. Gdy pomagamy tą drogą, widzimy ekran konsoli i możemy nią sterować. Program prowadzi firma <a href="https://rustdesk.com/privacy" rel="noopener">Purslane Tech Pte. Ltd.</a> z Singapuru, a dane mogą trafić poza Unię Europejską. Na Twoją prośbę wyłączymy także to połączenie. Aktualizacja może je włączyć z powrotem, wtedy napisz do nas jeszcze raz.</p>
+  <h3>Zegar konsoli, także bez zgody</h3>
+  <p>Konsola pyta o godzinę publiczne serwery czasu. Widzą one adres IP.</p>
+  <h3>Starsze wersje programu, do 2026.12.27.2</h3>
+  <p>W tych wersjach konsola łączyła się, także bez zgody, z serwerami innych firm:</p>
+  <ul>
+    <li><b>Microsoft</b> (część wersji): biblioteka ONNX Runtime, której używamy do rozpoznawania lotek, mogła wysyłać losowy identyfikator instalacji, wersję systemu, model procesora, ilość pamięci, nazwę pliku sieci, liczbę i czas jej obliczeń oraz komunikaty błędów. Dane mogły trafić do USA. Opisuje to <a href="https://www.microsoft.com/en-gb/privacy/privacystatement" rel="noopener">polityka prywatności Microsoftu</a>.</li>
+    <li><b>Debian</b>, twórca systemu konsoli: raz w tygodniu lista zainstalowanych programów, czas ich użycia i stały numer.</li>
+    <li><b>fwupd</b>: pytanie o aktualizacje sprzętu z wersją programu i systemu.</li>
+  </ul>
+  <p>Każdy z tych serwerów widział też adres IP. Nie znaleźliśmy w tych danych zdjęć, wyników gier ani imion graczy. Od wersji 2026.12.27.3 te połączenia są wyłączone.</p>
   <h3>Gracze w domu i w lokalu</h3>
   <p>Zamiast imienia można wpisać pseudonim. Właściciel lokalu informuje graczy, że wpisane nazwy trafiają do DartHub, np. kartką przy tarczy. Gracz może poprosić nas o usunięcie swojego imienia bez pytania właściciela konsoli.</p>
   <h3>Gdzie są dane i kto je widzi</h3>
@@ -140,7 +152,7 @@ import { SITE, GA_ID, ADS_ID, PAYU_ON_SITE } from '../data/site.js';
   <p>Możesz też napisać na <a href={`mailto:${SITE.email}`}>{SITE.email}</a> i podać numer konsoli z Ustawienia → Pomoc. Gracz może podać nazwę lokalu i wpisane imię.</p>
   <p>Wycofanie zgody nie zmienia tego, co zrobiliśmy wcześniej zgodnie z prawem. Sieć nauczona przed wycofaniem działa dalej: zawiera wyliczone liczby, a nie zdjęcia. Do kolejnych treningów nie bierzemy już usuniętych zdjęć.</p>
   <p>Nie mamy już czego usunąć tylko wtedy, gdy zdjęcie zostało wcześniej na stałe odcięte od konsoli.</p>
-  <p>Wersja rozdziału z 25 grudnia 2026 r.</p>
+  <p>Wersja rozdziału z 27 grudnia 2026 r.</p>
 </Page>
 
 <style>
