@@ -14,6 +14,7 @@ const src = file || embed(SITE.installVideo);
     <figure class="video-f">
       <div class="video"><video src={file} poster={file.replace(/\.mp4$/, '.jpg')} controls playsinline muted preload="metadata" width="1920" height="1080"></video></div>
       <figcaption class="muted">Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.</figcaption>
+      <p class="starszy">Masz starszy ring, wysłany przed 28 grudnia 2026? Składa się trochę inaczej: <a href="/video/montaz-ringu-starszy.mp4">zobacz film do starszego ringu</a>.</p>
     </figure>
   ) : src ? (
     <div class="video"><iframe src={src} title="Instrukcja montażu ringu Darthub" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
@@ -33,6 +34,7 @@ const src = file || embed(SITE.installVideo);
 .video-f{margin:24px 0}
 .video-f .video{margin:0 0 8px}
 .video-f figcaption{font-size:14px}
+.video-f .starszy{margin:12px 0 0}
 .tip{padding:16px 20px;margin:24px 0}
 .tip h2{margin:0 0 8px;font-size:1.15em}
 .tip p{margin:0}
