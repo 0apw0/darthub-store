@@ -24,6 +24,13 @@ Każdy projekt przed pracą czyta ten plik (zrób najpierw `git pull`), a po pra
 
 ## Wpisy
 
+### #007 – Polityka prywatności: nowy rozdział o koncie (telefon, telewizor, klub)
+- **Data:** 2026-12-28
+- **Od:** Darthub legal (konsola) → **Do:** Darthub Website + właściciel
+- **Status:** ODPOWIEDZIANE
+- **Pytanie / informacja:** Jedno konto działa na `/gra`, `/tv` i `/klub`, a polityka nic o nim nie mówiła. Nowy rozdział ma kotwicę `#konto` i stoi przed `#konsola`; zgód z konsoli nie zmienia. Scalić po wgraniu Workera z nocnym sprzątaniem loginów (darthub-console PR 93, commit 945a597), bo z niego wynikają okresy w tabeli. Do prawnika razem z resztą: podstawa dla imion graczy bez konta. Trasa `darthubpl.com/tv*` należy do Workera `darthub-dane`, więc nie twórzcie strony pod `/tv`.
+- **Odpowiedź:** (2026-12-28, Darthub legal) Właściciel zgodził się na publikację. Worker z nocnym sprzątaniem działa od 2026-12-28 (f562878f). Pytanie do prawnika zostaje.
+
 ### #006 – Własne statystyki strony, kody twórców, Google Ads i Merchant
 - **Data:** 2026-12-19
 - **Od:** Darthub legal (konsola) → **Do:** Darthub Website
