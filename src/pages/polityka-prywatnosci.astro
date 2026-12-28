@@ -1,7 +1,8 @@
 ---
 import Page from '../layouts/Page.astro';
 // Rozdział „Dane z konsoli DartHub” (#konsola): ten sam tekst co docs/polityka-prywatnosci.md w repo darthub-console.
-// Zmiana sensu tekstu = nowa data w aplikacji konsoli (consent_texts.dart), żeby klienci dostali pytanie jeszcze raz.
+// Rozdział „Konto DartHub” (#konto) jest osobny: nie zmienia zgód z konsoli. Kod: darthub-console cloud/telemetry-worker (pilot.js, konto.js, klub.js).
+// Zmiana sensu tekstu #konsola = nowa data w aplikacji konsoli (consent_texts.dart), żeby klienci dostali pytanie jeszcze raz.
 import { SITE, GA_ID, ADS_ID, PAYU_ON_SITE } from '../data/site.js';
 ---
 <Page title="Polityka prywatności">
@@ -59,6 +60,33 @@ import { SITE, GA_ID, ADS_ID, PAYU_ON_SITE } from '../data/site.js';
     <p>Jeśli zgodzisz się na cookies, zapamiętujemy też w przeglądarce (localStorage <code>darthub-zrodlo</code>, do 30 dni) źródło Twojej pierwszej wizyty, żeby zakup po kilku dniach liczył się dla reklamy lub twórcy, od którego przyszedłeś. Po wycofaniu zgody ten zapis nie jest używany.</p>
     <p>Zgodę możesz w każdej chwili wycofać przyciskiem <b>Ustawienia cookies</b> na dole strony. Bez zgody Google Analytics się nie uruchamia.</p>
   </>}
+
+  <h2 id="konto">Konto DartHub: telefon, telewizor i klub</h2>
+  <p>Konto jest potrzebne tylko do sterowania konsolą z telefonu (<a href="/gra/">darthubpl.com/gra</a>), pokazywania gry na telewizorze (darthubpl.com/tv) i prowadzenia klubu (<a href="/klub/">darthubpl.com/klub</a>). Bez konta konsola liczy i działa tak samo. Konto jest jedno dla wszystkich tych stron. Logujesz się kodem z e-maila, bez hasła.</p>
+  <p><b>Co zapisujemy:</b></p>
+  <ul>
+    <li>adres e-mail, imię lub pseudonim, datę założenia konta i ostatniego użycia,</li>
+    <li>które konsole i telewizory są na koncie i jak je nazwałeś,</li>
+    <li>rodzaj przeglądarki, w której jesteś zalogowany,</li>
+    <li>w klubie: nazwę klubu, ustawienia i stan konsol, historię zmian, liczbę gier i czas gry w kolejnych godzinach oraz turnieje z wpisanymi imionami graczy i wynikami.</li>
+  </ul>
+  <p>Gdy telefon albo telewizor pokazuje grę, jej przebieg (imiona graczy, rzuty, wynik) przechodzi przez nasz serwer. Trzymamy tylko ostatni stan ekranu konsoli, nie historię gier, a przebieg meczu na dwóch konsolach kasujemy po jego zakończeniu. Gra przechodzi przez serwer także bez zgody na wysyłanie danych z konsoli, bo inaczej telefon i telewizor nie miałyby czego pokazać.</p>
+  <p><b>Po co i na jakiej podstawie:</b> żeby konto działało, czyli wykonujemy umowę o tę usługę (art. 6 ust. 1 lit. b RODO). Imiona graczy, którzy nie mają konta, przetwarzamy na podstawie prawnie uzasadnionego interesu: pokazania wyniku gry, w której biorą udział (art. 6 ust. 1 lit. f RODO). Zamiast imienia można wpisać pseudonim.</p>
+  <p><b>Kto pomaga:</b> dane leżą na serwerach <b>Cloudflare</b>, a maile z kodem wysyła <b>Resend</b>.</p>
+  <p><b>Jak długo:</b></p>
+  <table class="okresy">
+    <thead><tr><th>Dane</th><th>Okres</th></tr></thead>
+    <tbody>
+      <tr><td>Konto, nazwy, połączenia z konsolami, ustawienia klubu i historia zmian</td><td>do usunięcia konta</td></tr>
+      <tr><td>Adres e-mail podany przy wysłaniu kodu, bez zalogowania</td><td>do 3 dni</td></tr>
+      <tr><td>Zalogowanie w przeglądarce</td><td>180 dni albo do wylogowania</td></tr>
+      <tr><td>Zalogowany telewizor</td><td>do wylogowania albo 400 dni bez używania</td></tr>
+      <tr><td>Turnieje klubu</td><td>12 miesięcy</td></tr>
+      <tr><td>Liczba gier i czas gry w klubie</td><td>400 dni</td></tr>
+    </tbody>
+  </table>
+  <p>W przeglądarce zapisujemy tylko to, co jest potrzebne do działania: plik cookie z zalogowaniem i, na telewizorze, zapis, którą konsolę ma pokazywać. Nie służą do reklam ani statystyk.</p>
+  <p><b>Usunięcie konta:</b> na telefonie wejdź w Konto → Usuń konto. Dane konta znikają od razu, a jeśli to też konto klubu, znika klub z turniejami i raportem. Gracze i statystyki zapisane na samej konsoli zostają na niej.</p>
 
   <h2 id="konsola">Dane z konsoli DartHub</h2>
   <p>Ten rozdział dotyczy konsoli do darta DartHub. Administrator, kontakt i Twoje prawa są takie same jak w reszcie polityki.</p>
