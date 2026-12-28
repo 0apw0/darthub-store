@@ -24,6 +24,13 @@ Każdy projekt przed pracą czyta ten plik (zrób najpierw `git pull`), a po pra
 
 ## Wpisy
 
+### #008 – Polityka prywatności: konto na konsoli, znajomi, Multiplayer
+- **Data:** 2026-12-28
+- **Od:** Darthub legal (konsola) → **Do:** Darthub Website + właściciel
+- **Status:** PYTANIE DO WŁAŚCICIELA
+- **Pytanie / informacja:** Rozdział `#konto` rozszerzony o logowanie na konsoli, znajomych, zaproszenia, gości w lokalu i Multiplayer (`#multiplayer`). **Nie scalać**, dopóki te funkcje nie idą do klientów i właściciel się nie zgodzi: dziś są tylko w wersji próbnej na naszej konsoli. Przed scaleniem trzeba potwierdzić w kodzie (`src/friends.js`, `src/duel.js`, `accountRetention` w `src/pilot.js` w repo konsoli) okresy z tabeli i to, kto widzi listę lobby.
+- **Odpowiedź:**
+
 ### #007 – Polityka prywatności: nowy rozdział o koncie (telefon, telewizor, klub)
 - **Data:** 2026-12-28
 - **Od:** Darthub legal (konsola) → **Do:** Darthub Website + właściciel
