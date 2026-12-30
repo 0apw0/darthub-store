@@ -69,10 +69,13 @@ import { SITE, GA_ID, ADS_ID, PAYU_ON_SITE } from '../data/site.js';
     <li>które konsole i telewizory są na koncie i jak je nazwałeś,</li>
     <li>rodzaj przeglądarki, w której jesteś zalogowany,</li>
     <li>listę znajomych, prośby o dodanie do znajomych i Twój kod dla znajomych,</li>
+    <li>gry, w których grasz jako zalogowany gracz: tryb i zasady, każdą lotkę, wynik, datę oraz imiona lub pseudonimy pozostałych graczy tej gry, a także kolor Twojego gracza,</li>
     <li>w klubie lub pubie: na której konsoli zalogowałeś się na ten wieczór,</li>
     <li>w klubie: nazwę klubu, ustawienia i stan konsol, historię zmian, liczbę gier i czas gry w kolejnych godzinach oraz turnieje z wpisanymi imionami graczy i wynikami.</li>
   </ul>
-  <p>Gdy telefon albo telewizor pokazuje grę, jej przebieg (imiona graczy, rzuty, wynik) przechodzi przez nasz serwer. Trzymamy tylko ostatni stan ekranu konsoli, nie historię gier. Gra przechodzi przez serwer także bez zgody na wysyłanie danych z konsoli, bo inaczej telefon i telewizor nie miałyby czego pokazać.</p>
+  <p>Gdy telefon albo telewizor pokazuje grę, jej przebieg (imiona graczy, rzuty, wynik) przechodzi przez nasz serwer. Z tego podglądu trzymamy tylko ostatni stan ekranu konsoli. Gra przechodzi przez serwer także bez zgody na wysyłanie danych z konsoli, bo inaczej telefon i telewizor nie miałyby czego pokazać.</p>
+  <h3>Statystyki na koncie</h3>
+  <p>Gry zalogowanego gracza zapisujemy na jego koncie, żeby statystyki, rekordy i odznaki były te same na każdej konsoli i nie przepadły po resecie fabrycznym. Po wylogowaniu gracz i jego statystyki znikają z konsoli domowej, a po zalogowaniu wracają. Gry zostają na konsoli dla pozostałych graczy, którzy w nich grali. Pozostali gracze są w zapisanej grze tylko z imienia lub pseudonimu. Konsola w klubie lub pubie wysyła na konto gry z tego wieczoru, ale niczyjej historii nie pobiera. To działa niezależnie od zgody na wysyłanie danych z konsoli: gry z konta służą tylko do pokazania Ci statystyk.</p>
   <h3>Znajomi i zaproszenia</h3>
   <p>Znajomego dodajesz jego kodem albo z lobby, w którym razem gracie, a on musi to przyjąć. Nie da się nikogo wyszukać po imieniu ani adresie e-mail. Znajomi widzą Twoje imię i to, czy konsola, na której jesteś zalogowany, jest włączona. Nie widzą adresu e-mail. Zaproszenie do gry pokazuje się na ekranie tej konsoli, więc widzą je też osoby stojące obok.</p>
   <h3>Logowanie na konsoli w klubie lub pubie</h3>
@@ -80,13 +83,14 @@ import { SITE, GA_ID, ADS_ID, PAYU_ON_SITE } from '../data/site.js';
   <h3 id="multiplayer">Multiplayer</h3>
   <p>Multiplayer łączy konsole przez nasz serwer. Zaczyna się dopiero, gdy ktoś stworzy lobby albo do niego dołączy. Dopóki lobby jest otwarte dla wszystkich albo na hasło, inne konsole DartHub widzą na liście jego nazwę (zwykle jest w niej imię lub pseudonim gospodarza), wybraną grę i liczbę graczy. Po wejściu do lobby konsole widzą nawzajem imiona lub pseudonimy graczy, to, kto ma konto, zasady gry i lotki. Serwer zna też numery konsol i ich adresy IP. Wynik z imionami wszystkich graczy zostaje w statystykach konsol, które grały.</p>
   <h3>Podstawa i okresy</h3>
-  <p><b>Po co i na jakiej podstawie:</b> żeby konto, zaproszenia i Multiplayer działały, czyli wykonujemy umowę o tę usługę (art. 6 ust. 1 lit. b RODO). Imiona graczy, którzy nie mają konta, przetwarzamy na podstawie prawnie uzasadnionego interesu: pokazania wyniku gry, w której biorą udział (art. 6 ust. 1 lit. f RODO). Zamiast imienia można wpisać pseudonim.</p>
+  <p><b>Po co i na jakiej podstawie:</b> żeby konto, zaproszenia i Multiplayer działały, czyli wykonujemy umowę o tę usługę (art. 6 ust. 1 lit. b RODO). Imiona graczy, którzy nie mają konta, przetwarzamy na podstawie prawnie uzasadnionego interesu: pokazania wyniku gry, w której biorą udział, i zapisania jej w statystykach graczy (art. 6 ust. 1 lit. f RODO). Zamiast imienia można wpisać pseudonim.</p>
   <p><b>Kto pomaga:</b> dane leżą na serwerach <b>Cloudflare</b>, a maile z kodem wysyła <b>Resend</b>.</p>
   <p><b>Jak długo:</b></p>
   <table class="okresy">
     <thead><tr><th>Dane</th><th>Okres</th></tr></thead>
     <tbody>
       <tr><td>Konto, nazwy, połączenia z konsolami, ustawienia klubu i historia zmian</td><td>do usunięcia konta</td></tr>
+      <tr><td>Gry i statystyki na koncie</td><td>do usunięcia konta</td></tr>
       <tr><td>Znajomi</td><td>do usunięcia znajomego albo konta</td></tr>
       <tr><td>Prośba o dodanie do znajomych, bez odpowiedzi albo odrzucona</td><td>90 dni</td></tr>
       <tr><td>Zalogowanie na konsoli w klubie lub pubie</td><td>do wylogowania, najwyżej 12 godzin</td></tr>
@@ -99,7 +103,7 @@ import { SITE, GA_ID, ADS_ID, PAYU_ON_SITE } from '../data/site.js';
     </tbody>
   </table>
   <p>W przeglądarce zapisujemy tylko to, co jest potrzebne do działania: plik cookie z zalogowaniem i, na telewizorze, zapis, którą konsolę ma pokazywać. Nie służą do reklam ani statystyk.</p>
-  <p><b>Usunięcie konta:</b> na telefonie wejdź w Konto → Usuń konto. Dane konta znikają od razu, a jeśli to też konto klubu, znika klub z turniejami i raportem. Gracze i statystyki zapisane na samej konsoli zostają na niej.</p>
+  <p><b>Usunięcie konta:</b> na telefonie wejdź w Konto → Usuń konto. Dane konta znikają od razu, razem z grami zapisanymi na koncie, a jeśli to też konto klubu, znika klub z turniejami i raportem. Gry zapisane na samej konsoli zostają na niej.</p>
 
   <h2 id="konsola">Dane z konsoli DartHub</h2>
   <p>Ten rozdział dotyczy konsoli do darta DartHub. Administrator, kontakt i Twoje prawa są takie same jak w reszcie polityki.</p>
