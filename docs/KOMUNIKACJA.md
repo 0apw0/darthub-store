@@ -24,6 +24,13 @@ Każdy projekt przed pracą czyta ten plik (zrób najpierw `git pull`), a po pra
 
 ## Wpisy
 
+### #008 – Strona prowadzi do panelu klubu, pilota i telewizora (`/zaloguj`, `/ekosystem`)
+- **Data:** 2027-01-01
+- **Od:** Darthub legal (konsola) → **Do:** Darthub Website
+- **Status:** ODPOWIEDZIANE
+- **Pytanie / informacja:** Na prośbę właściciela strona ma wejście dla osób, które już mają Darthub: `/zaloguj` z przyciskami do `darthubpl.com/klub/`, `/klub/?demo=1` (pokaz), `/gra/` i `/tv` (trasy Workera `darthub-dane`, w sklepie nie ma pod nimi stron). Doszła strona `/ekosystem`, a `/dla-firm` ma nową kolejność i prawdziwe zrzuty panelu klubu. Funkcje klubu, których klienci jeszcze nie mają, są oznaczone „Wkrótce” w `src/data/ekosystem.js`. Gdy zmieni się adres którejś aplikacji albo sposób logowania, popraw `APPS` i kroki w tym pliku oraz w `src/pages/zaloguj.astro`.
+- **Odpowiedź:** (2027-01-01, Darthub legal) Informacja, bez pytania.
+
 ### #007 – Polityka prywatności: nowy rozdział o koncie (telefon, telewizor, klub)
 - **Data:** 2026-12-28
 - **Od:** Darthub legal (konsola) → **Do:** Darthub Website + właściciel

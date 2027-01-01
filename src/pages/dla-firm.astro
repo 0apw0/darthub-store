@@ -5,6 +5,8 @@ import Konsola from '../components/Konsola.astro';
 import Klip from '../components/Klip.astro';
 import { LOGO_EXAMPLES, shot } from '../data/oprogramowanie.js';
 import { REVIEWS_RATING } from '../data/reviews.js';
+import Ekosystem from '../components/Ekosystem.astro';
+import { KLUB_FEATURES, ZAROBEK, APPS } from '../data/ekosystem.js';
 const zl = (n) => n.toLocaleString('pl-PL') + ' zł';
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -36,8 +38,9 @@ const perks = [
       <p class="hlead">Bez żetonów, bez abonamentów i bez angażowania obsługi. Tarcza sama liczy punkty, a Ty liczysz tylko utarg.</p>
       <div class="cta">
         <a class="btn big" href="#test">Przetestuj 14 dni za darmo</a>
-        <a class="btn ghost big" href="#pakiety">Zobacz pakiety</a>
+        <a class="btn ghost big" href="#klub">Zobacz panel klubu</a>
       </div>
+      <p class="hmasz">Masz już konsole Darthub? <a href="/zaloguj">Otwórz panel klubu →</a></p>
     </div>
     <img class="hero-b2b-img" src="/img/pub.jpg" alt="Stanowisko do darta Darthub w pubie: tarcza z ringiem LED i konsola z wynikiem 180" width="1200" height="1600" loading="eager" />
   </section>
@@ -61,103 +64,53 @@ const perks = [
     </div>
   </section>
 
-  <section class="section alt" id="pakiety">
+  <section class="section alt" id="zarobek">
     <div class="wrap">
-      <h2>Gotowe pakiety pod klucz</h2>
-      <p class="muted">Wyposażenie strefy rozrywki w hotelu, pubie czy klubie – dostarczamy komplet, Ty wieszasz i włączasz.</p>
-      <figure class="pub2f"><video class="pub2 loopvid" src="/video/pokaz-pub.mp4" poster="/video/pokaz-pub.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Dwa stanowiska Darthub w pubie, nad każdą tarczą telewizor z wynikiem"></video><figcaption class="muted">Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.</figcaption></figure>
-      <div class="pkgs">
-        {B2B_PACKAGES.map((p) => (
-          <article class:list={['card pkg', { featured: p.featured }]}>
-            {p.featured && <span class="badge">Najczęściej wybierany</span>}
-            <h3>{p.name}</h3>
-            <p class="seats">{p.seats}</p>
-            <p class="pprice">{p.price ? zl(p.price) : 'Wycena indywidualna'}</p>
-            <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
-            <a class="btn" href="#test" data-pkg={p.name}>{p.price ? 'Zamów / zapytaj' : 'Poproś o wycenę'}</a>
-          </article>
+      <h2>Trzy sposoby, w jakie tarcza pracuje na lokal</h2>
+      <div class="zar">
+        {ZAROBEK.map((z) => (
+          <div class="card zc">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={z.i} /></svg>
+            <h3>{z.t}{z.soon && <span class="badge wk">Wkrótce</span>}</h3>
+            <p class="muted">{z.d}</p>
+          </div>
         ))}
       </div>
-      <p class="note-vat">{VAT_NOTE.replace('Cena całkowita.', 'Podane ceny są cenami całkowitymi.')}</p>
     </div>
   </section>
 
-  <section class="section" id="test">
-    <div class="wrap test">
-      <div>
-        <span class="badge">Bez ryzyka</span>
-        <h2>Przetestuj w swoim lokalu przez 14 dni bez zobowiązań</h2>
-        <p>Przywozimy kompletne stanowisko na <b>wolnostojącym stojaku</b> – zero wiercenia w ścianach. Goście grają, Ty sprawdzasz, jak to wpływa na ruch i sprzedaż. Jeśli się nie sprawdzi, zabieramy sprzęt.</p>
-        <p class="muted">Oferta testu dotyczy lokali w Katowicach i do 20 km od Katowic. Z innych miast – napisz, ustalimy szczegóły.</p>
-        <div class="direct">
-          {SITE.phone && <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>📞 {SITE.phone}</a>}
-          <a href={`mailto:${SITE.email}?subject=Darthub%20dla%20firm`}>✉️ {SITE.email}</a>
-        </div>
-      </div>
-      <form class="card lead" id="leadForm" novalidate>
-        <h3>Zamów test lub wycenę</h3>
-        <label>Nazwa firmy / lokalu<input name="firma" required maxlength="120" autocomplete="organization" /></label>
-        <label>Miasto<input name="miasto" required maxlength="80" autocomplete="address-level2" /></label>
-        <label>Telefon lub e-mail<input name="kontakt" required maxlength="120" autocomplete="email" /></label>
-        <label>Liczba stanowisk
-          <select name="stanowiska"><option>1</option><option selected>2</option><option>3</option><option>4+</option><option>Nie wiem jeszcze</option></select>
-        </label>
-        <label>Pakiet / wiadomość (opcjonalnie)<input name="wiadomosc" id="pkgField" maxlength="500" /></label>
-        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <button class="btn big" type="submit">Wyślij zgłoszenie</button>
-        <p class="formmsg" id="formMsg" role="status"></p>
-        <p class="muted tiny">Odpowiadam osobiście, zwykle tego samego dnia. Dane wykorzystam tylko do kontaktu w sprawie oferty (<a href="/polityka-prywatnosci">polityka prywatności</a>).</p>
-      </form>
-    </div>
-  </section>
-
-  <section class="section" id="logo">
+  <section class="section" id="system">
     <div class="wrap">
-      <span class="badge">Twoja marka</span>
-      <h2 style="margin-top:12px">Konsola w barwach Twojego lokalu</h2>
-      <p class="muted" style="max-width:44em">Wysyłasz nam logo, a my ustawiamy całą konsolę pod Twój lokal: logo, kolory dopasowane do wnętrza i Twoją reklamę na ekranie rankingu. Między grami goście widzą, co mogą u Ciebie zamówić: happy hour, danie dnia albo zapisy na turniej. Wszystko zmieniamy przez internet w każdej chwili i zostaje po aktualizacjach.</p>
-      <div class="logos">
-        {LOGO_EXAMPLES.map(([n, name, alt]) => <figure><Konsola src={shot(n)} alt={alt} /><figcaption>{name}</figcaption></figure>)}
+      <div class="sys-h">
+        <h2>Jeden system na całą salę</h2>
+        <p class="muted">Przy każdej tarczy konsola, która liczy sama. Nad torem telewizor z wynikiem, a w telefonie obsługi panel wszystkich tarcz. Łączą się przez internet, bez ciągnięcia kabli.</p>
       </div>
-      <p class="muted" style="font-size:.85rem;margin-top:16px">Przykładowe lokale i oferty. Na Twojej konsoli będzie Twoje logo, Twoje kolory i Twoja reklama.</p>
+      <Ekosystem only={['telewizor', 'klub']} hrefs={{ telewizor: '/ekosystem#telewizor', klub: '#klub' }} screen="ranking-dnia" />
     </div>
   </section>
 
-  <section class="section" id="klub">
+  <section class="section alt" id="klub">
     <div class="wrap">
       <span class="badge">DartHub Klub</span>
       <h2 style="margin-top:12px">Wszystkie konsole w lokalu z jednego telefonu</h2>
-      <p class="muted" style="max-width:44em">Panel DartHub Klub działa w przeglądarce na telefonie i komputerze. Widzisz w nim każdą konsolę na sali i zmieniasz ustawienia wszystkim naraz albo jednej wybranej. Obsługa nie chodzi od tarczy do tarczy z PIN-em.</p>
-      <div class="klub">
-        <div class="kpanel" aria-label="Przykładowy widok panelu DartHub Klub">
-          <div class="khead"><b>Pub Pod Lotką</b><span>6 konsol</span></div>
-          <div class="kgrp">Sala główna <span>zaznacz wszystkie</span></div>
-          <div class="kcards">
-            <div class="kc on"><i></i><b>Tor 1</b><small>Trwa gra</small></div>
-            <div class="kc on"><i></i><b>Tor 2</b><small>Trwa gra</small></div>
-            <div class="kc"><i></i><b>Tor 3</b><small>Wolna</small></div>
-            <div class="kc"><i></i><b>Tor 4</b><small>Wolna</small></div>
-          </div>
-          <div class="kgrp">Sala VIP</div>
-          <div class="kcards">
-            <div class="kc"><i></i><b>VIP 1</b><small>Wolna</small></div>
-            <div class="kc off"><i></i><b>VIP 2</b><small>Brak sieci</small></div>
-          </div>
-          <div class="kbar"><span>Zaznaczone: 4</span><span class="kset">Głośność 60%</span><span class="kset">Jasność</span><span class="kset">PIN obsługi</span></div>
-        </div>
-        <ul class="kpts">
-          <li><b>Cała sala jednym kliknięciem.</b> Głośność, jasność, język, jasny lub ciemny wygląd, PIN obsługi, ponowne uruchomienie gry albo konsoli.</li>
-          <li><b>Grupy konsol.</b> Ułóż tarcze w grupy, np. „Sala główna” i „Sala VIP”, i zmieniaj każdą grupę osobno.</li>
-          <li><b>Gra ma pierwszeństwo.</b> Zmiany, które uruchamiają grę ponownie, czekają, aż goście skończą mecz.</li>
-          <li><b>Konsola bez sieci niczego nie traci.</b> Zmiana czeka i wchodzi, gdy konsola wróci do sieci.</li>
-          <li><b>Na stałe.</b> Konsola zostaje w Twoim klubie także po aktualizacjach i resecie.</li>
-        </ul>
+      <p class="muted" style="max-width:44em">Panel klubu działa w przeglądarce na telefonie, tablecie i komputerze. Widzisz w nim każdą konsolę na sali i zmieniasz ustawienia wszystkim naraz albo jednej wybranej. Obsługa nie chodzi od tarczy do tarczy z PIN-em.</p>
+      <div class="kshow">
+        <img class="kdesk" src="/img/klub/komputer.webp" width="1800" height="1125" loading="lazy" alt="Panel DartHub Klub na komputerze: osiem konsol lokalu w grupach, stan każdej tarczy i ustawienia wybranej konsoli" />
+        <img class="ktel" src="/img/klub/telefon-lista.webp" width="720" height="1558" loading="lazy" alt="Panel DartHub Klub w telefonie: lista konsol i ich stan" />
       </div>
-
+      <p class="muted kcap">Prawdziwy panel klubu, tu na przykładowych konsolach.</p>
+      <ul class="kgrid">
+        {KLUB_FEATURES.map((f) => <li class="card"><b>{f.t}{f.soon && <span class="badge wk">Wkrótce</span>}</b><span class="muted">{f.d}</span></li>)}
+      </ul>
+      <p class="muted" style="font-size:.85rem;margin-top:14px">Funkcje z etykietą „Wkrótce” są w nowej wersji konsoli, która trafi do lokali z najbliższą aktualizacją.</p>
+      <div class="cta">
+        <a class="btn big" href={APPS.klub}>Otwórz panel klubu</a>
+        <a class="btn ghost big" href={APPS.klubPokaz}>Zobacz pokaz na przykładowych konsolach</a>
+      </div>
     </div>
   </section>
 
-  <section class="section alt" id="turniej">
+  <section class="section" id="turniej">
     <div class="wrap">
       <span class="badge wk">Wkrótce · DartHub Klub</span>
       <h2 style="margin-top:12px">Turniej na całą salę. Mecze same znajdują wolną tarczę</h2>
@@ -187,17 +140,96 @@ const perks = [
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section alt" id="logo">
+    <div class="wrap">
+      <span class="badge">Twoja marka</span>
+      <h2 style="margin-top:12px">Konsola w barwach Twojego lokalu</h2>
+      <p class="muted" style="max-width:44em">Wysyłasz nam logo, a my ustawiamy całą konsolę pod Twój lokal: logo, kolory dopasowane do wnętrza i Twoją reklamę na ekranie rankingu. Między grami goście widzą, co mogą u Ciebie zamówić: happy hour, danie dnia albo zapisy na turniej. Wszystko zmieniamy przez internet w każdej chwili i zostaje po aktualizacjach.</p>
+      <div class="logos">
+        {LOGO_EXAMPLES.map(([n, name, alt]) => <figure><Konsola src={shot(n)} alt={alt} /><figcaption>{name}</figcaption></figure>)}
+      </div>
+      <p class="muted" style="font-size:.85rem;margin-top:16px">Przykładowe lokale i oferty. Na Twojej konsoli będzie Twoje logo, Twoje kolory i Twoja reklama.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap band-in">
+      <p><b>Sprawdź to u siebie.</b> <span class="muted">14 dni testu w lokalu, bez zobowiązań.</span></p>
+      <a class="btn" href="#test">Zamów test lub wycenę</a>
+    </div>
+  </section>
+
+  <section class="section" id="pakiety">
+    <div class="wrap">
+      <h2>Gotowe pakiety pod klucz</h2>
+      <p class="muted">Wyposażenie strefy rozrywki w hotelu, pubie czy klubie – dostarczamy komplet, Ty wieszasz i włączasz.</p>
+      <figure class="pub2f"><video class="pub2 loopvid" src="/video/pokaz-pub.mp4" poster="/video/pokaz-pub.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Dwa stanowiska Darthub w pubie, nad każdą tarczą telewizor z wynikiem"></video><figcaption class="muted">Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.</figcaption></figure>
+      <div class="pkgs">
+        {B2B_PACKAGES.map((p) => (
+          <article class:list={['card pkg', { featured: p.featured }]}>
+            {p.featured && <span class="badge">Najczęściej wybierany</span>}
+            <h3>{p.name}</h3>
+            <p class="seats">{p.seats}</p>
+            <p class="pprice">{p.price ? zl(p.price) : 'Wycena indywidualna'}</p>
+            <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
+            <a class="btn" href="#test" data-pkg={p.name}>{p.price ? 'Zamów / zapytaj' : 'Poproś o wycenę'}</a>
+          </article>
+        ))}
+      </div>
+      <p class="note-vat">{VAT_NOTE.replace('Cena całkowita.', 'Podane ceny są cenami całkowitymi.')}</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="test">
+    <div class="wrap test">
+      <div>
+        <span class="badge">Bez ryzyka</span>
+        <h2>Przetestuj w swoim lokalu przez 14 dni bez zobowiązań</h2>
+        <p>Przywozimy kompletne stanowisko na <b>wolnostojącym stojaku</b> – zero wiercenia w ścianach. Goście grają, Ty sprawdzasz, jak to wpływa na ruch i sprzedaż. Jeśli się nie sprawdzi, zabieramy sprzęt.</p>
+        <p class="muted">Oferta testu dotyczy lokali w Katowicach i do 20 km od Katowic. Z innych miast – napisz, ustalimy szczegóły.</p>
+        <div class="direct">
+          {SITE.phone && <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>📞 {SITE.phone}</a>}
+          <a href={`mailto:${SITE.email}?subject=Darthub%20dla%20firm`}>✉️ {SITE.email}</a>
+        </div>
+      </div>
+      <form class="card lead" id="leadForm" novalidate>
+        <h3>Zamów test lub wycenę</h3>
+        <label>Nazwa firmy / lokalu<input name="firma" required maxlength="120" autocomplete="organization" /></label>
+        <label>Miasto<input name="miasto" required maxlength="80" autocomplete="address-level2" /></label>
+        <label>Telefon lub e-mail<input name="kontakt" required maxlength="120" autocomplete="email" /></label>
+        <label>Liczba stanowisk
+          <select name="stanowiska"><option>1</option><option selected>2</option><option>3</option><option>4+</option><option>Nie wiem jeszcze</option></select>
+        </label>
+        <label>Pakiet / wiadomość (opcjonalnie)<input name="wiadomosc" id="pkgField" maxlength="500" /></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn big" type="submit">Wyślij zgłoszenie</button>
+        <p class="formmsg" id="formMsg" role="status"></p>
+        <p class="muted tiny">Odpowiadam osobiście, zwykle tego samego dnia. Dane wykorzystam tylko do kontaktu w sprawie oferty (<a href="/polityka-prywatnosci">polityka prywatności</a>).</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap">
       <h2>Jak to wygląda w praktyce</h2>
       <div class="gal">{[2, 6, 7, 8].map((n) => <img src={`/img/klienci/${n}.jpg`} alt="Stanowisko Darthub u klienta" loading="lazy" />)}</div>
       <p style="margin-top:20px"><a href="/instrukcja-montazu">▶ Zobacz film z montażu</a> · <a href="/#opinie">Opinie klientów ({REVIEWS_RATING.average} w Google)</a></p>
     </div>
   </section>
+
+  <a class="stick" id="stick" href="#test" hidden><span><b>Test 14 dni</b> albo wycena</span><span class="btn">Zamów</span></a>
 </Base>
 
 <script>
   import { track, adsConversion } from '../scripts/analytics.js';
+  // Pasek z przyciskiem na telefonie: widać go od końca nagłówka do formularza.
+  const stick = document.getElementById('stick'), heroCta = document.querySelector('.hero-b2b .cta'), testSec = document.getElementById('test');
+  if (stick && heroCta && testSec && 'IntersectionObserver' in window) {
+    let a = true, b = false;
+    const upd = () => { stick.hidden = a || b; };
+    new IntersectionObserver(([e]) => { a = e.isIntersecting; upd(); }).observe(heroCta);
+    new IntersectionObserver(([e]) => { b = e.isIntersecting; upd(); }).observe(testSec);
+  }
   const form = document.getElementById('leadForm') as HTMLFormElement;
   const msg = document.getElementById('formMsg')!;
   const pkg = document.getElementById('pkgField') as HTMLInputElement;
@@ -237,21 +269,6 @@ const perks = [
 @media(max-width:600px){.logos{gap:12px}.logos figcaption{font-size:.8rem}}
 .pub2f{margin:24px 0 0}.pub2f figcaption{font-size:.8rem;margin-top:6px}
 .pub2{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:20px;background:#120c08}
-.klub{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;margin-top:28px}
-@media(max-width:860px){.klub{grid-template-columns:1fr;gap:20px}}
-.kpanel{background:#0d182b;border:1px solid #243656;border-radius:20px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
-.khead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.khead span{color:var(--muted);font-size:.85rem}
-.kgrp{font-size:.8rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:12px 0 8px;display:flex;justify-content:space-between}.kgrp span{text-transform:none;letter-spacing:0;color:var(--blue2)}
-.kcards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-@media(max-width:480px){.kcards{grid-template-columns:repeat(2,1fr)}}
-.kc{background:#121f36;border:1.5px solid #243656;border-radius:12px;padding:10px;display:grid;gap:2px;position:relative}
-.kc i{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:#3ecf8e}
-.kc small{color:var(--muted);font-size:.75rem}
-.kc.on{border-color:#477ccb;box-shadow:0 0 0 1px #477ccb}.kc.on small{color:#6a9be6}
-.kc.off i{background:#f2b441}.kc.off small{color:#f2b441}
-.kbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #243656;font-size:.8rem}
-.kbar>span:first-child{color:var(--muted);margin-right:4px}
-.kset{background:#477ccb;color:#fff;border-radius:999px;padding:4px 10px;font-weight:600}
 .kpts{list-style:none;padding:0;margin:0;display:grid;gap:14px}
 .kpts li{padding-left:18px;position:relative;color:var(--muted)}.kpts li b{color:var(--text)}
 .kpts li:before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--blue2)}
@@ -310,5 +327,30 @@ const perks = [
   .dl-h{margin-top:36px}
   .perks{gap:10px}.perk{padding:14px 16px;display:grid;grid-template-columns:28px 1fr;gap:2px 14px}.perk svg{margin:2px 0 0;grid-row:span 2}.perk h3{margin:0;font-size:1.02rem}.perk p{grid-column:2;font-size:.9rem;line-height:1.45}
   .tsteps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -16px 0;padding:0 16px 8px;scroll-padding:16px}.tsteps li{flex:0 0 76%;scroll-snap-align:start}
+}
+.hmasz{margin:16px 0 0;font-size:.92rem;color:var(--muted)}
+.zar{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.zc{padding:24px}.zc svg{color:var(--blue2);margin-bottom:12px}.zc h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.zc p{margin:0}
+.sys-h{text-align:center;max-width:44em;margin:0 auto 32px}.sys-h p{margin:0}
+.kshow{position:relative;margin:28px 0 0;padding:0 0 28px}
+.kdesk{display:block;width:88%;height:auto;border-radius:16px;border:1px solid #243656;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.ktel{position:absolute;right:0;bottom:0;width:20%;height:auto;aspect-ratio:9/17;object-fit:cover;object-position:50% 0;border-radius:22px;border:6px solid #0c0d0f;outline:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.6);background:#0c0d0f}
+.kcap{font-size:.85rem;margin:10px 0 0}
+.kgrid{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kgrid li{padding:16px 18px;display:grid;gap:4px;align-content:start}.kgrid b{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.kgrid span.muted{font-size:.92rem;line-height:1.45}
+.badge.wk{font-size:.7rem;padding:.15em .6em}
+.band{padding:28px 0;background:linear-gradient(90deg,rgba(63,130,220,.22),rgba(63,130,220,.08));border-block:1px solid var(--line)}
+.band-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}.band p{margin:0;font-size:1.08rem}
+.stick{display:none}
+@media(max-width:860px){.zar{grid-template-columns:1fr;gap:10px}.zc{padding:14px 16px;display:grid;grid-template-columns:28px 1fr;gap:2px 14px}.zc svg{margin:2px 0 0;grid-row:span 2}.zc h3{margin:0;font-size:1.02rem}.zc p{grid-column:2;font-size:.9rem;line-height:1.45}
+  .sys-h{text-align:left;margin-bottom:20px}
+  .kgrid{grid-template-columns:1fr;gap:8px}.kgrid li{padding:12px 14px}
+  .kshow{padding-bottom:18px}.kdesk{width:84%}.ktel{width:26%;border-width:4px;border-radius:14px}}
+@media(max-width:700px){
+  .pkgs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -16px 0;padding:2px 16px 10px;scroll-padding:16px;gap:12px}.pkg{flex:0 0 82%;scroll-snap-align:start;padding:20px}
+  .band-in .btn{flex:1 1 100%}
+  .stick{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(30,30,32,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);color:var(--text)!important;text-decoration:none!important;font-size:.95rem}
+  .stick[hidden]{display:none}.stick .btn{padding:.6em 1.4em}
+  :global(.ftr){padding-bottom:90px}
 }
 </style>

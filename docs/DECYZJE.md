@@ -1,7 +1,7 @@
 # Decyzje i zasady biznesowe (Darthub)
 
 Źródło prawdy dla wszystkich projektów Claude. Gdy właściciel zmieni zdanie, popraw ten plik i dopisz datę.
-Ostatnia aktualizacja: 2026-12-23.
+Ostatnia aktualizacja: 2027-01-01.
 
 ## Produkt i oprogramowanie
 - Produkty Darthub działają na **własnym oprogramowaniu Darthub**. Autodarts to przeszłość: nigdy nie pisz, że produkt działa na Autodarts albo od niego zależy.
@@ -177,3 +177,12 @@ Aktualne ceny zawsze sprawdzaj w `src/data/products.js`.
 - Pętle `public/video/petla-*.mp4` robi `tools/petle-filmowe.sh` z gotowych filmów. Po podmianie filmu trzeba je zrobić od nowa.
 - Kolejność na stronie głównej: tytuł, film, cena i przycisk, stanowiska we wnętrzach i zdjęcia klientów, trzy kroki, konsola, „Co wybrać?”, opinie, pytania. Osobnej sekcji z odtwarzaczem już nie ma (zastępuje poprzedni zapis z 25.12), adres `/film` zostaje.
 - Telefon: na /oprogramowanie ekran konsoli jest nad opisem, a szczegóły są zwinięte („Pokaż szczegóły”); na produkcie pełny opis jest zwinięty.
+
+## Strona pod kluby i ekosystem (2027-01-01)
+- Właściciel: strona ma opowiadać o rzeczach klubowych i o łączeniu całego ekosystemu (telewizory, sterowanie z telefonu, panel klubu), mieć dobry lejek dla firm i dla osób prywatnych, a kto chce otworzyć aplikację klubu, ma do niej dojść ze strony, a nie wpisywać adres z pamięci.
+- Trzy drogi przez stronę: **do domu** (strona główna → pełny zestaw), **do lokalu** (`/dla-firm`) i **mam już Darthub** (`/zaloguj`). Kafle dróg: `src/components/Drzwi.astro`.
+- `/zaloguj`: wejścia do aplikacji, które obsługuje Worker konsoli: panel klubu `darthubpl.com/klub`, pilot `darthubpl.com/gra`, telewizor `darthubpl.com/tv`. Link „Zaloguj” jest w nagłówku, menu telefonu i stopce. Krótkie adresy `/login` i `/logowanie` prowadzą tam samo. Pod `/klub`, `/gra`, `/tv`, `/panel` nie tworzymy stron w sklepie.
+- `/ekosystem`: jedna strona o tym, jak konsola łączy się z telewizorem, telefonem i panelem klubu. Schemat: `src/components/Ekosystem.astro`, teksty i lista funkcji panelu: `src/data/ekosystem.js`. Na stronie głównej jest jego skrót (sekcja `#ekosystem`), na `/dla-firm` wersja dla lokalu (`#system`).
+- `/dla-firm` w kolejności lejka: nagłówek, wnętrza i korzyści, trzy sposoby zarabiania, system na całą salę, panel klubu (prawdziwe zrzuty z pokazu `?demo=1`, `public/img/klub/`), turniej, barwy lokalu, pakiety, test z formularzem. Na telefonie przycisk do formularza jest stale na dole ekranu. Zastępuje zapis z 2026-12-22 o pakietach zaraz po korzyściach.
+- **„Wkrótce”**: turniej na kilku tarczach, tarcza na wynajem, „Nieczynna” i godziny otwarcia oraz raport lokalu są w nowej wersji konsoli, której klienci jeszcze nie mają (stan 2027-01-01). Mają etykietę „Wkrótce” (`soon: true` w `src/data/ekosystem.js`). Usuń ją dopiero, gdy właściciel przypisze tę wersję lokalom.
+- Ceny panelu klubu dalej nie podajemy.

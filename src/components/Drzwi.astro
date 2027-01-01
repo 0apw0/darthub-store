@@ -1,0 +1,43 @@
+---
+// Drogi przez stronę: do domu, do lokalu i dla tych, którzy już mają Darthub.
+// pokaz = które kafle (domyślnie dom + lokal). Strona główna pokazuje lokal + masz, bo jej nagłówek sam prowadzi do zestawu.
+import Cena from './Cena.astro';
+import { PRODUCTS } from '../data/products.js';
+const { pokaz = ['dom', 'lokal'] } = Astro.props;
+const zestaw = PRODUCTS[0];
+const ARROW = 'M9 6l6 6-6 6';
+---
+<div class="drzwi">
+  {pokaz.map((k) => k === 'dom' ? (
+    <a class="dz" href="/produkt/pelny-zestaw">
+      <img src="/img/tv/salon.webp" alt="" width="1600" height="900" loading="lazy" />
+      <span class="dz-t"><small>Do domu</small><b>Zestaw dla siebie</b><span>Ring z kamerami i konsola, <Cena p={zestaw} /></span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ARROW} /></svg>
+    </a>
+  ) : k === 'lokal' ? (
+    <a class="dz" href="/dla-firm">
+      <img src="/img/miejsca/pub-bar.webp" alt="" width="1600" height="900" loading="lazy" />
+      <span class="dz-t"><small>Do lokalu</small><b>Pub, klub, hotel</b><span>Stanowiska, panel klubu i turnieje</span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ARROW} /></svg>
+    </a>
+  ) : (
+    <a class="dz" href="/zaloguj">
+      <img class="dz-app" src="/img/klub/telefon-lista.webp" alt="" width="720" height="1558" loading="lazy" />
+      <span class="dz-t"><small>Masz już Darthub?</small><b>Zaloguj</b><span>Panel klubu, pilot w telefonie, telewizor</span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ARROW} /></svg>
+    </a>
+  ))}
+</div>
+<style>
+.drzwi{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dz{display:grid;grid-template-columns:132px minmax(0,1fr) auto;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 16px 10px 10px;color:var(--text)!important;text-decoration:none!important;transition:.15s}
+.dz:hover{border-color:var(--blue);transform:translateY(-2px)}
+.dz img{width:132px;height:88px;object-fit:cover;border-radius:12px}
+.dz-t{display:grid;gap:1px;min-width:0}
+.dz-t small{color:var(--blue2);font-weight:600;font-size:.8rem;letter-spacing:.02em}
+.dz-t b{font-size:1.1rem;line-height:1.25}
+.dz-t>span{color:var(--muted);font-size:.9rem;line-height:1.4}
+.dz svg{color:var(--muted)}
+.dz img.dz-app{object-position:50% 12%}
+@media(max-width:760px){.drzwi{grid-template-columns:minmax(0,1fr);gap:10px}.dz{grid-template-columns:96px minmax(0,1fr) auto;gap:12px;padding:8px 12px 8px 8px}.dz img{width:96px;height:68px}.dz-t b{font-size:1.02rem}.dz-t>span{font-size:.84rem}}
+</style>

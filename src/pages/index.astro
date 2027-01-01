@@ -7,6 +7,8 @@ import { REVIEWS, REVIEWS_RATING } from '../data/reviews.js';
 import Konsola from '../components/Konsola.astro';
 import Klip from '../components/Klip.astro';
 import { HOME_FAQ } from '../data/faq.js';
+import Drzwi from '../components/Drzwi.astro';
+import Ekosystem from '../components/Ekosystem.astro';
 const zestaw = PRODUCTS[0];
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -51,12 +53,16 @@ const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darth
     </div>
   </section>
 
+  <section class="doors" aria-label="Dla lokali i dla właścicieli Darthub">
+    <div class="wrap"><Drzwi pokaz={['lokal', 'masz']} /></div>
+  </section>
+
   <section class="section alt" id="miejsca">
     <div class="wrap">
       <h2>Tak może wyglądać u Ciebie</h2>
       <video class="miejsca-v loopvid" poster="/video/miejsca.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="Zestaw Darthub w pięciu wnętrzach: salon, garaż, pub, hotel i biuro"><source src="/video/miejsca.webm" type="video/webm" /><source src="/video/miejsca.mp4" type="video/mp4" /></video>
       <div class="strip">{MIEJSCA.map(([f, t, alt]) => <figure><img src={f.startsWith('/') ? f : `/img/miejsca/${f}.webp`} width="1600" height="900" loading="lazy" alt={alt} /><figcaption>{t}</figcaption></figure>)}</div>
-      <p class="muted miejsca-n">Wizualizacje produktu. Prowadzisz pub albo hotel? <a href="/dla-firm">Oferta dla firm →</a></p>
+      <p class="muted miejsca-n">Wizualizacje produktu. Obraz na ekranach to prawdziwy interfejs konsoli.</p>
       <h3 id="klienci" class="kl-h">Zdjęcia od klientów</h3>
       <div class="gallery">{gallery.map((src) => <img src={src} alt="Zestaw Darthub u klienta" loading="lazy" />)}</div>
     </div>
@@ -101,7 +107,18 @@ const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darth
     </div>
   </section>
 
-  <section class="section" id="wybierz">
+  <section class="section" id="ekosystem">
+    <div class="wrap">
+      <div class="eko-h">
+        <h2>Konsola to dopiero początek</h2>
+        <p class="muted">Gdy konsola ma internet, dołączasz do niej telewizor, telefon, a w lokalu panel wszystkich tarcz. Bez kabli i bez instalowania aplikacji.</p>
+      </div>
+      <Ekosystem />
+      <p class="more eko-m"><a class="btn ghost" href="/ekosystem">Zobacz, jak to się łączy</a></p>
+    </div>
+  </section>
+
+  <section class="section alt" id="wybierz">
     <div class="wrap">
       <h2>Co wybrać?</h2>
       <div class="grid3 pick">
@@ -123,7 +140,7 @@ const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darth
     </div>
   </section>
 
-  <section class="section alt" id="opinie">
+  <section class="section" id="opinie">
     <div class="wrap">
       <h2>Co mówią klienci</h2>
       <p class="rsum"><span class="stars">★★★★★</span> <b>{REVIEWS_RATING.average}</b> w Google · <a href={SITE.googleReviewsUrl} target="_blank" rel="noopener">wszystkie opinie →</a></p>
@@ -138,7 +155,7 @@ const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darth
     </div>
   </section>
 
-  <section class="section" id="wiecej">
+  <section class="section alt" id="wiecej">
     <div class="wrap narrow">
       <h2>Chcesz wiedzieć więcej?</h2>
       <p class="muted">Szczegóły dla dociekliwych. Kliknij pytanie, żeby je rozwinąć.</p>
@@ -168,7 +185,7 @@ const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darth
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section">
     <div class="wrap final">
       <h2>Zagraj bez liczenia</h2>
       <p class="muted">Pełny zestaw <b class="fin-p"><Cena p={zestaw} /></b> · 14 dni na zwrot · wysyłka InPost</p>
@@ -209,6 +226,9 @@ const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darth
 .h-bot{display:grid}.h-bot>*{order:3}.h-bot .h-price{order:1;margin:0}.h-bot .cta{order:2;margin:12px 0 14px}.lead{font-size:1rem;margin-bottom:12px}}
 @media(max-width:520px){.cta .btn{flex:1 1 100%}.cta .btn.ghost{display:none}.trust{display:grid;grid-template-columns:auto auto;gap:4px 12px;font-size:.84rem}}
 .alt{background:var(--bg2)}
+.doors{padding:0 0 28px}
+.eko-h{text-align:center;max-width:44em;margin:0 auto 32px}.eko-h p{margin:0}.eko-m{text-align:center;margin-top:28px}
+@media(max-width:760px){.doors{padding:0 0 24px}.eko-h{text-align:left;margin-bottom:20px}.eko-m .btn{width:100%}}
 .section{padding:60px 0}
 @media(max-width:700px){.section{padding:44px 0}}
 .more{margin:20px 0 0}

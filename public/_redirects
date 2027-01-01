@@ -26,3 +26,14 @@
 /Linki/   /linki    302
 /LINKI    /linki    302
 /LINKI/   /linki    302
+
+# Wejście do aplikacji (panel klubu, pilot, telewizor): adresy, które ludzie wpisują z pamięci.
+/logowanie    /zaloguj    302
+/logowanie/   /zaloguj    302
+/login        /zaloguj    302
+/login/       /zaloguj    302
+/Zaloguj      /zaloguj    302
+/Zaloguj/     /zaloguj    302
+/ZALOGUJ      /zaloguj    302
+/Ekosystem    /ekosystem  302
+/Ekosystem/   /ekosystem  302
