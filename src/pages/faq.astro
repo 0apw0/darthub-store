@@ -7,7 +7,8 @@ const qa = FAQ;
 ---
 <Page title="Najczęstsze pytania">
   {qa.map(([q, a]) => <details class="card qa"><summary>{q}</summary><p class="muted">{a}</p></details>)}
-  <p style="margin-top:28px"><a href="/oprogramowanie">▣ Oprogramowanie konsoli: ekrany, gry i aktualizacje</a></p>
+  <p style="margin-top:28px"><a href="/zaloguj">⌂ Panel klubu, pilot w telefonie i wynik na telewizorze: wszystkie adresy</a></p>
+  <p style="margin-top:12px"><a href="/oprogramowanie">▣ Oprogramowanie konsoli: ekrany, gry i aktualizacje</a></p>
   {SITE.installVideo && <p style="margin-top:12px"><a href="/instrukcja-montazu">▶ Film: jak zamontować ring i uruchomić stanowisko</a></p>}
   {UPDATE_PUBLISHED && <p style="margin-top:12px"><a href="/aktualizacja">⬇ Aktualizacja konsoli: pobierz i zainstaluj z pendrive’a</a></p>}
   <p style="margin-top:28px">Nie ma tu odpowiedzi? <a href="/kontakt">Napisz do nas</a>.</p>

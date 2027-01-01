@@ -1,0 +1,58 @@
+---
+// Schemat ekosystemu: konsola w środku, wokół niej telewizor, telefon i panel klubu.
+// only = lista id z DEVICES (np. tylko 'telewizor' i 'telefon' dla domu). links=false: karty bez odnośników.
+import Konsola from './Konsola.astro';
+import { DEVICES } from '../data/ekosystem.js';
+import { shot } from '../data/oprogramowanie.js';
+const { only = null, hrefs = {}, screen = 'gra-ciemna' } = Astro.props;
+const list = DEVICES.filter((d) => !only || only.includes(d.id));
+---
+<div class="eko">
+  <div class="eko-hub">
+    <div class="eko-kon"><Konsola src={shot(screen)} alt="Konsola Darthub z ekranem gry" /></div>
+    <div class="eko-hub-t"><b>Konsola</b><span>Liczy punkty sama, także bez internetu. Reszta to dodatki.</span></div>
+  </div>
+  <div class="eko-mid" aria-hidden="true"><span>przez internet<br />bez kabli</span></div>
+  <ul class="eko-sat">
+    {list.map((d) => (
+      <li>
+        <a class="eko-card" href={hrefs[d.id] || `/ekosystem#${d.id}`}>
+          <img class:list={['eko-th', { tel: d.phone }]} src={d.img} alt={d.alt} width="240" height="240" loading="lazy" />
+          <span class="eko-tx"><b>{d.name}</b><span>{d.short}</span><code>{d.addr}</code></span>
+          <svg class="eko-go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+.eko{display:grid;grid-template-columns:minmax(200px,280px) 120px minmax(0,1fr);align-items:center;max-width:980px;margin:0 auto}
+.eko-hub{display:grid;gap:14px;justify-items:center;text-align:center}
+.eko-kon{width:min(100%,220px)}
+.eko-hub-t{display:grid;gap:2px}.eko-hub-t b{font-size:1.15rem}.eko-hub-t span{color:var(--muted);font-size:.9rem;line-height:1.45}
+.eko-mid{align-self:stretch;position:relative;display:grid;place-items:center}
+.eko-mid::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:2px dashed var(--blue);opacity:.55}
+.eko-mid span{position:relative;background:var(--bg);border:1.5px solid var(--blue);color:var(--blue2);border-radius:999px;padding:.45em .9em;font-size:.72rem;font-weight:600;line-height:1.3;text-align:center;white-space:nowrap}
+.eko-sat{list-style:none;margin:0;padding:0 0 0 26px;display:grid;gap:14px;position:relative}
+.eko-sat::before{content:'';position:absolute;left:0;top:60px;bottom:60px;border-left:2px dashed var(--blue);opacity:.55}
+.eko-sat li{position:relative}
+.eko-sat li::before{content:'';position:absolute;left:-26px;width:26px;top:50%;border-top:2px dashed var(--blue);opacity:.55}
+.eko-card{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;color:var(--text)!important;text-decoration:none!important;transition:.15s}
+.eko-card:hover{border-color:var(--blue);transform:translateX(3px)}
+.eko-th{width:96px;height:96px;border-radius:12px;object-fit:cover;background:#0c0d0f}
+.eko-th.tel{object-position:50% 0}
+.eko-tx{display:grid;gap:2px;min-width:0}.eko-tx b{font-size:1.08rem}.eko-tx>span{color:var(--muted);font-size:.92rem}
+.eko-tx code{font:600 .8rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue2);margin-top:2px}
+.eko-go{color:var(--muted);flex:none}
+@media(max-width:760px){
+  .eko{grid-template-columns:minmax(0,1fr)}
+  .eko-hub{grid-template-columns:96px minmax(0,1fr);justify-items:start;text-align:left;align-items:center;gap:16px;background:var(--card);border:1.5px solid var(--blue);border-radius:18px;padding:12px 16px 12px 12px}
+  .eko-kon{width:96px}
+  .eko-mid{height:56px}
+  .eko-mid::before{left:50%;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed var(--blue)}
+  .eko-sat{padding:0;gap:10px}.eko-sat::before,.eko-sat li::before{display:none}
+  .eko-card{grid-template-columns:72px minmax(0,1fr) auto;gap:12px;padding:10px}
+  .eko-th{width:72px;height:72px}
+  .eko-tx b{font-size:1rem}.eko-tx>span{font-size:.86rem}
+}
+</style>

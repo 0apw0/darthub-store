@@ -1,0 +1,115 @@
+---
+// Jedno miejsce z wejściami do aplikacji Darthub dla tych, którzy już mają konsolę:
+// panel klubu (/klub), pilot w telefonie (/gra) i wynik na telewizorze (/tv). Te adresy obsługuje Worker konsoli.
+import Base from '../layouts/Base.astro';
+import { APPS } from '../data/ekosystem.js';
+import { SITE } from '../data/site.js';
+import { UPDATE_PUBLISHED } from '../data/aktualizacja.js';
+---
+<Base
+  title="Zaloguj się: panel klubu, pilot w telefonie i wynik na telewizorze"
+  description="Masz już konsolę Darthub? Tu otworzysz panel klubu dla lokalu, pilota w telefonie i wynik na telewizorze."
+>
+  <section class="zl">
+    <div class="wrap">
+      <h1>Masz już Darthub?</h1>
+      <p class="lead">Wybierz, co chcesz otworzyć. Nie ma haseł: logujesz się kodem z wiadomości e-mail albo kodem z ekranu konsoli.</p>
+      <div class="apps">
+        <article class="card app top">
+          <img class="tel" src="/img/klub/telefon-lista.webp" alt="Panel DartHub Klub w telefonie: lista konsol lokalu" width="720" height="1558" />
+          <div class="app-b">
+            <span class="badge">Dla lokali</span>
+            <h2>Panel klubu</h2>
+            <p class="muted">Wszystkie konsole Twojego lokalu na telefonie albo komputerze: stan każdej tarczy i ustawienia całej sali naraz.</p>
+            <div class="go">
+              <a class="btn big" href={APPS.klub}>Otwórz panel klubu</a>
+              <a class="btn ghost" href={APPS.klubPokaz}>Zobacz pokaz</a>
+            </div>
+            <p class="adr">darthubpl.com/klub</p>
+            <details class="jak" open><summary>Pierwszy raz? Jak zacząć</summary>
+              <ol>
+                <li>Wpisz swój adres e-mail. Przyjdzie na niego kod do logowania.</li>
+                <li>Na konsoli wejdź w ustawienia obsługi (za PIN-em) i otwórz „Klub online”. Konsola pokaże kod.</li>
+                <li>Kliknij w panelu „Dodaj konsolę” i wpisz ten kod. Powtórz dla każdej tarczy.</li>
+              </ol>
+            </details>
+            <details class="jak"><summary>Jak mieć panel jako aplikację w telefonie</summary>
+              <ol>
+                <li><b>iPhone:</b> otwórz panel w Safari, dotknij „Udostępnij”, potem „Do ekranu początkowego”.</li>
+                <li><b>Android:</b> otwórz panel w Chrome, dotknij menu (trzy kropki), potem „Dodaj do ekranu głównego”.</li>
+                <li>Otwieraj panel z ikony. Za pierwszym razem zaloguj się kodem z wiadomości e-mail.</li>
+              </ol>
+            </details>
+          </div>
+        </article>
+
+        <article class="card app">
+          <img class="tel" src="/img/konsola-ui/telefon-start.webp" alt="Telefon połączony z konsolą Darthub: wybór gry i graczy" width="702" height="1195" loading="lazy" />
+          <div class="app-b">
+            <span class="badge">W domu</span>
+            <h2>Pilot w telefonie</h2>
+            <p class="muted">Wybierasz grę, dodajesz graczy i zmieniasz ustawienia konsoli z telefonu.</p>
+            <div class="go"><a class="btn" href={APPS.pilot}>Otwórz pilota</a></div>
+            <p class="adr">darthubpl.com/gra</p>
+            <p class="muted tip">Najprościej: zeskanuj telefonem kod z ekranu konsoli.</p>
+          </div>
+        </article>
+
+        <article class="card app">
+          <img class="tvi" src="/img/tv/obok-kwadrat.webp" alt="Ekran z wynikiem obok tarczy" width="1200" height="1200" loading="lazy" />
+          <div class="app-b">
+            <span class="badge">W domu i w lokalu</span>
+            <h2>Wynik na telewizorze</h2>
+            <p class="muted">Otwórz ten adres w przeglądarce telewizora i przepisz kod na konsolę.</p>
+            <div class="go"><a class="btn" href={APPS.tv}>Otwórz na telewizorze</a></div>
+            <p class="adr">darthubpl.com/tv</p>
+            <p class="muted tip">Telewizor i konsola muszą mieć internet.</p>
+          </div>
+        </article>
+      </div>
+
+      <h2 class="pm">Pomoc</h2>
+      <ul class="help">
+        {SITE.installVideo && <li><a href="/instrukcja-montazu">Instrukcja montażu</a></li>}
+        {UPDATE_PUBLISHED && <li><a href="/aktualizacja">Aktualizacja konsoli</a></li>}
+        <li><a href="/ekosystem">Jak połączyć telewizor, telefon i klub</a></li>
+        <li><a href="/faq">Pytania i odpowiedzi</a></li>
+        <li><a href="/kontakt">Kontakt</a></li>
+      </ul>
+      <p class="muted nie">Nie masz jeszcze Darthub? <a href="/produkt/pelny-zestaw">Zestaw do domu →</a> · <a href="/dla-firm">Oferta dla lokali →</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+.zl{padding:36px 0 56px;background:radial-gradient(900px 500px at 80% 0,rgba(63,130,220,.18),transparent 60%)}
+.zl h1{font-size:clamp(1.8rem,4.4vw,2.8rem);margin:0}
+.lead{color:var(--muted);font-size:1.05rem;max-width:40em;margin:10px 0 0}
+.apps{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:28px}
+.app{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;padding:20px;align-items:start}
+.app.top{grid-row:span 2;border-color:var(--blue);grid-template-columns:200px minmax(0,1fr)}
+.tel{display:block;width:100%;height:auto;aspect-ratio:9/17;object-fit:cover;object-position:50% 0;border-radius:20px;border:5px solid #0c0d0f;outline:1px solid var(--line);background:#0c0d0f}
+.tvi{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.app-b{display:grid;gap:8px;justify-items:start;min-width:0}
+.app-b h2{font-size:1.45rem;margin:2px 0 0}.app-b p{margin:0}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.adr{font:600 .85rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue2)}
+.tip{font-size:.88rem}
+.jak{width:100%;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.jak summary{cursor:pointer;font-weight:600;font-size:.95rem}
+.jak ol{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:.92rem;display:grid;gap:6px}
+.jak b{color:var(--text)}
+.pm{font-size:1.2rem;margin:40px 0 12px}
+.help{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.help a{display:block;border:1.5px solid var(--line);border-radius:999px;padding:.5em 1.1em;color:var(--text);font-weight:500;font-size:.95rem}
+.help a:hover{border-color:var(--blue);text-decoration:none}
+.nie{margin:28px 0 0}
+@media(max-width:900px){.apps{grid-template-columns:minmax(0,1fr)}.app.top{grid-row:auto}}
+@media(max-width:560px){
+  .zl{padding:20px 0 40px}.lead{font-size:.98rem}
+  .app,.app.top{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px}
+  .app-b h2{font-size:1.2rem}.app-b>.muted{font-size:.9rem}
+  .go{width:100%}.go .btn{flex:1 1 100%;padding:.8em 1em}
+  .app.top{grid-template-columns:minmax(0,1fr)}.app.top .tel{display:none}
+}
+</style>

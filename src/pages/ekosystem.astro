@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import Ekosystem from '../components/Ekosystem.astro';
+import Drzwi from '../components/Drzwi.astro';
+import Konsola from '../components/Konsola.astro';
+import TvPokaz from '../components/TvPokaz.astro';
+import Telewizor from '../components/Telewizor.astro';
+import { DEVICES, KLUB_FEATURES, APPS, TV_UKLADY } from '../data/ekosystem.js';
+import { shot } from '../data/oprogramowanie.js';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Ekosystem Darthub: konsola, telewizor, telefon i panel klubu',
+  url: 'https://darthubpl.com/ekosystem',
+  isPartOf: { '@type': 'WebSite', name: 'Darthub', url: 'https://darthubpl.com/' },
+};
+// drugi obraz przy każdym urządzeniu
+const EXTRA = {
+  telefon: ['/img/konsola-ui/telefon-ustawienia.webp', 'Ustawienia konsoli Darthub w telefonie: głośność, jasność i wygląd'],
+  klub: ['/img/klub/telefon-konsola.webp', 'Panel DartHub Klub: ustawienia jednej konsoli'],
+};
+const TV_MIEJSCA = [['obok', 'Obok tarczy', 'Stanowisko do darta: konsola, tarcza z ringiem i ekran z wynikiem obok tarczy'], ['nad', 'Nad tarczą', 'Stanowisko do darta: ekran z wynikiem zawieszony nad tarczą'], ['salon-szafka', 'Na szafce w salonie', 'Zestaw Darthub w salonie, telewizor z wynikiem stoi na szafce']];
+const open = { telewizor: [APPS.tv, 'Otwórz na telewizorze'], telefon: [APPS.pilot, 'Otwórz pilota'], klub: [APPS.klub, 'Otwórz panel klubu'] };
+---
+<Base
+  title="Ekosystem Darthub: konsola, telewizor, telefon i panel klubu"
+  description="Konsola Darthub liczy punkty sama, a przez internet dołączysz do niej telewizor z wynikiem, telefon jako pilota i panel klubu dla całego lokalu. Bez kabli i bez instalowania aplikacji."
+  image="/img/tv/obok.webp"
+  jsonLd={jsonLd}
+>
+  <section class="eh">
+    <div class="wrap">
+      <span class="badge">Ekosystem Darthub</span>
+      <h1>Jedna tarcza, <span class="blue">wiele ekranów</span></h1>
+      <p class="lead">Konsola liczy punkty sama. Gdy ma internet, dołączasz do niej telewizor, telefon i panel całego lokalu. Bez kabli i bez instalowania aplikacji.</p>
+      <div class="eh-d"><Ekosystem hrefs={{ telewizor: '#telewizor', telefon: '#telefon', klub: '#klub' }} /></div>
+    </div>
+  </section>
+
+  {DEVICES.map((d, i) => (
+    <section class:list={['section', { alt: i % 2 === 0 }]} id={d.id}>
+      <div class:list={['wrap row', { flip: i % 2 === 1, tvr: d.id === 'telewizor' }]}>
+        <div class="txt">
+          <span class="badge">{d.name}</span>
+          <h2>{d.title}</h2>
+          <p class="muted">{d.lead}</p>
+          <ol class="how">{d.how.map((h) => <li>{h}</li>)}</ol>
+          <p class="need">{d.need}</p>
+          {d.id === 'klub' && (
+            <ul class="kf">{KLUB_FEATURES.map((f) => <li><b>{f.t}</b>{f.soon && <span class="badge wk">Wkrótce</span>}</li>)}</ul>
+          )}
+          <p class="cta">
+            <a class="btn" href={d.more[0]}>{d.more[1]}</a>
+            <a class="btn ghost" href={open[d.id][0]}>{open[d.id][1]}</a>
+          </p>
+        </div>
+        {d.phone
+          ? <div class="pic tels"><img class="tel" src={d.img} alt={d.alt} width="720" height="1558" loading="lazy" /><img class="tel" src={EXTRA[d.id][0]} alt={EXTRA[d.id][1]} width="720" height="1558" loading="lazy" /></div>
+          : <div class="pic"><TvPokaz eager /></div>}
+      </div>
+      {d.id === 'telewizor' && (
+        <div class="wrap tvx">
+          <h3>Gdzie go powiesić? Gdzie chcesz</h3>
+          <div class="tvm">{TV_MIEJSCA.map(([f, t, alt]) => <figure><img src={`/img/tv/${f}.webp`} alt={alt} width="1600" height="900" loading="lazy" /><figcaption>{t}</figcaption></figure>)}</div>
+          <p class="muted tvn">Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.</p>
+          <h3>Trzy układy ekranu</h3>
+          <div class="tvu">{TV_UKLADY.map((u) => <figure><Telewizor slides={[{ src: `/img/tv-ekran/${u.id}.webp`, alt: u.alt }]} /><figcaption><b>{u.name}{u.soon && <span class="badge wk">Wkrótce</span>}</b><span class="muted">{u.d}</span></figcaption></figure>)}</div>
+          <p class="muted tvn">Układy z etykietą „Wkrótce” przyjdą na konsole z najbliższą aktualizacją.</p>
+        </div>
+      )}
+    </section>
+  ))}
+
+  <section class="section" id="konsola">
+    <div class="wrap row">
+      <div class="txt">
+        <span class="badge">Serce zestawu</span>
+        <h2>Konsola z własnym ekranem</h2>
+        <p class="muted">Trzy kamery w ringu widzą lotkę, a konsola od razu pokazuje wynik. Gra działa na samej konsoli, więc słabe Wi-Fi nie przerwie meczu. Internet otwiera resztę: telewizor, telefon, panel klubu i darmowe aktualizacje.</p>
+        <p class="cta"><a class="btn" href="/oprogramowanie">Gry i ekrany konsoli</a><a class="btn ghost" href="/produkt/pelny-zestaw">Zobacz zestaw</a></p>
+      </div>
+      <div class="pic kons"><Konsola src={shot('start')} alt="Ekran startowy konsoli Darthub: wybór gry" /><Konsola src={shot('gra-ciemna')} alt="Gra 501 na konsoli Darthub" /></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="jak-polaczyc">
+    <div class="wrap">
+      <h2>Łączysz raz, potem działa samo</h2>
+      <div class="grid3 st">
+        <div class="card"><span class="num">1</span><h3>Podłącz konsolę do Wi-Fi</h3><p class="muted">W kreatorze pierwszego uruchomienia albo później w Ustawieniach.</p></div>
+        <div class="card"><span class="num">2</span><h3>Otwórz adres</h3><p class="muted">Na telewizorze darthubpl.com/tv, w telefonie kod z ekranu konsoli, w lokalu darthubpl.com/klub.</p></div>
+        <div class="card"><span class="num">3</span><h3>Przepisz kod</h3><p class="muted">Jeden raz. Telewizor i telefon pamiętają konsolę, a konsola zostaje w klubie także po aktualizacji.</p></div>
+      </div>
+      <p class="muted adr-n">Wszystkie adresy w jednym miejscu: <a href="/zaloguj">Zaloguj i połącz →</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Dla kogo kupujesz?</h2>
+      <div style="margin-top:20px"><Drzwi /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+.eh{padding:44px 0 56px;background:radial-gradient(900px 500px at 80% 10%,rgba(63,130,220,.22),transparent 60%);text-align:center}
+.eh h1{margin:12px 0 0}.blue{color:var(--blue2)}
+.eh .lead{font-size:1.12rem;color:var(--muted);max-width:38em;margin:14px auto 0}
+.eh-d{margin-top:36px;text-align:left}
+.alt{background:var(--bg2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.row.flip .txt{order:2}
+.row.tvr{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.tvx{margin-top:56px}.tvx h3{margin:0 0 16px;font-size:1.2rem}.tvx h3:not(:first-child){margin-top:44px}
+.tvm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tvm figure{margin:0;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.tvm img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.tvm figcaption{position:absolute;left:8px;bottom:8px;background:rgba(15,17,22,.78);color:#fff;font-weight:600;font-size:.82rem;padding:3px 10px;border-radius:999px}
+.tvn{font-size:.82rem;margin:10px 0 0}
+.tvu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.tvu figure{margin:0;display:grid;gap:14px}.tvu figcaption{display:grid;gap:2px}.tvu b{display:flex;align-items:center;gap:8px}.tvu .muted{font-size:.9rem}
+.txt h2{margin-top:12px}
+.how{margin:18px 0 0;padding:0;list-style:none;counter-reset:h;display:grid;gap:10px}
+.how li{counter-increment:h;position:relative;padding-left:40px;min-height:28px;display:flex;align-items:center}
+.how li::before{content:counter(h);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:.9rem;display:grid;place-items:center}
+.need{margin:16px 0 0;font-size:.88rem;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.kf{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.kf li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.35em .9em;font-size:.88rem;display:flex;align-items:center;gap:8px}
+.kf b{font-weight:500}
+.badge.wk{background:rgba(242,180,65,.15);color:#f2b441;font-size:.7rem;padding:.15em .6em}
+.pic{min-width:0;margin:0}
+.kons{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;max-width:440px;justify-self:center}
+.tels{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;max-width:460px;justify-self:center}
+.tel{display:block;width:100%;height:auto;aspect-ratio:9/17;object-fit:cover;object-position:50% 0;border-radius:26px;border:7px solid #0c0d0f;outline:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5);background:#0c0d0f}
+.st{margin-top:24px}.st .card{padding:22px}.st h3{margin:12px 0 6px}.st p{margin:0}
+.num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700}
+.adr-n{margin:20px 0 0}
+@media(max-width:860px){
+  .eh{padding:20px 0 36px;text-align:left}.eh .lead{font-size:1rem;margin-left:0}.eh-d{margin-top:22px}
+  .row,.row.tvr{grid-template-columns:minmax(0,1fr);gap:22px}
+  .tvx{margin-top:32px}.tvm,.tvu{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 12px;scroll-padding:16px;-webkit-overflow-scrolling:touch}.tvm{gap:12px}.tvu{gap:18px}.tvm figure,.tvu figure{flex:0 0 78%;scroll-snap-align:start}.row .pic{order:-1}.row.flip .txt{order:0}
+  .kons,.tels{max-width:340px}
+  .cta .btn{flex:1 1 auto}
+  .st{gap:12px}.st .card{display:grid;grid-template-columns:34px 1fr;gap:2px 14px;padding:16px}.st .num{grid-row:span 2}.st h3{margin:4px 0 0;font-size:1.02rem}.st p{grid-column:2;font-size:.9rem}
+}
+</style>

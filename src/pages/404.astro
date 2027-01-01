@@ -4,7 +4,7 @@ import { SITE, SOCIAL } from '../data/site.js';
 // Krótkie adresy z wiadomości do klientów. Aplikacje (np. OLX na iPhonie) doklejają do linku spację, kropkę albo nawias
 // i otwierają np. /linki%20. Taki adres trafia tutaj, więc sprzątamy końcówkę i przenosimy klienta tam, gdzie miał trafić.
 const url = (name) => SOCIAL.find((s) => s.name === name)?.url || '/linki';
-const SHORT = { '/fb': url('Facebook'), '/ig': url('Instagram'), '/opinie': SITE.googleReviewsUrl, '/tv': '/gra/?tv=1' };
+const SHORT = { '/fb': url('Facebook'), '/ig': url('Instagram'), '/opinie': SITE.googleReviewsUrl, '/tv': '/gra/?tv=1', '/login': '/zaloguj', '/logowanie': '/zaloguj' };
 ---
 <Page title="Pudło! Nie ma takiej strony">
   <script is:inline define:vars={{ SHORT }}>
