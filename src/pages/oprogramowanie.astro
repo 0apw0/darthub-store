@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { ACCURACY } from '../data/site.js';
 import Konsola from '../components/Konsola.astro';
+import TvPokaz from '../components/TvPokaz.astro';
 import Klip from '../components/Klip.astro';
 import { SECTIONS, BENEFITS, PUB, SOFTWARE_VIDEO, shot } from '../data/oprogramowanie.js';
 import { UPDATE, UPDATE_PUBLISHED } from '../data/aktualizacja.js';
@@ -83,7 +84,7 @@ const RUCH = [
           <details class="wiecej" open><summary>Pokaż szczegóły</summary><ul class="pts">{s.points.map(([b, d]) => <li><b>{b}</b>: {d}</li>)}</ul></details>
           {s.note && <p class="muted" style="font-size:.85rem;margin:16px 0 0">{s.note}</p>}
         </div>
-        {s.tv && <div class="tvs">{s.tv.map(([f, alt]) => <a href={`/img/tv/${f}.webp`} target="_blank" rel="noopener"><img src={`/img/tv/${f}.webp`} alt={alt} width="1600" height="900" loading="lazy" /></a>)}</div>}
+        {s.tv && <div class="tvs"><div class="tvs-p"><TvPokaz /></div>{s.tv.map(([f, alt]) => <a href={`/img/tv/${f}.webp`} target="_blank" rel="noopener"><img src={`/img/tv/${f}.webp`} alt={alt} width="1600" height="900" loading="lazy" /></a>)}</div>}
         {!s.tv && <div class="shots">
           {s.shots.map(([n, alt]) => <a href={shot(n)} target="_blank" rel="noopener">{s.phone ? <img class="tel" src={shot(n)} alt={alt} width="702" height="1195" loading="lazy" /> : <Konsola src={shot(n)} alt={alt} />}</a>)}
         </div>}
@@ -195,9 +196,9 @@ const RUCH = [
 .bens{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:24px}
 .ben{padding:22px}
 .ben p{margin:0}
-.tvs{display:grid;grid-template-columns:1fr 1fr;gap:18px;min-width:0}
-.tvs a:first-child{grid-column:1/-1}
-.tvs img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.tvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-width:0}
+.tvs-p{grid-column:1/-1;margin-bottom:14px;min-width:0}
+.tvs img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
 .final{text-align:center}
 .vid{text-align:center}
 :global(.vid-k){width:min(960px,100%);aspect-ratio:16/9;margin:16px auto 0;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.5)}

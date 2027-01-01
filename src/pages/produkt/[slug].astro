@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Konsola from '../../components/Konsola.astro';
 import Klip from '../../components/Klip.astro';
+import TvPokaz from '../../components/TvPokaz.astro';
 import { PRODUCTS, SHOP_ONLY_PRODUCTS, HIDDEN_PRODUCTS, ACCESSORIES, formatPrice, findProduct, isBuyable, RING_SPECS, CONSOLE_SPECS, CONSOLE_MOUNT_NOTE, PROMO, promoShown, promoPrice, lowest30, UNAVAILABLE_TAG, UNAVAILABLE_MSG } from '../../data/products.js';
 import Cena from '../../components/Cena.astro';
 import { ACCURACY, SITE, VAT_NOTE, SHIPPING } from '../../data/site.js';
@@ -151,6 +152,10 @@ const jsonLd = [{
             <div class="pruch"><Konsola video="/video/app/przejscia.mp4" alt="Konsola Darthub: wybór gry, dodanie graczy i start meczu" /><Konsola video="/video/app/rzut-180.mp4" alt="Konsola Darthub: trzy lotki w potrójnej 20 i plansza 180" /><Konsola video="/video/app/zwyciestwo.mp4" alt="Konsola Darthub: wygrana z konfetti i podsumowaniem meczu" /></div>
             <p class="muted" style="font-size:.82rem;margin:8px 0 14px">Animacje z nowej aplikacji konsoli, którą kończymy testować. Trafi na konsole z aktualizacją.</p>
             <p style="margin:0 0 36px"><a class="btn ghost" href="/oprogramowanie">Zobacz ekrany i funkcje konsoli</a></p>
+            <h2>Wynik także na telewizorze</h2>
+            <div class="ptv"><TvPokaz /></div>
+            <p class="muted" style="font-size:.82rem;margin:10px 0 14px">Prawdziwy widok z telewizora. Telewizor nie wchodzi w skład zestawu, a do połączenia telewizor i konsola potrzebują internetu.</p>
+            <p style="margin:0 0 36px"><a class="btn ghost" href="/ekosystem#telewizor">Jak podłączyć telewizor</a></p>
           </>}
           <h2>Najważniejsze</h2>
           <ul class="feat">{p.features.slice(0, 5).map((f) => <li>{f}</li>)}</ul>
@@ -352,5 +357,6 @@ const jsonLd = [{
 .mini{display:flex;gap:16px;align-items:center;padding:12px;color:var(--text)!important;text-decoration:none!important}
 .mini img{width:80px;height:80px;object-fit:cover;border-radius:10px}
 .mini:hover{border-color:var(--blue)}
+.ptv{max-width:560px;margin:18px 0 0}
 .pruch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:560px;margin:18px 0 0}
 </style>

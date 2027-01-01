@@ -8,7 +8,8 @@ import Konsola from '../components/Konsola.astro';
 import Klip from '../components/Klip.astro';
 import { HOME_FAQ } from '../data/faq.js';
 import Drzwi from '../components/Drzwi.astro';
-import Ekosystem from '../components/Ekosystem.astro';
+import TvPokaz from '../components/TvPokaz.astro';
+import { DEVICES } from '../data/ekosystem.js';
 const zestaw = PRODUCTS[0];
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -30,7 +31,8 @@ const zDotyk = zestaw.variants.find((v) => v.id === 'dotykowa');
 const promoDotyk = promoShown() && promoPrice(zestaw, zDotyk);
 const zTarcza = zestaw.variants.filter((v) => v.id.endsWith('-tarcza'));
 // Trzy proste drogi zamiast listy wszystkich produktów (pełna lista jest w /sklep).
-const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darthub w salonie, obok na ścianie telewizor z wynikiem'], ['dom-garaz', 'W garażu', 'Zestaw Darthub w garażu'], ['pub-bar', 'W pubie', 'Zestaw Darthub w pubie przy barze, nad tarczą telewizor z wynikiem'], ['hotel-recepcja', 'W hotelu', 'Zestaw Darthub w hotelu przy recepcji'], ['firma-biuro', 'W biurze', 'Zestaw Darthub w biurze w strefie relaksu']];
+const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darthub w salonie, obok na ścianie telewizor z wynikiem'], ['/img/tv/nad.webp', 'Telewizor nad tarczą', 'Stanowisko do darta: ekran z wynikiem zawieszony nad tarczą'], ['pub-bar', 'W pubie', 'Zestaw Darthub w pubie przy barze, nad tarczą telewizor z wynikiem'], ['dom-garaz', 'W garażu', 'Zestaw Darthub w garażu'], ['firma-biuro', 'W biurze', 'Zestaw Darthub w biurze w strefie relaksu']];
+const TAKZE = DEVICES.filter((d) => d.id !== 'telewizor');
 ---
 <Base jsonLd={jsonLd}>
   <section class="hero">
@@ -41,7 +43,7 @@ const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darth
         <figcaption>Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.</figcaption>
       </figure>
       <div class="h-bot">
-        <p class="lead">Rzucasz, a wynik od razu jest na ekranie. Bez laptopa, konta i abonamentu.</p>
+        <p class="lead">Rzucasz, a wynik od razu jest na ekranie konsoli, a jeśli chcesz, także na telewizorze. Bez laptopa, konta i abonamentu.</p>
         <p class="h-price"><span class="muted">Komplet: ring z kamerami + konsola z ekranem</span><b><Cena p={zestaw} /></b>{promoDotyk && <span class="h-promo promo-only">🎄 Z ekranem dotykowym teraz <Cena p={zestaw} vs={[zDotyk]} from={false} /></span>}{fromUnavailable(zestaw) && <small class="muted h-off">Wersja standardowa chwilowo niedostępna, dotykowa dostępna od ręki.</small>}</p>
         <div class="cta" id="hero-cta">
           <a class="btn big" href="/produkt/pelny-zestaw">Zobacz zestaw</a>
@@ -57,18 +59,39 @@ const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darth
     <div class="wrap"><Drzwi pokaz={['lokal', 'masz']} /></div>
   </section>
 
-  <section class="section alt" id="miejsca">
+  <section class="section tvsec" id="ekosystem">
+    <div class="wrap tvrow">
+      <div class="tv-h">
+        <span class="badge">Telewizor</span>
+        <h2>Wynik, który widzi <span class="blue">cały pokój</span></h2>
+      </div>
+      <TvPokaz class="tv-p" />
+      <div class="tv-t">
+        <p class="muted">Otwierasz na telewizorze darthubpl.com/tv, przepisujesz kod na konsolę i mecz jest na dużym ekranie. Bez kabla i bez instalowania aplikacji.</p>
+        <ul class="tv-pts">
+          <li>Każda gra ma własny widok</li>
+          <li>Wynik zmienia się w tej samej chwili co na konsoli</li>
+          <li>Wystarczy telewizor z przeglądarką</li>
+        </ul>
+        <a class="btn" href="/ekosystem#telewizor">Jak podłączyć telewizor</a>
+        <p class="muted small-note">Telewizor nie wchodzi w skład zestawu. Telewizor i konsola potrzebują internetu.</p>
+      </div>
+    </div>
     <div class="wrap">
-      <h2>Tak może wyglądać u Ciebie</h2>
-      <video class="miejsca-v loopvid" poster="/video/miejsca.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="Zestaw Darthub w pięciu wnętrzach: salon, garaż, pub, hotel i biuro"><source src="/video/miejsca.webm" type="video/webm" /><source src="/video/miejsca.mp4" type="video/mp4" /></video>
-      <div class="strip">{MIEJSCA.map(([f, t, alt]) => <figure><img src={f.startsWith('/') ? f : `/img/miejsca/${f}.webp`} width="1600" height="900" loading="lazy" alt={alt} /><figcaption>{t}</figcaption></figure>)}</div>
-      <p class="muted miejsca-n">Wizualizacje produktu. Obraz na ekranach to prawdziwy interfejs konsoli.</p>
-      <h3 id="klienci" class="kl-h">Zdjęcia od klientów</h3>
-      <div class="gallery">{gallery.map((src) => <img src={src} alt="Zestaw Darthub u klienta" loading="lazy" />)}</div>
+      <p class="takze-h">Do konsoli dołączysz też:</p>
+      <div class="takze">
+        {TAKZE.map((d) => (
+          <a class="card tk" href={`/ekosystem#${d.id}`}>
+            <img src={d.img} alt={d.alt} width="240" height="240" loading="lazy" />
+            <span><b>{d.name}</b><span class="muted">{d.short}</span></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="section" id="jak-to-dziala">
+  <section class="section alt" id="jak-to-dziala">
     <div class="wrap">
       <h2>Trzy kroki i grasz</h2>
       <div class="grid3 steps">
@@ -80,7 +103,7 @@ const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darth
     </div>
   </section>
 
-  <section class="section alt" id="oprogramowanie">
+  <section class="section" id="oprogramowanie">
     <div class="wrap sw">
       <div>
         <h2>Wszystko w jednym zestawie</h2>
@@ -107,18 +130,18 @@ const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darth
     </div>
   </section>
 
-  <section class="section" id="ekosystem">
+  <section class="section alt" id="miejsca">
     <div class="wrap">
-      <div class="eko-h">
-        <h2>Konsola to dopiero początek</h2>
-        <p class="muted">Gdy konsola ma internet, dołączasz do niej telewizor, telefon, a w lokalu panel wszystkich tarcz. Bez kabli i bez instalowania aplikacji.</p>
-      </div>
-      <Ekosystem />
-      <p class="more eko-m"><a class="btn ghost" href="/ekosystem">Zobacz, jak to się łączy</a></p>
+      <h2>Tak może wyglądać u Ciebie</h2>
+      <video class="miejsca-v loopvid" poster="/video/miejsca.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="Zestaw Darthub w pięciu wnętrzach: salon, garaż, pub, hotel i biuro"><source src="/video/miejsca.webm" type="video/webm" /><source src="/video/miejsca.mp4" type="video/mp4" /></video>
+      <div class="strip">{MIEJSCA.map(([f, t, alt]) => <figure><img src={f.startsWith('/') ? f : `/img/miejsca/${f}.webp`} width="1600" height="900" loading="lazy" alt={alt} /><figcaption>{t}</figcaption></figure>)}</div>
+      <p class="muted miejsca-n">Wizualizacje produktu. Obraz na ekranach to prawdziwy interfejs konsoli.</p>
+      <h3 id="klienci" class="kl-h">Zdjęcia od klientów</h3>
+      <div class="gallery">{gallery.map((src) => <img src={src} alt="Zestaw Darthub u klienta" loading="lazy" />)}</div>
     </div>
   </section>
 
-  <section class="section alt" id="wybierz">
+  <section class="section" id="wybierz">
     <div class="wrap">
       <h2>Co wybrać?</h2>
       <div class="grid3 pick">
@@ -140,7 +163,7 @@ const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darth
     </div>
   </section>
 
-  <section class="section" id="opinie">
+  <section class="section alt" id="opinie">
     <div class="wrap">
       <h2>Co mówią klienci</h2>
       <p class="rsum"><span class="stars">★★★★★</span> <b>{REVIEWS_RATING.average}</b> w Google · <a href={SITE.googleReviewsUrl} target="_blank" rel="noopener">wszystkie opinie →</a></p>
@@ -155,7 +178,7 @@ const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darth
     </div>
   </section>
 
-  <section class="section alt" id="wiecej">
+  <section class="section" id="wiecej">
     <div class="wrap narrow">
       <h2>Chcesz wiedzieć więcej?</h2>
       <p class="muted">Szczegóły dla dociekliwych. Kliknij pytanie, żeby je rozwinąć.</p>
@@ -185,7 +208,7 @@ const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darth
     </div>
   </section>
 
-  <section class="section">
+  <section class="section alt">
     <div class="wrap final">
       <h2>Zagraj bez liczenia</h2>
       <p class="muted">Pełny zestaw <b class="fin-p"><Cena p={zestaw} /></b> · 14 dni na zwrot · wysyłka InPost</p>
@@ -205,12 +228,11 @@ const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darth
 
 <style>
 .hero{padding:44px 0 48px;background:radial-gradient(900px 500px at 80% 20%,rgba(63,130,220,.22),transparent 60%)}
-.hero-in{display:grid;grid-template-columns:1fr 1.15fr;grid-template-areas:"top fig" "bot fig";gap:16px 48px;align-items:center}
+.hero-in{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.38fr);grid-template-areas:"top fig" "bot fig";gap:16px 48px;align-items:center}
 .h-top{grid-area:top;align-self:end;margin:0}.h-bot{grid-area:bot;align-self:start}
-.hero h1{font-size:clamp(1.85rem,4.6vw,3.2rem)}
+.hero h1{font-size:clamp(1.85rem,4vw,2.9rem)}
 .hero-fig{grid-area:fig;margin:0;min-width:0}.hero-fig figcaption{font-size:12px;color:var(--muted);margin-top:8px;text-align:right}
-:global(.hero-klip){aspect-ratio:4/3;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-:global(.hero-klip .klip-d){object-position:38% 50%}
+:global(.hero-klip){aspect-ratio:16/9;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .blue{color:var(--blue2)}
 .rating{display:inline-block;color:var(--muted)!important;font-size:.92rem;margin-bottom:10px}.rating b{color:var(--text)}
 .lead{font-size:1.15rem;color:var(--muted);max-width:32em;margin:0}
@@ -227,8 +249,21 @@ const MIEJSCA = [['/img/tv/salon.webp', 'W salonie z telewizorem', 'Zestaw Darth
 @media(max-width:520px){.cta .btn{flex:1 1 100%}.cta .btn.ghost{display:none}.trust{display:grid;grid-template-columns:auto auto;gap:4px 12px;font-size:.84rem}}
 .alt{background:var(--bg2)}
 .doors{padding:0 0 28px}
-.eko-h{text-align:center;max-width:44em;margin:0 auto 32px}.eko-h p{margin:0}.eko-m{text-align:center;margin-top:28px}
-@media(max-width:760px){.doors{padding:0 0 24px}.eko-h{text-align:left;margin-bottom:20px}.eko-m .btn{width:100%}}
+.tvsec{background:radial-gradient(800px 460px at 72% 38%,rgba(63,130,220,.2),transparent 62%)}
+.tvrow{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);grid-template-areas:"h p" "t p";gap:14px 56px;align-items:center}
+.tv-h{grid-area:h;align-self:end}.tv-h h2{margin:12px 0 0}
+.tv-t{grid-area:t;align-self:start}.tv-t>p:first-child{margin:0}
+.tvrow :global(.tv-p){grid-area:p}
+.tv-pts{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:10px}
+.tv-pts li{position:relative;padding-left:28px}.tv-pts li::before{content:'✓';position:absolute;left:0;color:var(--blue2);font-weight:700}
+.takze-h{margin:48px 0 12px;color:var(--muted);font-weight:600;font-size:.95rem}
+.takze{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tk{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:center;padding:10px 14px 10px 10px;color:var(--text)!important;text-decoration:none!important;transition:.15s}
+.tk:hover{border-color:var(--blue);transform:translateY(-2px)}
+.tk img{width:72px;height:72px;border-radius:10px;object-fit:cover;object-position:50% 0;background:#0c0d0f}
+.tk>span{display:grid;gap:2px;min-width:0}.tk b{font-size:1.05rem}.tk .muted{font-size:.9rem}.tk svg{color:var(--muted)}
+@media(max-width:860px){.tvrow{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "p" "t";gap:18px}.tv-t .btn{width:100%;text-align:center}.takze-h{margin-top:32px}.takze{grid-template-columns:minmax(0,1fr);gap:10px}}
+@media(max-width:760px){.doors{padding:0 0 24px}}
 .section{padding:60px 0}
 @media(max-width:700px){.section{padding:44px 0}}
 .more{margin:20px 0 0}

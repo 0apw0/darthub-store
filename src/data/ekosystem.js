@@ -12,6 +12,28 @@ export const APPS = {
   tv: '/tv',
 };
 
+// Prawdziwe widoki strony darthubpl.com/tv w kilku grach (public/img/tv-ekran/<id>.webp, 1280x720).
+// Źródło: pliki projektu konsoli, telefon-tv-dopracowanie/widoki-tv/gry-1920/. Podmieniaj pod tymi samymi nazwami.
+export const TV_GRY = [
+  { id: 'x01', name: '501', cap: 'Duży wynik rzucającego, lotki na tarczy i reszta graczy pod spodem.', alt: 'Ekran telewizora Darthub w grze 501: tarcza z lotkami, wynik 141 rzucającej Ani i wyniki trzech pozostałych graczy' },
+  { id: 'cricket', name: 'Cricket', cap: 'Zamknięte pola widać od razu na tarczy i w tabeli.', alt: 'Ekran telewizora Darthub w grze Cricket: tarcza z zamkniętymi polami i tabela trafień dwóch graczy' },
+  { id: 'dookola', name: 'Dookoła tarczy', cap: 'Telewizor podświetla pole, w które teraz celujesz.', alt: 'Ekran telewizora Darthub w grze Dookoła tarczy: podświetlone pole 8 i postęp trzech graczy' },
+  { id: 'killer', name: 'Killer', cap: 'Twoje pole, Twoje życia i kto jeszcze został w grze.', alt: 'Ekran telewizora Darthub w grze Killer: cel D14, liczba żyć i pozostali gracze' },
+  { id: 'bobs27', name: "Bob's 27", cap: 'Trening podwójnych: cel D9, punkty i runda.', alt: "Ekran telewizora Darthub w treningu Bob's 27: cel D9, 83 punkty, runda 9 z 21" },
+];
+
+// Dwa dodatkowe układy ekranu telewizora. Wybór układu ustawia konsola w nowej wersji: „Wkrótce”.
+export const TV_UKLADY = [
+  { id: 'x01', name: 'Tarcza i wynik', d: 'Ten układ mają wszystkie konsole.', alt: 'Układ telewizora „Tarcza i wynik”' },
+  { id: 'uklad-wynik', name: 'Wielki wynik', d: 'Liczby czytelne z drugiego końca sali.', alt: 'Układ telewizora „Wielki wynik”: wynik 141 na cały ekran', soon: true },
+  { id: 'uklad-tabela', name: 'Tabela graczy', d: 'Wszyscy gracze, średnie i wygrane partie.', alt: 'Układ telewizora „Tabela graczy”: czterech graczy ze średnimi i wynikami', soon: true },
+];
+
+// Rząd torów w lokalu (taśma telewizorów na /dla-firm).
+export const TV_TORY = [
+  ['x01', 'Tor 1 · 501'], ['cricket', 'Tor 2 · Cricket'], ['dookola', 'Tor 3 · Dookoła tarczy'], ['cricket-4', 'Tor 4 · Cricket w czterech'], ['killer', 'Tor 5 · Killer'], ['bobs27', "Tor 6 · Bob's 27"],
+].map(([id, label]) => ({ src: `/img/tv-ekran/${id}.webp`, label, alt: `Ekran telewizora Darthub: ${label}` }));
+
 // Urządzenia wokół konsoli (schemat na /ekosystem i skrót na stronie głównej).
 export const DEVICES = [
   {

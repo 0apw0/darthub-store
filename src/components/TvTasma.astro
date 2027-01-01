@@ -1,0 +1,27 @@
+---
+// Taśma telewizorów, która sama powoli się przesuwa: każdy pokazuje inną grę, jak rząd torów w lokalu.
+// items: [{ src, alt, label }]. Bez ruchu (ustawienie systemu) taśmę przewija się palcem.
+import Telewizor from './Telewizor.astro';
+const { items = [], class: cls = '' } = Astro.props;
+---
+<div class:list={['tas', cls]}>
+  <div class="tas-t">
+    {[0, 1].map((copy) => (
+      <ul aria-hidden={copy === 1 ? 'true' : null}>
+        {items.map((it) => <li><Telewizor slides={[{ src: it.src, alt: copy === 0 ? it.alt : '' }]} /><span>{it.label}</span></li>)}
+      </ul>
+    ))}
+  </div>
+</div>
+<style>
+.tas{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.tas-t{display:flex;width:max-content;animation:tas 46s linear infinite}
+.tas:hover .tas-t{animation-play-state:paused}
+.tas ul{display:flex;gap:28px;list-style:none;margin:0;padding:26px 14px 10px}
+.tas li{flex:none;width:340px;display:grid;gap:12px;justify-items:center}
+.tas li span{font-size:.86rem;font-weight:600;color:var(--muted)}
+.tas :global(.tv-s){box-shadow:0 0 0 1px #2b2e35,0 14px 30px rgba(0,0,0,.5)}
+@keyframes tas{to{transform:translateX(-50%)}}
+@media(max-width:700px){.tas ul{gap:18px;padding:18px 9px 8px}.tas li{width:236px}.tas-t{animation-duration:38s}}
+@media(prefers-reduced-motion:reduce){.tas{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.tas-t{animation:none}.tas ul[aria-hidden]{display:none}}
+</style>

@@ -1,0 +1,40 @@
+---
+// Duży telewizor, na którym same zmieniają się prawdziwe widoki gier, i przyciski z nazwami gier pod spodem.
+import Telewizor from './Telewizor.astro';
+import { TV_GRY } from '../data/ekosystem.js';
+const { eager = false, stand = false, class: cls = '' } = Astro.props;
+const slides = TV_GRY.map((g) => ({ src: `/img/tv-ekran/${g.id}.webp`, alt: g.alt }));
+---
+<div class:list={['tvp', cls]}>
+  <Telewizor slides={slides} eager={eager} stand={stand} />
+  <div class="tvp-tabs" role="group" aria-label="Gra pokazana na telewizorze">
+    {TV_GRY.map((g, i) => <button type="button" class:list={[{ on: i === 0 }]} data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>{g.name}</button>)}
+  </div>
+  <p class="tvp-cap" aria-live="polite">{TV_GRY.map((g, i) => <span class:list={[{ on: i === 0 }]}>{g.cap}</span>)}</p>
+</div>
+<script>
+  document.querySelectorAll('.tvp').forEach((box) => {
+    const tv = box.querySelector('[data-tv]'), tabs = [...box.querySelectorAll('.tvp-tabs button')], caps = [...box.querySelectorAll('.tvp-cap span')];
+    if (!tv) return;
+    tv.addEventListener('tvslide', (e) => {
+      tabs.forEach((b, k) => { b.classList.toggle('on', k === e.detail); b.setAttribute('aria-pressed', k === e.detail ? 'true' : 'false'); });
+      caps.forEach((c, k) => c.classList.toggle('on', k === e.detail));
+    });
+    tabs.forEach((b) => b.addEventListener('click', () => tv.tvShow && tv.tvShow(Number(b.dataset.i))));
+  });
+</script>
+<style>
+.tvp{min-width:0}
+.tvp-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.tvp-tabs button{font:inherit;font-size:.9rem;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.45em 1.05em;cursor:pointer;transition:.15s;white-space:nowrap}
+.tvp-tabs button:hover{color:var(--text);border-color:var(--blue)}
+.tvp-tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.tvp-cap{display:grid;margin:12px 0 0;text-align:center;color:var(--muted);font-size:.92rem;line-height:1.45}
+.tvp-cap span{grid-area:1/1;opacity:0;transition:opacity .3s}.tvp-cap span.on{opacity:1}
+@media(max-width:700px){
+  .tvp-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:16px -16px 0;padding:0 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tvp-tabs::-webkit-scrollbar{display:none}
+  .tvp-tabs button{flex:none;font-size:.86rem}
+  .tvp-cap{text-align:left;font-size:.88rem}
+}
+</style>

@@ -5,8 +5,8 @@ import Konsola from '../components/Konsola.astro';
 import Klip from '../components/Klip.astro';
 import { LOGO_EXAMPLES, shot } from '../data/oprogramowanie.js';
 import { REVIEWS_RATING } from '../data/reviews.js';
-import Ekosystem from '../components/Ekosystem.astro';
-import { KLUB_FEATURES, ZAROBEK, APPS } from '../data/ekosystem.js';
+import TvTasma from '../components/TvTasma.astro';
+import { KLUB_FEATURES, ZAROBEK, APPS, TV_TORY } from '../data/ekosystem.js';
 const zl = (n) => n.toLocaleString('pl-PL') + ' zł';
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -82,10 +82,20 @@ const perks = [
   <section class="section" id="system">
     <div class="wrap">
       <div class="sys-h">
-        <h2>Jeden system na całą salę</h2>
-        <p class="muted">Przy każdej tarczy konsola, która liczy sama. Nad torem telewizor z wynikiem, a w telefonie obsługi panel wszystkich tarcz. Łączą się przez internet, bez ciągnięcia kabli.</p>
+        <span class="badge">Telewizory</span>
+        <h2>Nad każdym torem telewizor z wynikiem</h2>
+        <p class="muted">Goście przy stoliku i przy barze widzą, kto rzuca i ile zostało. Mecz staje się widowiskiem dla całej sali.</p>
       </div>
-      <Ekosystem only={['telewizor', 'klub']} hrefs={{ telewizor: '/ekosystem#telewizor', klub: '#klub' }} screen="ranking-dnia" />
+    </div>
+    <TvTasma items={TV_TORY} />
+    <div class="wrap sys-r">
+      <figure class="sys-f"><img src="/img/pub-2.jpg" width="1600" height="900" loading="lazy" alt="Dwa stanowiska Darthub na ceglanej ścianie pubu, nad każdą tarczą telewizor z wynikiem meczu" /><figcaption class="muted">Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.</figcaption></figure>
+      <ul class="sys-l">
+        <li><b>Bez kabla do konsoli</b><span class="muted">Telewizor łączy się przez internet. Wieszasz go tam, gdzie widzi go sala.</span></li>
+        <li><b>Jeden kod i gotowe</b><span class="muted">Na telewizorze otwierasz darthubpl.com/tv i przepisujesz kod na konsolę. Telewizor pamięta swoją konsolę.</span></li>
+        <li><b>Każdy telewizor z przeglądarką</b><span class="muted">Nie kupujesz specjalnych ekranów. Telewizor nie wchodzi w skład zestawu.</span></li>
+        <li><a class="btn ghost" href="/ekosystem#telewizor">Jak podłączyć telewizor</a></li>
+      </ul>
     </div>
   </section>
 
@@ -331,7 +341,10 @@ const perks = [
 .hmasz{margin:16px 0 0;font-size:.92rem;color:var(--muted)}
 .zar{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
 .zc{padding:24px}.zc svg{color:var(--blue2);margin-bottom:12px}.zc h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.zc p{margin:0}
-.sys-h{text-align:center;max-width:44em;margin:0 auto 32px}.sys-h p{margin:0}
+.sys-h{text-align:center;max-width:44em;margin:0 auto 6px}.sys-h h2{margin:12px 0 8px}.sys-h p{margin:0}
+.sys-r{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:44px;align-items:center;margin-top:34px}
+.sys-f{margin:0}.sys-f img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}.sys-f figcaption{font-size:.8rem;margin-top:8px}
+.sys-l{list-style:none;padding:0;margin:0;display:grid;gap:18px}.sys-l li{display:grid;gap:3px}.sys-l b{font-size:1.05rem}.sys-l span{font-size:.93rem;line-height:1.5}.sys-l .btn{justify-self:start;margin-top:4px}
 .kshow{position:relative;margin:28px 0 0;padding:0 0 28px}
 .kdesk{display:block;width:88%;height:auto;border-radius:16px;border:1px solid #243656;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .ktel{position:absolute;right:0;bottom:0;width:20%;height:auto;aspect-ratio:9/17;object-fit:cover;object-position:50% 0;border-radius:22px;border:6px solid #0c0d0f;outline:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.6);background:#0c0d0f}
@@ -343,7 +356,7 @@ const perks = [
 .band-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}.band p{margin:0;font-size:1.08rem}
 .stick{display:none}
 @media(max-width:860px){.zar{grid-template-columns:1fr;gap:10px}.zc{padding:14px 16px;display:grid;grid-template-columns:28px 1fr;gap:2px 14px}.zc svg{margin:2px 0 0;grid-row:span 2}.zc h3{margin:0;font-size:1.02rem}.zc p{grid-column:2;font-size:.9rem;line-height:1.45}
-  .sys-h{text-align:left;margin-bottom:20px}
+  .sys-h{text-align:left;margin-bottom:0}.sys-r{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:20px}.sys-l .btn{justify-self:stretch;text-align:center}
   .kgrid{grid-template-columns:1fr;gap:8px}.kgrid li{padding:12px 14px}
   .kshow{padding-bottom:18px}.kdesk{width:84%}.ktel{width:26%;border-width:4px;border-radius:14px}}
 @media(max-width:700px){

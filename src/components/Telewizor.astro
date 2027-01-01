@@ -1,0 +1,36 @@
+---
+// Telewizor z prawdziwym widokiem strony darthubpl.com/tv (public/img/tv-ekran/, 1280x720).
+// slides: [{ src, alt }]. Jeden obraz stoi, kilka zmienia się samo, gdy telewizor jest widoczny na ekranie.
+// stand: telewizor na nóżce (zamiast wiszącego). Inne skrypty mogą przełączyć obraz: element.tvShow(numer).
+const { slides = [], stand = false, eager = false, interval = 3800, class: cls = '' } = Astro.props;
+---
+<div class:list={['tv', cls, { stand }]} data-tv={slides.length > 1 ? interval : null}>
+  <div class="tv-s">
+    {slides.map((s, i) => <img class:list={[{ on: i === 0 }]} src={s.src} alt={s.alt} width="1280" height="720" loading={eager && i === 0 ? 'eager' : 'lazy'} decoding="async" />)}
+  </div>
+</div>
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-tv]').forEach((tv) => {
+    const imgs = [...tv.querySelectorAll('.tv-s img')];
+    const ms = Number(tv.dataset.tv) || 3800;
+    let i = 0, timer = 0, seen = false;
+    const show = (n) => {
+      i = (n + imgs.length) % imgs.length;
+      imgs.forEach((im, k) => im.classList.toggle('on', k === i));
+      tv.dispatchEvent(new CustomEvent('tvslide', { detail: i, bubbles: true }));
+    };
+    const run = () => { clearInterval(timer); if (seen && !still) timer = setInterval(() => show(i + 1), ms); };
+    tv.tvShow = (n) => { show(n); run(); };
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { threshold: 0.3 }).observe(tv);
+  });
+</script>
+<style>
+.tv{display:block;width:100%;container-type:inline-size}
+.tv-s{position:relative;aspect-ratio:16/9;background:#05070b;border:clamp(4px,1.3cqw,11px) solid #0b0c0e;border-radius:clamp(6px,1.6cqw,14px);overflow:hidden;box-shadow:0 0 0 1px #2b2e35,0 28px 70px rgba(0,0,0,.6),0 0 110px rgba(63,130,220,.2)}
+.tv-s::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 32%);pointer-events:none}
+.tv-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease}
+.tv-s img.on{opacity:1}
+.tv.stand::after{content:'';display:block;width:34%;height:clamp(8px,3.4cqw,26px);margin:0 auto;background:linear-gradient(#17191d,#0d0e10);clip-path:polygon(38% 0,62% 0,64% 62%,100% 100%,0 100%,36% 62%)}
+@media(prefers-reduced-motion:reduce){.tv-s img{transition:none}}
+</style>

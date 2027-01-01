@@ -3,7 +3,9 @@ import Base from '../layouts/Base.astro';
 import Ekosystem from '../components/Ekosystem.astro';
 import Drzwi from '../components/Drzwi.astro';
 import Konsola from '../components/Konsola.astro';
-import { DEVICES, KLUB_FEATURES, APPS } from '../data/ekosystem.js';
+import TvPokaz from '../components/TvPokaz.astro';
+import Telewizor from '../components/Telewizor.astro';
+import { DEVICES, KLUB_FEATURES, APPS, TV_UKLADY } from '../data/ekosystem.js';
 import { shot } from '../data/oprogramowanie.js';
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -17,6 +19,7 @@ const EXTRA = {
   telefon: ['/img/konsola-ui/telefon-ustawienia.webp', 'Ustawienia konsoli Darthub w telefonie: głośność, jasność i wygląd'],
   klub: ['/img/klub/telefon-konsola.webp', 'Panel DartHub Klub: ustawienia jednej konsoli'],
 };
+const TV_MIEJSCA = [['obok', 'Obok tarczy', 'Stanowisko do darta: konsola, tarcza z ringiem i ekran z wynikiem obok tarczy'], ['nad', 'Nad tarczą', 'Stanowisko do darta: ekran z wynikiem zawieszony nad tarczą'], ['salon-szafka', 'Na szafce w salonie', 'Zestaw Darthub w salonie, telewizor z wynikiem stoi na szafce']];
 const open = { telewizor: [APPS.tv, 'Otwórz na telewizorze'], telefon: [APPS.pilot, 'Otwórz pilota'], klub: [APPS.klub, 'Otwórz panel klubu'] };
 ---
 <Base
@@ -34,21 +37,9 @@ const open = { telewizor: [APPS.tv, 'Otwórz na telewizorze'], telefon: [APPS.pi
     </div>
   </section>
 
-  <section class="section alt" id="konsola">
-    <div class="wrap row">
-      <div class="txt">
-        <span class="badge">Serce zestawu</span>
-        <h2>Konsola z własnym ekranem</h2>
-        <p class="muted">Trzy kamery w ringu widzą lotkę, a konsola od razu pokazuje wynik. Gra działa na samej konsoli, więc słabe Wi-Fi nie przerwie meczu. Internet otwiera resztę: telewizor, telefon, panel klubu i darmowe aktualizacje.</p>
-        <p class="cta"><a class="btn" href="/oprogramowanie">Gry i ekrany konsoli</a><a class="btn ghost" href="/produkt/pelny-zestaw">Zobacz zestaw</a></p>
-      </div>
-      <div class="pic kons"><Konsola src={shot('start')} alt="Ekran startowy konsoli Darthub: wybór gry" /><Konsola src={shot('gra-ciemna')} alt="Gra 501 na konsoli Darthub" /></div>
-    </div>
-  </section>
-
   {DEVICES.map((d, i) => (
-    <section class:list={['section', { alt: i % 2 === 1 }]} id={d.id}>
-      <div class:list={['wrap row', { flip: i % 2 === 0 }]}>
+    <section class:list={['section', { alt: i % 2 === 0 }]} id={d.id}>
+      <div class:list={['wrap row', { flip: i % 2 === 1, tvr: d.id === 'telewizor' }]}>
         <div class="txt">
           <span class="badge">{d.name}</span>
           <h2>{d.title}</h2>
@@ -65,12 +56,34 @@ const open = { telewizor: [APPS.tv, 'Otwórz na telewizorze'], telefon: [APPS.pi
         </div>
         {d.phone
           ? <div class="pic tels"><img class="tel" src={d.img} alt={d.alt} width="720" height="1558" loading="lazy" /><img class="tel" src={EXTRA[d.id][0]} alt={EXTRA[d.id][1]} width="720" height="1558" loading="lazy" /></div>
-          : <figure class="pic wide"><img src={d.wide} alt={d.alt} width="1450" height="816" loading="lazy" /><figcaption>Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.</figcaption></figure>}
+          : <div class="pic"><TvPokaz eager /></div>}
       </div>
+      {d.id === 'telewizor' && (
+        <div class="wrap tvx">
+          <h3>Gdzie go powiesić? Gdzie chcesz</h3>
+          <div class="tvm">{TV_MIEJSCA.map(([f, t, alt]) => <figure><img src={`/img/tv/${f}.webp`} alt={alt} width="1600" height="900" loading="lazy" /><figcaption>{t}</figcaption></figure>)}</div>
+          <p class="muted tvn">Wizualizacja produktu. Obraz na ekranach to prawdziwy interfejs konsoli.</p>
+          <h3>Trzy układy ekranu</h3>
+          <div class="tvu">{TV_UKLADY.map((u) => <figure><Telewizor slides={[{ src: `/img/tv-ekran/${u.id}.webp`, alt: u.alt }]} /><figcaption><b>{u.name}{u.soon && <span class="badge wk">Wkrótce</span>}</b><span class="muted">{u.d}</span></figcaption></figure>)}</div>
+          <p class="muted tvn">Układy z etykietą „Wkrótce” przyjdą na konsole z najbliższą aktualizacją.</p>
+        </div>
+      )}
     </section>
   ))}
 
-  <section class="section" id="jak-polaczyc">
+  <section class="section" id="konsola">
+    <div class="wrap row">
+      <div class="txt">
+        <span class="badge">Serce zestawu</span>
+        <h2>Konsola z własnym ekranem</h2>
+        <p class="muted">Trzy kamery w ringu widzą lotkę, a konsola od razu pokazuje wynik. Gra działa na samej konsoli, więc słabe Wi-Fi nie przerwie meczu. Internet otwiera resztę: telewizor, telefon, panel klubu i darmowe aktualizacje.</p>
+        <p class="cta"><a class="btn" href="/oprogramowanie">Gry i ekrany konsoli</a><a class="btn ghost" href="/produkt/pelny-zestaw">Zobacz zestaw</a></p>
+      </div>
+      <div class="pic kons"><Konsola src={shot('start')} alt="Ekran startowy konsoli Darthub: wybór gry" /><Konsola src={shot('gra-ciemna')} alt="Gra 501 na konsoli Darthub" /></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="jak-polaczyc">
     <div class="wrap">
       <h2>Łączysz raz, potem działa samo</h2>
       <div class="grid3 st">
@@ -82,7 +95,7 @@ const open = { telewizor: [APPS.tv, 'Otwórz na telewizorze'], telefon: [APPS.pi
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section">
     <div class="wrap">
       <h2>Dla kogo kupujesz?</h2>
       <div style="margin-top:20px"><Drzwi /></div>
@@ -98,6 +111,15 @@ const open = { telewizor: [APPS.tv, 'Otwórz na telewizorze'], telefon: [APPS.pi
 .alt{background:var(--bg2)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .row.flip .txt{order:2}
+.row.tvr{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.tvx{margin-top:56px}.tvx h3{margin:0 0 16px;font-size:1.2rem}.tvx h3:not(:first-child){margin-top:44px}
+.tvm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tvm figure{margin:0;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.tvm img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.tvm figcaption{position:absolute;left:8px;bottom:8px;background:rgba(15,17,22,.78);color:#fff;font-weight:600;font-size:.82rem;padding:3px 10px;border-radius:999px}
+.tvn{font-size:.82rem;margin:10px 0 0}
+.tvu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.tvu figure{margin:0;display:grid;gap:14px}.tvu figcaption{display:grid;gap:2px}.tvu b{display:flex;align-items:center;gap:8px}.tvu .muted{font-size:.9rem}
 .txt h2{margin-top:12px}
 .how{margin:18px 0 0;padding:0;list-style:none;counter-reset:h;display:grid;gap:10px}
 .how li{counter-increment:h;position:relative;padding-left:40px;min-height:28px;display:flex;align-items:center}
@@ -112,14 +134,13 @@ const open = { telewizor: [APPS.tv, 'Otwórz na telewizorze'], telefon: [APPS.pi
 .kons{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;max-width:440px;justify-self:center}
 .tels{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;max-width:460px;justify-self:center}
 .tel{display:block;width:100%;height:auto;aspect-ratio:9/17;object-fit:cover;object-position:50% 0;border-radius:26px;border:7px solid #0c0d0f;outline:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5);background:#0c0d0f}
-.wide img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.wide figcaption{font-size:.8rem;color:var(--muted);margin-top:8px}
 .st{margin-top:24px}.st .card{padding:22px}.st h3{margin:12px 0 6px}.st p{margin:0}
 .num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700}
 .adr-n{margin:20px 0 0}
 @media(max-width:860px){
   .eh{padding:20px 0 36px;text-align:left}.eh .lead{font-size:1rem;margin-left:0}.eh-d{margin-top:22px}
-  .row{grid-template-columns:minmax(0,1fr);gap:22px}.row .pic{order:-1}.row.flip .txt{order:0}
+  .row,.row.tvr{grid-template-columns:minmax(0,1fr);gap:22px}
+  .tvx{margin-top:32px}.tvm,.tvu{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 12px;scroll-padding:16px;-webkit-overflow-scrolling:touch}.tvm{gap:12px}.tvu{gap:18px}.tvm figure,.tvu figure{flex:0 0 78%;scroll-snap-align:start}.row .pic{order:-1}.row.flip .txt{order:0}
   .kons,.tels{max-width:340px}
   .cta .btn{flex:1 1 auto}
   .st{gap:12px}.st .card{display:grid;grid-template-columns:34px 1fr;gap:2px 14px;padding:16px}.st .num{grid-row:span 2}.st h3{margin:4px 0 0;font-size:1.02rem}.st p{grid-column:2;font-size:.9rem}
